@@ -1,44 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="navyBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#1e3a8a"/>
-      <stop offset="50%" stop-color="#13265c"/>
-      <stop offset="100%" stop-color="#09122b"/>
+      <stop offset="52%" stop-color="#0f2357"/>
+      <stop offset="100%" stop-color="#060e24"/>
     </linearGradient>
-    <linearGradient id="glassShine" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
-      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.16"/>
+    <linearGradient id="topGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
     </linearGradient>
-    <linearGradient id="goldScale" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="50%" stop-color="#f59e0b"/>
+    <linearGradient id="goldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
       <stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
-    <linearGradient id="barGreen" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
-    <linearGradient id="barBlue" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#7dd3fc"/>
-      <stop offset="100%" stop-color="#0284c7"/>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
   </defs>
-  <rect x="14" y="14" width="484" height="484" rx="108" fill="url(#bgGrad)" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="10"/>
-  <rect x="24" y="24" width="464" height="464" rx="98" fill="url(#glassShine)"/>
-  <!-- Balance Scale -->
-  <rect x="134" y="346" width="142" height="28" rx="10" fill="url(#goldScale)"/>
-  <rect x="160" y="324" width="90" height="24" rx="8" fill="url(#goldScale)"/>
-  <rect x="193" y="138" width="24" height="190" rx="10" fill="url(#goldScale)"/>
-  <rect x="108" y="164" width="194" height="22" rx="11" fill="url(#goldScale)"/>
-  <path d="M126 184 L96 266 L156 266 Z" fill="none" stroke="url(#goldScale)" stroke-width="11" stroke-linejoin="round"/>
-  <path d="M88 266 C88 298 164 298 164 266 Z" fill="url(#goldScale)"/>
-  <path d="M284 184 L254 266 L314 266 Z" fill="none" stroke="url(#goldScale)" stroke-width="11" stroke-linejoin="round"/>
-  <path d="M246 266 C246 298 322 298 322 266 Z" fill="url(#goldScale)"/>
-  <!-- Financial Bars -->
-  <rect x="316" y="186" width="38" height="106" rx="10" fill="url(#barGreen)"/>
-  <rect x="366" y="132" width="40" height="160" rx="10" fill="url(#barBlue)"/>
-  <!-- Gold Coin -->
-  <circle cx="386" cy="336" r="56" fill="url(#goldScale)" stroke="#0f172a" stroke-width="10"/>
-  <circle cx="386" cy="336" r="38" fill="none" stroke="#fef08a" stroke-opacity="0.7" stroke-width="5"/>
+  <rect x="10" y="10" width="492" height="492" rx="106" fill="url(#navyBg)" stroke="url(#goldRim)" stroke-width="14"/>
+  <rect x="24" y="24" width="464" height="464" rx="94" fill="url(#topGloss)"/>
+  <!-- Bold High-Contrast Gold Balance Scale -->
+  <rect x="148" y="388" width="216" height="34" rx="14" fill="url(#goldMain)"/>
+  <rect x="188" y="352" width="136" height="30" rx="12" fill="url(#goldMain)"/>
+  <rect x="236" y="148" width="40" height="214" rx="14" fill="url(#goldMain)"/>
+  <circle cx="256" cy="126" r="36" fill="url(#goldMain)"/>
+  <circle cx="256" cy="126" r="16" fill="#0f2357"/>
+  <rect x="96" y="146" width="320" height="28" rx="14" fill="url(#goldMain)"/>
+  <!-- Left Pan -->
+  <path d="M132 172 L86 284 L178 284 Z" fill="none" stroke="url(#goldMain)" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M74 282 L190 282 L182 316 C178 332 86 332 82 316 Z" fill="url(#goldMain)"/>
+  <!-- Right Pan -->
+  <path d="M380 172 L334 284 L426 284 Z" fill="none" stroke="url(#goldMain)" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M322 282 L438 282 L430 316 C426 332 334 332 330 316 Z" fill="url(#goldMain)"/>
 </svg>

@@ -1,10 +1,11 @@
-const CACHE_NAME = 'farm-accounts-pwa-v14';
-const RUNTIME_CACHE = 'farm-accounts-runtime-v14';
+const CACHE_NAME = 'farm-accounts-pwa-v15';
+const RUNTIME_CACHE = 'farm-accounts-runtime-v15';
 
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
   '/favicon.ico',
+  '/favicon-16x16.png',
   '/favicon-32x32.png',
   '/favicon-48x48.png',
   '/icon.svg',

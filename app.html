@@ -12,13 +12,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="المبيعات" />
-  <link rel="manifest" href="/manifest.webmanifest?v=14" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=14" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=14" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=14" />
-  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=14" />
-  <link rel="shortcut icon" href="/favicon.ico?v=14" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=14" />
+  <link rel="manifest" href="/manifest.webmanifest?v=15" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=15" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=15" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=15" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=15" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=15" />
+  <link rel="shortcut icon" href="/favicon.ico?v=15" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=15" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1314,7 +1315,8 @@
       border-color: #334155 !important;
     }
     #masterExcelSaveModal .modal-box,
-    #sqliteDeviceSaveModal .modal-box {
+    #sqliteDeviceSaveModal .modal-box,
+    #oneDriveRestoreModal .modal-box {
       max-width: 560px;
       width: 95%;
       max-height: 90vh;
@@ -1326,11 +1328,13 @@
       border: 2px solid #047857;
       background: #ffffff;
     }
-    #sqliteDeviceSaveModal .modal-box {
+    #sqliteDeviceSaveModal .modal-box,
+    #oneDriveRestoreModal .modal-box {
       border-color: #1d4ed8;
     }
     #masterExcelSaveModal .mex-header,
-    #sqliteDeviceSaveModal .mex-header {
+    #sqliteDeviceSaveModal .mex-header,
+    #oneDriveRestoreModal .mex-header {
       flex-shrink: 0;
       background: linear-gradient(135deg, #064e3b, #047857);
       color: #ffffff;
@@ -1340,11 +1344,13 @@
       justify-content: space-between;
       gap: 10px;
     }
-    #sqliteDeviceSaveModal .mex-header {
+    #sqliteDeviceSaveModal .mex-header,
+    #oneDriveRestoreModal .mex-header {
       background: linear-gradient(135deg, #0f172a, #1d4ed8);
     }
     #masterExcelSaveModal .mex-header h3,
-    #sqliteDeviceSaveModal .mex-header h3 {
+    #sqliteDeviceSaveModal .mex-header h3,
+    #oneDriveRestoreModal .mex-header h3 {
       margin: 0 !important;
       padding: 0 !important;
       border: none !important;
@@ -1354,7 +1360,8 @@
       text-align: right;
     }
     #masterExcelSaveModal .mex-body,
-    #sqliteDeviceSaveModal .mex-body {
+    #sqliteDeviceSaveModal .mex-body,
+    #oneDriveRestoreModal .mex-body {
       padding: 16px 18px;
       overflow-y: auto;
       min-height: 0;
@@ -1452,7 +1459,8 @@
       opacity: 0.85;
     }
     #masterExcelSaveModal .mex-footer,
-    #sqliteDeviceSaveModal .mex-footer {
+    #sqliteDeviceSaveModal .mex-footer,
+    #oneDriveRestoreModal .mex-footer {
       flex-shrink: 0;
       padding: 12px 18px;
       border-top: 1px solid #e2e8f0;
@@ -1463,23 +1471,31 @@
     body[data-theme="dark"] #masterExcelSaveModal .modal-box,
     body.studio-dark-mode #masterExcelSaveModal .modal-box,
     body[data-theme="dark"] #sqliteDeviceSaveModal .modal-box,
-    body.studio-dark-mode #sqliteDeviceSaveModal .modal-box {
+    body.studio-dark-mode #sqliteDeviceSaveModal .modal-box,
+    body[data-theme="dark"] #oneDriveRestoreModal .modal-box,
+    body.studio-dark-mode #oneDriveRestoreModal .modal-box {
       background: #111827 !important;
       border-color: #059669 !important;
       color: #f1f5f9 !important;
     }
     body[data-theme="dark"] #sqliteDeviceSaveModal .modal-box,
-    body.studio-dark-mode #sqliteDeviceSaveModal .modal-box {
+    body.studio-dark-mode #sqliteDeviceSaveModal .modal-box,
+    body[data-theme="dark"] #oneDriveRestoreModal .modal-box,
+    body.studio-dark-mode #oneDriveRestoreModal .modal-box {
       border-color: #3b82f6 !important;
     }
     body[data-theme="dark"] #masterExcelSaveModal label,
     body.studio-dark-mode #masterExcelSaveModal label,
     body[data-theme="dark"] #sqliteDeviceSaveModal label,
-    body.studio-dark-mode #sqliteDeviceSaveModal label { color: #e2e8f0 !important; }
+    body.studio-dark-mode #sqliteDeviceSaveModal label,
+    body[data-theme="dark"] #oneDriveRestoreModal label,
+    body.studio-dark-mode #oneDriveRestoreModal label { color: #e2e8f0 !important; }
     body[data-theme="dark"] #masterExcelSaveModal input,
     body.studio-dark-mode #masterExcelSaveModal input,
     body[data-theme="dark"] #sqliteDeviceSaveModal input,
-    body.studio-dark-mode #sqliteDeviceSaveModal input {
+    body.studio-dark-mode #sqliteDeviceSaveModal input,
+    body[data-theme="dark"] #oneDriveRestoreModal input,
+    body.studio-dark-mode #oneDriveRestoreModal input {
       background: #0f172a !important;
       color: #f8fafc !important;
       border-color: #334155 !important;
@@ -1513,7 +1529,9 @@
     body[data-theme="dark"] #masterExcelSaveModal .mex-footer,
     body.studio-dark-mode #masterExcelSaveModal .mex-footer,
     body[data-theme="dark"] #sqliteDeviceSaveModal .mex-footer,
-    body.studio-dark-mode #sqliteDeviceSaveModal .mex-footer { border-top-color: #334155 !important; }
+    body.studio-dark-mode #sqliteDeviceSaveModal .mex-footer,
+    body[data-theme="dark"] #oneDriveRestoreModal .mex-footer,
+    body.studio-dark-mode #oneDriveRestoreModal .mex-footer { border-top-color: #334155 !important; }
     .studio-swatch-card { cursor: pointer; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; text-align: center; transition: all .15s ease; background: #ffffff; }
     .studio-swatch-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15,23,42,.1); }
     .studio-swatch-card.active { border-color: #7c3aed !important; box-shadow: 0 0 0 3px rgba(124,58,237,.22); }
@@ -4097,8 +4115,8 @@
           <button type="button" class="header-ctrl-btn header-ctrl-gemini" id="aiStudioBtn" title="فتح مساعد Gemini المحاسبي">
             <span>✨</span><span>مساعد Gemini</span>
           </button>
-          <button type="button" class="header-ctrl-btn header-ctrl-fs" id="toggleFullscreenBtn" title="تكبير أو تصغير شاشة التطبيق">
-            <span>⛶</span><span>تكبير أو تصغير</span>
+          <button type="button" class="header-ctrl-btn header-ctrl-fs" id="toggleFullscreenBtn" title="تكبير الشاشة">
+            <span>⛶</span><span>تكبير</span>
           </button>
           <button type="button" class="header-ctrl-btn header-ctrl-design" id="appDesignBtn" title="تصميم وثيمات التطبيق">
             <span>🎨</span><span>تصميم التطبيق</span>
@@ -4213,14 +4231,14 @@
                 <span class="m-ico ico-db">🗄️</span>
                 <span class="save-menu-text">
                   <span class="save-menu-title">حفظ قاعدة بيانات على الجهاز</span>
-                  <span class="save-menu-sub">إنشاء مجلد بالاسم والتاريخ والوقت وبداخله القاعدة مع الحفظ التلقائي ونسخ مؤرخة</span>
+                  <span class="save-menu-sub">تحديد مكان واسم المجلد وبداخله نسختين (SQLite و JSON) بالتاريخ والوقت مع الحفظ التلقائي وعند الخروج</span>
                 </span>
               </button>
               <label for="restoreSqliteDbInput" class="menu-item" id="restoreSqliteDbLabel">
                 <span class="m-ico ico-db">📥</span>
                 <span class="save-menu-text">
                   <span class="save-menu-title">استيراد قاعدة البيانات SQLite (.db)</span>
-                  <span class="save-menu-sub">استرجاع كامل البيانات من ملف (.db) محفوظ على الجهاز</span>
+                  <span class="save-menu-sub">اختيار ملف الحفظ (.db أو .json) من جهازك لاسترجاع البيانات</span>
                 </span>
               </label>
             </div>
@@ -4231,14 +4249,14 @@
                 <span class="m-ico ico-od">☁️</span>
                 <span class="save-menu-text">
                   <span class="save-menu-title">حفظ تلقائي على OneDrive</span>
-                  <span class="save-menu-sub">مزامنة فورية بضغطة واحدة مع مجلد OneDrive</span>
+                  <span class="save-menu-sub">تحديد مكان واسم مجلد OneDrive وبداخله نسختين (SQLite و JSON) بالتاريخ والوقت مع الحفظ التلقائي وعند الخروج</span>
                 </span>
               </button>
               <button type="button" class="menu-item" id="quickRestoreOneDriveBtn">
                 <span class="m-ico ico-od">📥</span>
                 <span class="save-menu-text">
                   <span class="save-menu-title">استعادة قاعدة البيانات من OneDrive</span>
-                  <span class="save-menu-sub">فتح أحدث نسخة محفوظة في OneDrive</span>
+                  <span class="save-menu-sub">اختيار ملف الحفظ المطلوب استعادته من OneDrive</span>
                 </span>
               </button>
               <button type="button" class="menu-item" id="saveSqliteDriveBtn">
@@ -4288,7 +4306,7 @@
 
         <input type="file" id="importFileInput" class="hidden-file-input" accept=".xlsx,.xls,.csv,.pdf" />
         <input type="file" id="restoreBackupInput" class="hidden-file-input" accept=".json" />
-        <input type="file" id="restoreSqliteDbInput" class="hidden-file-input" accept=".db,.sqlite,.sqlite3" />
+        <input type="file" id="restoreSqliteDbInput" class="hidden-file-input" accept=".db,.sqlite,.sqlite3,.json" />
 
         <div id="studioCustomTabsMount" style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
         <div id="studioTransferBtnsMount" style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
@@ -6408,57 +6426,91 @@
     </div>
   </div>
 
-  <!-- نافذة حفظ قاعدة البيانات (SQLite + JSON) على الجهاز داخل مجلد غير مضغوط بالاسم والتاريخ والوقت -->
+  <!-- نافذة حفظ قاعدة البيانات (المحلي أو OneDrive) داخل مجلد بالاسم المختار وبداخله نسختين بالتاريخ والوقت -->
   <div class="modal-backdrop" id="sqliteDeviceSaveModal" style="z-index:10049;background:rgba(9,13,22,0.72);backdrop-filter:blur(4px);">
     <div class="modal-box unified-modal-shell">
-      <div class="mex-header">
+      <div class="mex-header" id="sqliteSaveModalHeader">
         <div>
-          <h3>🗄️ حفظ قاعدة بيانات على الجهاز (SQLite + JSON)</h3>
-          <div style="font-size:12px;color:#dbeafe;margin-top:3px;">إنشاء مجلد عادي (غير مضغوط) بالاسم والتاريخ والوقت يحتوي على SQLite و JSON فقط</div>
+          <h3 id="sqliteSaveModalTitle">🗄️ حفظ قاعدة بيانات على الجهاز (SQLite + JSON)</h3>
+          <div id="sqliteSaveModalSub" style="font-size:12px;color:#dbeafe;margin-top:3px;">حدّد موقع واسم المجلد بنفسك — يُحفظ بداخله نسختين (SQLite و JSON) بالاسم والتاريخ والوقت</div>
         </div>
         <button type="button" id="closeSqliteDeviceSaveModalBtn" aria-label="إغلاق" style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);color:#ffffff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:15px;font-weight:900;flex-shrink:0;">✕</button>
       </div>
       <div class="mex-body">
         <div>
-          <label for="sqliteFolderBaseNameInput" style="display:block;font-size:13px;font-weight:800;color:#0f172a;margin-bottom:5px;">اسم المجلد وقاعدة البيانات (يُضاف إليه التاريخ والوقت تلقائياً):</label>
+          <label for="sqliteFolderBaseNameInput" style="display:block;font-size:13px;font-weight:800;color:#0f172a;margin-bottom:5px;">اسم المجلد والملف (تحدّده بنفسك):</label>
           <input type="text" id="sqliteFolderBaseNameInput" placeholder="مثال: حسابات_المزرعة" style="width:100%;padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:13.5px;font-weight:800;box-sizing:border-box;" />
         </div>
 
         <div class="mex-preview-box">
-          <div class="mex-preview-label">📁 المجلد الذي سيتم إنشاؤه ومحتوياته (SQLite و JSON فقط — بدون ضغط):</div>
+          <div class="mex-preview-label">📁 المجلد وبداخله النسختين (باسم الملف متبوعاً بالتاريخ والوقت — بدون ضغط):</div>
           <div class="mex-preview-filename" id="sqlitePreviewFolderName">—</div>
-          <div style="font-size:11.5px;font-weight:700;margin-top:4px;line-height:1.65;">
-            <div>🗄️ قاعدة البيانات الرئيسية (SQLite للحفظ التلقائي): <strong id="sqlitePreviewMainDb" style="direction:ltr;display:inline-block;">—</strong></div>
-            <div>🗂️ نسخة مؤرخة بتاريخ الإنشاء (SQLite): <strong id="sqlitePreviewDatedCopy" style="direction:ltr;display:inline-block;">—</strong></div>
-            <div>📄 نسخة البيانات (JSON): <strong id="sqlitePreviewJsonCopy" style="direction:ltr;display:inline-block;">—</strong></div>
+          <div style="font-size:11.8px;font-weight:700;margin-top:6px;line-height:1.75;">
+            <div>🗄️ النسخة الأولى (SQLite): <strong id="sqlitePreviewMainDb" style="direction:ltr;display:inline-block;">—</strong></div>
+            <div>📄 النسخة الثانية (JSON): <strong id="sqlitePreviewJsonCopy" style="direction:ltr;display:inline-block;">—</strong></div>
           </div>
         </div>
 
-        <label style="display:flex;align-items:center;gap:8px;font-size:12.8px;font-weight:800;cursor:pointer;padding:8px 10px;border-radius:9px;border:1px solid rgba(148,163,184,0.35);">
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.6px;font-weight:800;cursor:pointer;padding:8px 10px;border-radius:9px;border:1px solid rgba(148,163,184,0.35);">
           <input type="checkbox" id="sqliteEnableAutoSaveCheck" checked />
-          <span>⚡ تفعيل الحفظ التلقائي وحفظ نسخة احتياطية عند الخروج أو الإغلاق داخل هذا المجلد</span>
+          <span>⚡ تفعيل الحفظ التلقائي واليدوي وحفظ نسخة تلقائياً عند الخروج أو ضغط زر (✕) داخل هذا المجلد</span>
         </label>
+
+        <div id="sqliteIframeNotice" style="display:none;padding:9px 11px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,0.12);font-size:12px;font-weight:700;line-height:1.6;">
+          <div>⚠️ المتصفح يمنع فتح نافذة اختيار المجلد مباشرة داخل الإطار المدمج. لاختيار موقع المجلد على جهازك أو OneDrive مباشرة، افتح التطبيق في نافذة مستقلة:</div>
+          <a id="sqliteOpenStandaloneLink" href="/" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;padding:5px 11px;border-radius:8px;background:#d97706;color:#ffffff;text-decoration:none;font-weight:900;font-size:12px;">🔗 فتح التطبيق في نافذة مستقلة لاختيار المجلد</a>
+        </div>
 
         <div class="mex-folder-bar" id="sqliteLinkedFolderBanner" style="display:none;">
           <div style="font-size:12.5px;font-weight:800;">
-            <span>🟢 مجلد الحفظ المرتبط حالياً: </span>
+            <span id="sqliteLinkedFolderLabel">🟢 المجلد المرتبط حالياً: </span>
             <strong id="sqliteLinkedFolderName">—</strong>
           </div>
-          <button type="button" class="btn" id="sqliteSnapshotInLinkedBtn" style="background:#047857;color:#ffffff;font-weight:900;padding:7px 12px;font-size:12px;">📸 حفظ نسخة مؤرخة الآن داخله</button>
+          <button type="button" class="btn" id="sqliteSnapshotInLinkedBtn" style="background:#047857;color:#ffffff;font-weight:900;padding:7px 12px;font-size:12px;">💾 حفظ يدوي الآن داخله</button>
         </div>
 
         <div class="mex-actions-stack">
           <button type="button" class="mex-action-btn primary" id="sqliteSaveToDeviceFolderBtn" style="background:linear-gradient(135deg,#1d4ed8,#2563eb);border-color:#1d4ed8;">
-            <span class="mex-ico">📁</span>
+            <span class="mex-ico" id="sqliteSaveActionIco">📁</span>
             <span class="mex-txt">
-              <span class="mex-title">اختيار مكان على الجهاز وإنشاء المجلد (SQLite + JSON)</span>
-              <span class="mex-sub">ينشئ مجلداً عادياً بدون ضغط وبداخله ملفات SQLite و JSON فقط مع الحفظ التلقائي والنسخ عند الإغلاق</span>
+              <span class="mex-title" id="sqliteSaveActionTitle">تحديد موقع المجلد على الجهاز وحفظ النسختين</span>
+              <span class="mex-sub" id="sqliteSaveActionSub">تختار المكان بنفسك ويُنشئ مجلداً بالاسم المختار وبداخله نسختين (SQLite و JSON) بالتاريخ والوقت</span>
             </span>
           </button>
         </div>
       </div>
       <div class="mex-footer">
         <button type="button" class="btn btn-outline" id="sqliteDeviceSaveCancelBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة استعادة قاعدة البيانات من OneDrive (اختيار ملف الحفظ) -->
+  <div class="modal-backdrop" id="oneDriveRestoreModal" style="z-index:10050;background:rgba(9,13,22,0.72);backdrop-filter:blur(4px);">
+    <div class="modal-box unified-modal-shell" style="max-width:560px;width:94%;padding:0;overflow:hidden;border-radius:16px;">
+      <div class="mex-header" style="background:linear-gradient(135deg,#0369a1,#0284c7);">
+        <div>
+          <h3>☁️ استعادة قاعدة البيانات من OneDrive</h3>
+          <div style="font-size:12px;color:#e0f2fe;margin-top:3px;">اختر ملف الحفظ المطلوب استعادته (.db أو .json) من مجلد OneDrive</div>
+        </div>
+        <button type="button" id="closeOneDriveRestoreModalBtn" aria-label="إغلاق" style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);color:#ffffff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:15px;font-weight:900;flex-shrink:0;">✕</button>
+      </div>
+      <div class="mex-body" style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <button type="button" class="mex-action-btn primary" id="oneDrivePickFileFromDeviceBtn" style="background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#0369a1;">
+          <span class="mex-ico">📁</span>
+          <span class="mex-txt">
+            <span class="mex-title">اختيار ملف الحفظ مباشرة من مجلد OneDrive على جهازك</span>
+            <span class="mex-sub">تصفّح مجلد OneDrive واختر ملف (.db أو .json) بالتاريخ والوقت المطلوب</span>
+          </span>
+        </button>
+
+        <div style="font-size:12.5px;font-weight:800;opacity:0.85;">أو اختر من ملفات الحفظ المحفوظة في OneDrive:</div>
+        <div id="oneDriveFilesList" style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px;">
+          <div style="font-size:12.5px;opacity:0.75;text-align:center;padding:14px;">جاري البحث عن ملفات الحفظ...</div>
+        </div>
+      </div>
+      <div class="mex-footer" style="padding:12px 16px;display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" id="oneDriveRestoreCancelBtn">إغلاق</button>
       </div>
     </div>
   </div>
@@ -11148,33 +11200,34 @@ let activeModule = 'sales';
       const dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const timeStr = String(now.getHours()).padStart(2, '0') + '-' + String(now.getMinutes()).padStart(2, '0') + '-' + String(now.getSeconds()).padStart(2, '0');
       const baseNm = sanitizeSqliteFolderBaseName(customBase);
+      const stamped = baseNm + '_' + dateStr + '_' + timeStr;
       return {
         baseNm: baseNm,
         dateStr: dateStr,
         timeStr: timeStr,
-        folderName: baseNm + '_' + dateStr + '_' + timeStr,
-        dbFileName: baseNm + '.db',
-        datedDbFileName: 'نسخة_' + baseNm + '_' + dateStr + '_' + timeStr + '.db',
-        jsonFileName: baseNm + '_' + dateStr + '_' + timeStr + '.json'
+        folderName: baseNm,
+        dbFileName: stamped + '.db',
+        datedDbFileName: stamped + '.db',
+        jsonFileName: stamped + '.json'
       };
     }
 
     async function createBackupFolderWithDatabase(opts) {
       const cfg = opts || {};
+      const isOneDriveMode = cfg.mode === 'onedrive';
       const now = new Date();
       const names = buildSqliteFolderNames(cfg.customBaseName || '', now);
       const dateStr = names.dateStr;
       const baseNm = names.baseNm;
       const folderName = names.folderName;
       const dbFileName = names.dbFileName;
-      const datedDbFileName = names.datedDbFileName;
       const jsonFileName = names.jsonFileName;
       const enableAutoSave = cfg.enableAutoSave !== false;
 
       const backupObj = buildFullBackupJsonObject(now, {
+        source: isOneDriveMode ? 'OneDrive' : 'LocalDevice',
         folderName: folderName,
         dbFileName: dbFileName,
-        datedDbFileName: datedDbFileName,
         jsonFileName: jsonFileName
       });
       const jsonContent = JSON.stringify(backupObj, null, 2);
@@ -11193,17 +11246,17 @@ let activeModule = 'sales';
         }
       } catch (e) {}
 
-      // 1. Always create the uncompressed backup folder (SQLite + JSON ONLY) on server disk
+      // 1. Always save the exact chosen folder + 2 timestamped copies (SQLite + JSON) on server disk
+      const endpoint = isOneDriveMode ? '/api/disk-db/use-onedrive' : '/api/backup-folder';
       let serverRes = null;
       try {
-        const resp = await fetch('/api/backup-folder', {
+        const resp = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             baseName: baseNm,
             folderName: folderName,
             dbFileName: dbFileName,
-            datedDbFileName: datedDbFileName,
             jsonFileName: jsonFileName,
             sqliteBase64: sqliteBytes ? uint8BytesToBase64(sqliteBytes) : '',
             backupJson: backupObj
@@ -11214,114 +11267,145 @@ let activeModule = 'sales';
         }
       } catch (e) {}
 
-      // 2. Create real uncompressed folder directly on user's device (SQLite + JSON ONLY — NO ZIP, NO TXT)
+      // 2. Ask user to pick the exact location on their device / OneDrive and create <folderName>/ with ONLY the 2 timestamped copies (.db & .json)
       let savedDirectFolder = false;
+      let pickerBlockedReason = '';
       if (typeof window.showDirectoryPicker === 'function') {
         try {
-          const parentHandle = await window.showDirectoryPicker({ mode: 'readwrite', startIn: 'documents' });
+          const parentHandle = await window.showDirectoryPicker({
+            id: isOneDriveMode ? 'farm_accounts_onedrive_dir' : 'farm_accounts_local_dir',
+            mode: 'readwrite',
+            startIn: 'documents'
+          });
           const subFolderHandle = await parentHandle.getDirectoryHandle(folderName, { create: true });
 
-          let mainDbHandle = null;
           if (sqliteBytes) {
-            mainDbHandle = await subFolderHandle.getFileHandle(dbFileName, { create: true });
-            const dbWritable = await mainDbHandle.createWritable();
+            const dbHandle = await subFolderHandle.getFileHandle(dbFileName, { create: true });
+            const dbWritable = await dbHandle.createWritable();
             await dbWritable.write(sqliteBytes);
             await dbWritable.close();
-
-            // نسخة SQLite مؤرخة بتاريخ ووقت الإنشاء داخل نفس المجلد
-            const datedHandle = await subFolderHandle.getFileHandle(datedDbFileName, { create: true });
-            const datedWritable = await datedHandle.createWritable();
-            await datedWritable.write(sqliteBytes);
-            await datedWritable.close();
           }
 
-          // نسخة JSON فقط بجانب SQLite داخل نفس المجلد
           const jsonHandle = await subFolderHandle.getFileHandle(jsonFileName, { create: true });
           const jsonWritable = await jsonHandle.createWritable();
           await jsonWritable.write(jsonContent);
           await jsonWritable.close();
 
-          if (enableAutoSave && mainDbHandle) {
-            linkedDiskDbHandle = mainDbHandle;
+          if (isOneDriveMode) {
+            linkedOneDriveFolderHandle = subFolderHandle;
+            await idbPutDirHandle('onedrive_folder', subFolderHandle);
+            isOneDrivePathActive = true;
+            persistLinkedOneDriveMeta({
+              baseName: baseNm,
+              folderName: folderName,
+              createdDateStr: dateStr,
+              autoCopiesEnabled: enableAutoSave,
+              lastAutoDbFile: '',
+              lastAutoJsonFile: ''
+            });
+          } else {
             linkedDiskDbFolderHandle = subFolderHandle;
+            await idbPutDirHandle('local_folder', subFolderHandle);
             persistLinkedDiskDbMeta({
               baseName: baseNm,
               folderName: folderName,
               createdDateStr: dateStr,
-              autoCopiesEnabled: true
+              autoCopiesEnabled: enableAutoSave,
+              lastAutoDbFile: '',
+              lastAutoJsonFile: ''
             });
-            sqliteDbFileName = dbFileName;
-            const badge = document.getElementById('saveStatusBadge');
-            if (badge) {
-              badge.textContent = '🟢 حفظ تلقائي في مجلد (' + folderName + ') • ' + formatShortTimeNow();
-              badge.className = 'save-badge saved';
-            }
           }
 
+          sqliteDbFileName = dbFileName;
+          const badge = document.getElementById('saveStatusBadge');
+          if (badge) {
+            badge.textContent = (isOneDriveMode ? '☁️ حفظ تلقائي OneDrive (' : '🟢 حفظ تلقائي في مجلد (') + folderName + ') • ' + formatShortTimeNow();
+            badge.className = 'save-badge saved';
+          }
           savedDirectFolder = true;
         } catch (fsErr) {
           if (fsErr && fsErr.name === 'AbortError') {
-            showToast('تم إلغاء اختيار مكان الحفظ على الجهاز.', false);
+            showToast('تم إلغاء اختيار موقع المجلد.', false);
             return { ok: false, folderName: folderName, cancelledLocal: true };
           }
-          // Fall through to uncompressed direct file save (never ZIP!)
+          pickerBlockedReason = (fsErr && fsErr.name === 'SecurityError') ? 'iframe' : 'unsupported';
         }
+      } else {
+        pickerBlockedReason = 'unsupported';
       }
 
-      // Always remember the created folder metadata so exit/close saves directly inside it
-      if (!savedDirectFolder && enableAutoSave) {
-        persistLinkedDiskDbMeta({
-          baseName: baseNm,
-          folderName: folderName,
-          createdDateStr: dateStr,
-          autoCopiesEnabled: true
-        });
+      // Persist chosen folder metadata even when picker is blocked in iframe
+      if (!savedDirectFolder) {
+        if (isOneDriveMode) {
+          isOneDrivePathActive = true;
+          persistLinkedOneDriveMeta({
+            baseName: baseNm,
+            folderName: folderName,
+            createdDateStr: dateStr,
+            autoCopiesEnabled: enableAutoSave
+          });
+        } else {
+          persistLinkedDiskDbMeta({
+            baseName: baseNm,
+            folderName: folderName,
+            createdDateStr: dateStr,
+            autoCopiesEnabled: enableAutoSave
+          });
+        }
         sqliteDbFileName = dbFileName;
         const badge = document.getElementById('saveStatusBadge');
         if (badge) {
-          badge.textContent = '🟢 مجلد الحفظ النشط (' + folderName + ') • ' + formatShortTimeNow();
+          badge.textContent = (isOneDriveMode ? '☁️ مجلد OneDrive (' : '🟢 مجلد الحفظ (') + folderName + ') • ' + formatShortTimeNow();
           badge.className = 'save-badge saved';
         }
-      }
 
-      // 3. Fallback when browser blocks showDirectoryPicker (e.g. iframe / Firefox): save uncompressed SQLite + JSON directly (NO ZIP!)
-      if (!savedDirectFolder) {
+        // Download the 2 uncompressed copies directly (NO ZIP) so user always has both timestamped files immediately
         if (sqliteBytes) {
-          downloadBlobFile(sqliteBytes, 'application/x-sqlite3', datedDbFileName);
+          downloadBlobFile(sqliteBytes, 'application/x-sqlite3', dbFileName);
         }
         setTimeout(function() {
           downloadBlobFile(jsonContent, 'application/json;charset=utf-8;', jsonFileName);
         }, 220);
+
+        if (pickerBlockedReason === 'iframe') {
+          const notice = document.getElementById('sqliteIframeNotice');
+          if (notice) notice.style.display = 'block';
+        }
       }
 
-      // 4. Optional Google Apps Script Drive folder backup if active
-      if (cfg.alsoDrive && typeof google !== 'undefined' && google.script && google.script.run) {
-        try {
-          const htmlSnap = buildEmbeddedHtmlSnapshot();
-          google.script.run
-            .withSuccessHandler(function() {
-              showToast('✅ تم إنشاء المجلد (' + folderName + ') بملفات SQLite و JSON فقط وحفظها على Drive.', false);
-            })
-            .withFailureHandler(function() {
-              showToast('✅ تم إنشاء المجلد (' + folderName + ') بملفات SQLite و JSON فقط بنجاح.', false);
-            })
-            .saveBackupToDriveFolder(backupObj, htmlSnap);
-          return { ok: true, folderName: folderName, savedDirectFolder: savedDirectFolder };
-        } catch (e) {}
+      if (savedDirectFolder) {
+        showToast(
+          '✅ تم إنشاء المجلد (' + folderName + ') في الموقع المحدد وبداخله النسختين (' + dbFileName + ' و ' + jsonFileName + ')' +
+          (enableAutoSave ? ' مع تفعيل الحفظ التلقائي وعند الخروج.' : '.'),
+          false
+        );
+      } else if (pickerBlockedReason === 'iframe') {
+        showToast(
+          '✅ تم حفظ النسختين (' + dbFileName + ' و ' + jsonFileName + ') داخل مجلد (' + folderName + '). لاختيار مسار مباشر على جهازك افتح التطبيق في نافذة مستقلة.',
+          false
+        );
+      } else {
+        showToast(
+          '✅ تم حفظ النسختين غير المضغوطتين (' + dbFileName + ' و ' + jsonFileName + ') لمجلد (' + folderName + ') بنجاح.',
+          false
+        );
       }
 
-      const modeNote = savedDirectFolder
-        ? ('تم إنشاء المجلد غير المضغوط (' + folderName + ') على جهازك وبداخله SQLite و JSON فقط' + (enableAutoSave ? ' مع تفعيل الحفظ التلقائي والنسخ عند الإغلاق' : ''))
-        : ('تم إنشاء المجلد غير المضغوط (' + folderName + ') وحفظ نسختي SQLite (.db) و JSON (.json) بدون ضغط');
-      showToast('✅ ' + modeNote + ' بنجاح.', false);
-      return { ok: true, folderName: folderName, savedDirectFolder: savedDirectFolder };
+      return {
+        ok: true,
+        folderName: folderName,
+        dbFileName: dbFileName,
+        jsonFileName: jsonFileName,
+        savedDirectFolder: savedDirectFolder,
+        pickerBlockedReason: pickerBlockedReason
+      };
     }
 
     const backupDbBtnEl = document.getElementById('backupDbDownloadBtn');
     if (backupDbBtnEl) {
       backupDbBtnEl.addEventListener('click', async function() {
         closeAllDropdowns();
-        await createBackupFolderWithDatabase({ alsoDrive: false });
+        openSqliteDeviceSaveModal('local');
       });
     }
 
@@ -11332,37 +11416,24 @@ let activeModule = 'sales';
         e.target.value = '';
         if (!file) return;
         closeAllDropdowns();
-        if (!browserSqliteSQL) {
-          try { await initBrowserSqlite(); }
-          catch (err) { showToast('تعذر تشغيل محرك SQLite: ' + err.message, true); return; }
-        }
         try {
-          const buf = await file.arrayBuffer();
-          const bytes = new Uint8Array(buf);
-          const header = String.fromCharCode.apply(null, bytes.slice(0, 15));
-          if (header !== 'SQLite format 3') {
-            showToast('الملف المختار ليس قاعدة بيانات SQLite صالحة (.db).', true);
+          if (/\.json$/i.test(file.name)) {
+            const rawTxt = String(await file.text()).replace(/^\uFEFF/, '').trim();
+            const parsed = JSON.parse(rawTxt);
+            const total = applyRestoredJsonPayload(parsed);
+            showToast('✅ تم استيراد ملف الحفظ (' + file.name + ') بنجاح — إجمالي ' + total + ' قيد.', false);
             return;
           }
-          if (browserSqliteDb) { try { browserSqliteDb.close(); } catch (e2) {} }
-          browserSqliteDb = new browserSqliteSQL.Database(bytes);
-          browserSqliteDb.run(BROWSER_SQLITE_SCHEMA);
-          browserSqliteReady = true;
-          sqliteDbFileName = file.name;
-          const boot = readAllFromBrowserSqlite();
-          applySqliteSettings(boot.settings);
-          applyBootstrapData(boot, false);
-          await idbPutSqliteBytes(bytes);
-          persistLocalSnapshot();
-          const badge = document.getElementById('saveStatusBadge');
-          if (badge) {
-            badge.textContent = '🟢 قاعدة بيانات SQLite نشطة (' + sqliteDbFileName + ')';
-            badge.className = 'save-badge saved';
+          if (!browserSqliteSQL) {
+            await initBrowserSqlite();
           }
+          const buf = await file.arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          const boot = await applyRestoredSqliteBytes(bytes, file.name);
           if (isSqliteEnv() && sqliteModeActive) {
             saveToDrive(true);
           }
-          showToast('تم استيراد قاعدة بيانات SQLite (' + file.name + ') بنجاح — إجمالي ' + boot.totalRows + ' قيد.', false);
+          showToast('✅ تم استيراد قاعدة بيانات SQLite (' + file.name + ') بنجاح — إجمالي ' + boot.totalRows + ' قيد.', false);
         } catch (err) {
           showToast('تعذر قراءة ملف قاعدة البيانات: ' + err.message, true);
         }
@@ -11561,105 +11632,7 @@ let activeModule = 'sales';
     }
 
     async function activateOneDriveDbSave() {
-      try {
-        const now = new Date();
-        const names = buildSqliteFolderNames(masterFileName || 'farm_accounts', now);
-        const backupObj = buildFullBackupJsonObject(now, { source: 'OneDrive', dbFileName: names.dbFileName });
-        const jsonContent = JSON.stringify(backupObj, null, 2);
-
-        let sqliteBytes = null;
-        if (!browserSqliteReady && typeof initBrowserSqlite === 'function') {
-          await initBrowserSqlite();
-        }
-        if (browserSqliteReady && browserSqliteDb && typeof saveAllToBrowserSqlite === 'function') {
-          const sv = await saveAllToBrowserSqlite();
-          if (sv && sv.bytes && sv.bytes.length > 16) sqliteBytes = sv.bytes;
-        }
-
-        // 1. Always sync to server OneDrive target (real OS OneDrive folder on desktop, or persistent OneDrive sync vault on web)
-        let serverRes = null;
-        try {
-          const resp = await fetch('/api/disk-db/use-onedrive', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              baseName: names.baseNm,
-              dbFileName: names.dbFileName,
-              datedDbFileName: names.datedDbFileName,
-              sqliteBase64: sqliteBytes ? uint8BytesToBase64(sqliteBytes) : '',
-              backupJson: backupObj
-            })
-          });
-          if (resp.ok) serverRes = await resp.json().catch(function() { return null; });
-        } catch (e) {}
-
-        // 2. If running in browser without local OS OneDrive detected, also allow linking the user's OneDrive folder on device directly
-        let linkedDeviceOneDrive = false;
-        if ((!serverRes || !serverRes.hasLocalOsOneDrive) && typeof window.showDirectoryPicker === 'function') {
-          try {
-            const pickedDir = await window.showDirectoryPicker({ mode: 'readwrite', startIn: 'documents' });
-            const odFolder = await pickedDir.getDirectoryHandle('FarmAccounts_OneDrive', { create: true });
-            if (sqliteBytes) {
-              const mainH = await odFolder.getFileHandle(names.dbFileName, { create: true });
-              const w1 = await mainH.createWritable();
-              await w1.write(sqliteBytes);
-              await w1.close();
-              const datedH = await odFolder.getFileHandle(names.datedDbFileName, { create: true });
-              const w2 = await datedH.createWritable();
-              await w2.write(sqliteBytes);
-              await w2.close();
-              if (!linkedDiskDbHandle) linkedDiskDbHandle = mainH;
-            }
-            const jsonH = await odFolder.getFileHandle(names.baseNm + '.json', { create: true });
-            const w3 = await jsonH.createWritable();
-            await w3.write(jsonContent);
-            await w3.close();
-            linkedOneDriveFolderHandle = odFolder;
-            if (!linkedDiskDbFolderHandle) {
-              linkedDiskDbFolderHandle = odFolder;
-              persistLinkedDiskDbMeta({
-                baseName: names.baseNm,
-                folderName: 'FarmAccounts_OneDrive',
-                createdDateStr: names.dateStr,
-                autoCopiesEnabled: true
-              });
-            }
-            linkedDeviceOneDrive = true;
-          } catch (pickerErr) {
-            // If user cancelled or iframe restricted showDirectoryPicker, server OneDrive sync still succeeded
-          }
-        }
-
-        if (serverRes && serverRes.ok) {
-          diskDbFullPath = serverRes.dbPath || ('OneDrive/' + names.dbFileName);
-          sqliteDbFileName = serverRes.dbFile || names.dbFileName;
-        } else if (linkedDeviceOneDrive) {
-          diskDbFullPath = 'OneDrive/FarmAccounts_OneDrive/' + names.dbFileName;
-          sqliteDbFileName = names.dbFileName;
-        } else {
-          throw new Error('تعذر الاتصال بخدمة الحفظ على OneDrive.');
-        }
-
-        isOneDrivePathActive = true;
-        const input = document.getElementById('diskDbPathInput');
-        const note = document.getElementById('diskDbStatusNote');
-        if (input) input.value = diskDbFullPath;
-        if (note) note.textContent = '☁️ تم تفعيل الحفظ التلقائي على OneDrive (SQLite + JSON) بنجاح!';
-        const badge = document.getElementById('saveStatusBadge');
-        if (badge) {
-          badge.textContent = '☁️ محفوظ على OneDrive (' + sqliteDbFileName + ') • ' + formatShortTimeNow();
-          badge.title = diskDbFullPath;
-          badge.className = 'save-badge saved';
-        }
-        showToast(
-          linkedDeviceOneDrive
-            ? '☁️ تم ربط مجلد OneDrive على جهازك وحفظ SQLite و JSON وتفعيل المزامنة التلقائية بنجاح!'
-            : ((serverRes && serverRes.message) || '☁️ تم تفعيل الحفظ التلقائي على OneDrive بنجاح!'),
-          false
-        );
-      } catch (err) {
-        showToast(err.message || 'تعذر تفعيل الحفظ التلقائي على OneDrive.', true);
-      }
+      openSqliteDeviceSaveModal('onedrive');
     }
 
     const diskDbOneDriveEl = document.getElementById('diskDbOneDriveBtn');
@@ -11670,7 +11643,7 @@ let activeModule = 'sales';
     if (quickOneDriveEl) {
       quickOneDriveEl.addEventListener('click', function() {
         closeAllDropdowns();
-        activateOneDriveDbSave();
+        openSqliteDeviceSaveModal('onedrive');
       });
     }
 
@@ -11707,66 +11680,170 @@ let activeModule = 'sales';
       });
     }
 
+    function closeOneDriveRestoreModal() {
+      const m = document.getElementById('oneDriveRestoreModal');
+      if (m) m.classList.remove('open');
+    }
+
     async function restoreFromOneDriveDb() {
-      try {
-        // 1. If a OneDrive device folder is already linked in this session, restore the newest .db or .json directly from it
-        if (linkedOneDriveFolderHandle && typeof linkedOneDriveFolderHandle.values === 'function') {
-          let newestDb = null;
-          let newestJson = null;
-          for await (const entry of linkedOneDriveFolderHandle.values()) {
-            if (entry.kind !== 'file') continue;
-            const f = await entry.getFile();
-            if (/\.(db|sqlite|sqlite3)$/i.test(f.name) && f.size > 16) {
-              if (!newestDb || f.lastModified > newestDb.lastModified) newestDb = f;
-            } else if (/\.json$/i.test(f.name) && f.size > 16) {
-              if (!newestJson || f.lastModified > newestJson.lastModified) newestJson = f;
+      closeAllDropdowns();
+      const modal = document.getElementById('oneDriveRestoreModal');
+      const listEl = document.getElementById('oneDriveFilesList');
+      if (!modal || !listEl) {
+        try {
+          const picked = await pickAndRestoreLocalOneDriveFile();
+          if (picked && picked.ok) {
+            showToast('☁️ تمت استعادة (' + picked.fileName + ') بنجاح — إجمالي ' + picked.totalRows + ' قيد.', false);
+          }
+        } catch (err) {
+          showToast('تعذر الاستعادة من OneDrive: ' + err.message, true);
+        }
+        return;
+      }
+
+      listEl.innerHTML = '<div style="font-size:12.5px;opacity:0.75;text-align:center;padding:14px;">⏳ جاري تحميل قائمة ملفات الحفظ في OneDrive...</div>';
+      modal.classList.add('open');
+
+      const candidates = [];
+      // 1. Scan linked OneDrive device folder if permitted
+      if (linkedOneDriveFolderHandle && typeof linkedOneDriveFolderHandle.values === 'function') {
+        try {
+          const okPerm = await ensureDirHandlePermission(linkedOneDriveFolderHandle, true);
+          if (okPerm) {
+            for await (const entry of linkedOneDriveFolderHandle.values()) {
+              if (entry.kind !== 'file') continue;
+              const f = await entry.getFile();
+              const isDb = /\.(db|sqlite|sqlite3)$/i.test(f.name);
+              const isJson = /\.json$/i.test(f.name);
+              if ((!isDb && !isJson) || f.size <= 16) continue;
+              candidates.push({
+                source: 'handle',
+                fileObj: f,
+                fileName: f.name,
+                folderName: (linkedOneDriveMeta && linkedOneDriveMeta.folderName) || linkedOneDriveFolderHandle.name || 'OneDrive',
+                format: isDb ? 'sqlite' : 'json',
+                size: f.size,
+                mtimeMs: f.lastModified || 0
+              });
             }
           }
-          if (newestDb) {
-            const bytes = new Uint8Array(await newestDb.arrayBuffer());
-            const boot = await applyRestoredSqliteBytes(bytes, newestDb.name);
-            showToast('☁️ تمت استعادة قاعدة البيانات (' + newestDb.name + ') من مجلد OneDrive بنجاح — إجمالي ' + boot.totalRows + ' قيد.', false);
-            return;
-          }
-          if (newestJson) {
-            const parsed = JSON.parse(String(await newestJson.text()).replace(/^\uFEFF/, '').trim());
-            const total = applyRestoredJsonPayload(parsed);
-            showToast('☁️ تمت استعادة البيانات (' + newestJson.name + ') من مجلد OneDrive بنجاح — إجمالي ' + total + ' قيد.', false);
-            return;
-          }
-        }
-
-        // 2. Restore latest backup from server OneDrive directory / OneDrive sync vault
-        const resp = await fetch('/api/disk-db/restore-onedrive', { method: 'GET', cache: 'no-store' });
-        if (resp.ok) {
-          const fmt = (resp.headers.get('X-OneDrive-Format') || '').toLowerCase();
-          const rawName = resp.headers.get('X-OneDrive-Filename') || 'farm_accounts.db';
-          let srcName = rawName;
-          try { srcName = decodeURIComponent(rawName); } catch (e) {}
-
-          if (fmt === 'json' || (resp.headers.get('Content-Type') || '').indexOf('application/json') !== -1) {
-            const parsed = await resp.json();
-            const total = applyRestoredJsonPayload(parsed);
-            showToast('☁️ تمت استعادة نسخة OneDrive (' + srcName + ') بنجاح — إجمالي ' + total + ' قيد.', false);
-            return;
-          }
-          const buf = await resp.arrayBuffer();
-          const bytes = new Uint8Array(buf);
-          const boot = await applyRestoredSqliteBytes(bytes, srcName);
-          showToast('☁️ تمت استعادة قاعدة البيانات (' + srcName + ') من OneDrive بنجاح — إجمالي ' + boot.totalRows + ' قيد.', false);
-          return;
-        }
-
-        // 3. No saved OneDrive backup yet on server -> let user pick their OneDrive .db/.json file directly from device
-        showToast('لا توجد نسخة محفوظة مسبقاً على OneDrive — اختر ملف قاعدة البيانات (.db أو .json) من مجلد OneDrive على جهازك.', false);
-        const picked = await pickAndRestoreLocalOneDriveFile();
-        if (picked && picked.ok) {
-          showToast('☁️ تمت استعادة (' + picked.fileName + ') من OneDrive بنجاح — إجمالي ' + picked.totalRows + ' قيد.', false);
-        }
-      } catch (err) {
-        showToast('تعذر الاستعادة من OneDrive: ' + err.message, true);
+        } catch (e) {}
       }
+
+      // 2. Fetch saved OneDrive files from server
+      try {
+        const resp = await fetch('/api/disk-db/onedrive-files', { cache: 'no-store' });
+        if (resp.ok) {
+          const data = await resp.json().catch(function() { return { files: [] }; });
+          if (data && Array.isArray(data.files)) {
+            data.files.forEach(function(item) {
+              const dup = candidates.some(function(c) { return c.fileName === item.fileName && Math.abs((c.size || 0) - (item.size || 0)) < 16; });
+              if (!dup) {
+                candidates.push({
+                  source: 'server',
+                  relPath: item.relPath,
+                  fileName: item.fileName,
+                  folderName: item.folderName || 'OneDrive',
+                  format: item.format || (/\.json$/i.test(item.fileName) ? 'json' : 'sqlite'),
+                  size: item.size || 0,
+                  mtimeMs: item.mtimeMs || 0
+                });
+              }
+            });
+          }
+        }
+      } catch (e) {}
+
+      candidates.sort(function(a, b) { return (b.mtimeMs || 0) - (a.mtimeMs || 0); });
+
+      if (!candidates.length) {
+        listEl.innerHTML = '<div style="font-size:12.5px;opacity:0.8;text-align:center;padding:16px;border:1px dashed rgba(148,163,184,0.45);border-radius:10px;">لا توجد ملفات محفوظة في قائمة OneDrive بعد.<br/>اضغط على الزر أعلاه لاختيار ملف الحفظ (.db أو .json) مباشرة من مجلد OneDrive على جهازك.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      candidates.forEach(function(item) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mex-action-btn';
+        btn.style.cssText = 'text-align:right;padding:10px 12px;width:100%;';
+        const kb = Math.max(1, Math.round((item.size || 0) / 1024));
+        const dtStr = item.mtimeMs ? new Date(item.mtimeMs).toLocaleString('ar-EG') : '';
+        const badgeLabel = item.format === 'sqlite' ? 'SQLite (.db)' : 'JSON (.json)';
+        const ico = item.format === 'sqlite' ? '🗄️' : '📄';
+        btn.innerHTML =
+          '<span class="mex-ico">' + ico + '</span>' +
+          '<span class="mex-txt">' +
+            '<span class="mex-title" style="direction:ltr;text-align:right;display:block;">' + escapeHtml(item.fileName) + '</span>' +
+            '<span class="mex-sub">📁 ' + escapeHtml(item.folderName) + ' • ' + badgeLabel + ' • ' + kb + ' KB' + (dtStr ? (' • ' + escapeHtml(dtStr)) : '') + '</span>' +
+          '</span>';
+        btn.addEventListener('click', async function() {
+          try {
+            if (item.source === 'handle' && item.fileObj) {
+              if (item.format === 'json') {
+                const parsed = JSON.parse(String(await item.fileObj.text()).replace(/^\uFEFF/, '').trim());
+                const total = applyRestoredJsonPayload(parsed);
+                closeOneDriveRestoreModal();
+                showToast('☁️ تمت استعادة ملف الحفظ (' + item.fileName + ') من OneDrive بنجاح — إجمالي ' + total + ' قيد.', false);
+              } else {
+                const bytes = new Uint8Array(await item.fileObj.arrayBuffer());
+                const boot = await applyRestoredSqliteBytes(bytes, item.fileName);
+                closeOneDriveRestoreModal();
+                showToast('☁️ تمت استعادة قاعدة البيانات (' + item.fileName + ') من OneDrive بنجاح — إجمالي ' + boot.totalRows + ' قيد.', false);
+              }
+              return;
+            }
+            const r = await fetch('/api/disk-db/restore-onedrive?file=' + encodeURIComponent(item.relPath || item.fileName), { cache: 'no-store' });
+            if (!r.ok) {
+              const errObj = await r.json().catch(function() { return {}; });
+              throw new Error((errObj && errObj.error) || 'تعذر تحميل الملف المختار من OneDrive.');
+            }
+            const fmt = (r.headers.get('X-OneDrive-Format') || item.format || '').toLowerCase();
+            if (fmt === 'json') {
+              const parsed = await r.json();
+              const total = applyRestoredJsonPayload(parsed);
+              closeOneDriveRestoreModal();
+              showToast('☁️ تمت استعادة ملف الحفظ (' + item.fileName + ') من OneDrive بنجاح — إجمالي ' + total + ' قيد.', false);
+            } else {
+              const bytes = new Uint8Array(await r.arrayBuffer());
+              const boot = await applyRestoredSqliteBytes(bytes, item.fileName);
+              closeOneDriveRestoreModal();
+              showToast('☁️ تمت استعادة قاعدة البيانات (' + item.fileName + ') من OneDrive بنجاح — إجمالي ' + boot.totalRows + ' قيد.', false);
+            }
+          } catch (err) {
+            showToast('تعذر الاستعادة من OneDrive: ' + err.message, true);
+          }
+        });
+        listEl.appendChild(btn);
+      });
     }
+
+    (function wireOneDriveRestoreModal() {
+      const modal = document.getElementById('oneDriveRestoreModal');
+      const closeBtn = document.getElementById('closeOneDriveRestoreModalBtn');
+      const cancelBtn = document.getElementById('oneDriveRestoreCancelBtn');
+      const pickBtn = document.getElementById('oneDrivePickFileFromDeviceBtn');
+      if (closeBtn) closeBtn.addEventListener('click', closeOneDriveRestoreModal);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeOneDriveRestoreModal);
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) closeOneDriveRestoreModal();
+        });
+      }
+      if (pickBtn) {
+        pickBtn.addEventListener('click', async function() {
+          try {
+            const picked = await pickAndRestoreLocalOneDriveFile();
+            if (picked && picked.ok) {
+              closeOneDriveRestoreModal();
+              showToast('☁️ تمت استعادة ملف الحفظ (' + picked.fileName + ') من OneDrive بنجاح — إجمالي ' + picked.totalRows + ' قيد.', false);
+            }
+          } catch (err) {
+            showToast('تعذر استعادة الملف المختار: ' + err.message, true);
+          }
+        });
+      }
+    })();
 
     const diskDbRestoreOdEl = document.getElementById('diskDbRestoreOneDriveBtn');
     if (diskDbRestoreOdEl) diskDbRestoreOdEl.addEventListener('click', restoreFromOneDriveDb);
@@ -12562,23 +12639,27 @@ let activeModule = 'sales';
 
     let sqliteSavePreviewTimer = null;
 
+    let sqliteSaveModalMode = 'local';
+
     function updateSqliteDeviceSavePreview() {
       const inp = document.getElementById('sqliteFolderBaseNameInput');
       const names = buildSqliteFolderNames(inp ? inp.value : '');
       const fEl = document.getElementById('sqlitePreviewFolderName');
       const mEl = document.getElementById('sqlitePreviewMainDb');
-      const dEl = document.getElementById('sqlitePreviewDatedCopy');
       const jEl = document.getElementById('sqlitePreviewJsonCopy');
       if (fEl) fEl.textContent = names.folderName + '/';
       if (mEl) mEl.textContent = names.dbFileName;
-      if (dEl) dEl.textContent = names.datedDbFileName;
       if (jEl) jEl.textContent = names.jsonFileName;
 
+      const isOd = sqliteSaveModalMode === 'onedrive';
+      const activeMeta = isOd ? linkedOneDriveMeta : linkedDiskDbMeta;
       const banner = document.getElementById('sqliteLinkedFolderBanner');
+      const bannerLabel = document.getElementById('sqliteLinkedFolderLabel');
       const bannerName = document.getElementById('sqliteLinkedFolderName');
       if (banner && bannerName) {
-        if ((linkedDiskDbFolderHandle || (linkedDiskDbMeta && linkedDiskDbMeta.folderName)) && linkedDiskDbMeta && linkedDiskDbMeta.folderName) {
-          bannerName.textContent = linkedDiskDbMeta.folderName;
+        if (activeMeta && activeMeta.folderName) {
+          if (bannerLabel) bannerLabel.textContent = isOd ? '☁️ مجلد OneDrive المرتبط حالياً: ' : '🟢 المجلد المحلي المرتبط حالياً: ';
+          bannerName.textContent = activeMeta.folderName;
           banner.style.display = 'flex';
         } else {
           banner.style.display = 'none';
@@ -12595,16 +12676,53 @@ let activeModule = 'sales';
       }
     }
 
-    function openSqliteDeviceSaveModal() {
+    function openSqliteDeviceSaveModal(mode) {
       closeAllDropdowns();
+      sqliteSaveModalMode = (mode === 'onedrive') ? 'onedrive' : 'local';
+      const isOd = sqliteSaveModalMode === 'onedrive';
       const modal = document.getElementById('sqliteDeviceSaveModal');
       const inp = document.getElementById('sqliteFolderBaseNameInput');
       if (!modal) {
-        createBackupFolderWithDatabase({ alsoDrive: false });
+        createBackupFolderWithDatabase({ mode: sqliteSaveModalMode, alsoDrive: false });
         return;
       }
+
+      const headerEl = document.getElementById('sqliteSaveModalHeader');
+      const titleEl = document.getElementById('sqliteSaveModalTitle');
+      const subEl = document.getElementById('sqliteSaveModalSub');
+      const actIco = document.getElementById('sqliteSaveActionIco');
+      const actTitle = document.getElementById('sqliteSaveActionTitle');
+      const actSub = document.getElementById('sqliteSaveActionSub');
+      const saveBtn = document.getElementById('sqliteSaveToDeviceFolderBtn');
+
+      if (isOd) {
+        if (headerEl) headerEl.style.background = 'linear-gradient(135deg,#0369a1,#0284c7)';
+        if (titleEl) titleEl.textContent = '☁️ حفظ تلقائي على OneDrive (SQLite + JSON)';
+        if (subEl) subEl.textContent = 'حدّد موقع مجلد OneDrive واسم المجلد بنفسك — يُحفظ بداخله نسختين (SQLite و JSON) بالتاريخ والوقت';
+        if (actIco) actIco.textContent = '☁️';
+        if (actTitle) actTitle.textContent = 'تحديد موقع مجلد OneDrive وحفظ النسختين';
+        if (actSub) actSub.textContent = 'تختار مجلد OneDrive على جهازك ويُنشئ بداخله مجلدك مع نسختي SQLite و JSON بالتاريخ والوقت';
+        if (saveBtn) saveBtn.style.background = 'linear-gradient(135deg,#0284c7,#0369a1)';
+      } else {
+        if (headerEl) headerEl.style.background = '';
+        if (titleEl) titleEl.textContent = '🗄️ حفظ قاعدة بيانات على الجهاز (SQLite + JSON)';
+        if (subEl) subEl.textContent = 'حدّد موقع واسم المجلد بنفسك — يُحفظ بداخله نسختين (SQLite و JSON) بالاسم والتاريخ والوقت';
+        if (actIco) actIco.textContent = '📁';
+        if (actTitle) actTitle.textContent = 'تحديد موقع المجلد على الجهاز وحفظ النسختين';
+        if (actSub) actSub.textContent = 'تختار المكان بنفسك ويُنشئ مجلداً بالاسم المختار وبداخله نسختين (SQLite و JSON) بالتاريخ والوقت';
+        if (saveBtn) saveBtn.style.background = 'linear-gradient(135deg,#1d4ed8,#2563eb)';
+      }
+
+      const notice = document.getElementById('sqliteIframeNotice');
+      const standaloneLink = document.getElementById('sqliteOpenStandaloneLink');
+      if (standaloneLink) standaloneLink.href = window.location.href;
+      let isInIframe = false;
+      try { isInIframe = (window.self !== window.top); } catch (e) { isInIframe = true; }
+      if (notice) notice.style.display = isInIframe ? 'block' : 'none';
+
+      const activeMeta = isOd ? linkedOneDriveMeta : linkedDiskDbMeta;
       if (inp) {
-        inp.value = sanitizeSqliteFolderBaseName((linkedDiskDbMeta && linkedDiskDbMeta.baseName) || masterFileName || 'farm_accounts');
+        inp.value = sanitizeSqliteFolderBaseName((activeMeta && activeMeta.baseName) || masterFileName || 'farm_accounts');
       }
       updateSqliteDeviceSavePreview();
       modal.classList.add('open');
@@ -12623,7 +12741,7 @@ let activeModule = 'sales';
       const saveDeviceBtn = document.getElementById('sqliteSaveToDeviceFolderBtn');
       const snapBtn = document.getElementById('sqliteSnapshotInLinkedBtn');
 
-      if (openBtn) openBtn.addEventListener('click', openSqliteDeviceSaveModal);
+      if (openBtn) openBtn.addEventListener('click', function() { openSqliteDeviceSaveModal('local'); });
       if (closeBtn) closeBtn.addEventListener('click', closeSqliteDeviceSaveModal);
       if (cancelBtn) cancelBtn.addEventListener('click', closeSqliteDeviceSaveModal);
       if (modal) {
@@ -12638,6 +12756,7 @@ let activeModule = 'sales';
           const customBase = inp ? inp.value : '';
           const enableAuto = autoCheck ? Boolean(autoCheck.checked) : true;
           const res = await createBackupFolderWithDatabase({
+            mode: sqliteSaveModalMode,
             customBaseName: customBase,
             enableAutoSave: enableAuto,
             alsoDrive: false
@@ -12651,15 +12770,15 @@ let activeModule = 'sales';
       if (snapBtn) {
         snapBtn.addEventListener('click', async function() {
           try {
-            const saved = await saveBackupToCreatedLocation('manual');
+            const saved = await saveBackupToCreatedLocation('manual', sqliteSaveModalMode);
             if (saved && saved.ok) {
               closeSqliteDeviceSaveModal();
-              showToast('✅ تم حفظ نسخة مؤرخة (SQLite + JSON) داخل المجلد (' + saved.folderName + ') بنجاح.', false);
+              showToast('✅ تم حفظ النسختين (' + saved.dbFileName + ' و ' + saved.jsonFileName + ') داخل المجلد (' + saved.folderName + ') بنجاح.', false);
             } else {
-              showToast('لا يوجد مجلد منشأ حالياً؛ اختر مكان المجلد أولاً.', true);
+              showToast('لا يوجد مجلد مرتبط حالياً؛ حدّد موقع المجلد أولاً.', true);
             }
           } catch (err) {
-            showToast('تعذر الحفظ داخل المجلد المرتبط؛ يرجى إعادة اختيار المجلد.', true);
+            showToast('تعذر الحفظ داخل المجلد المرتبط؛ يرجى إعادة تحديد المجلد.', true);
           }
         });
       }
@@ -13246,23 +13365,29 @@ let activeModule = 'sales';
     document.getElementById('printBtn').addEventListener('click', function() { window.print(); });
     let allowWindowCloseWithoutPrompt = false;
 
-    async function saveBackupToCreatedLocation(reason) {
+    async function saveBackupToCreatedLocation(reason, targetMode) {
       const now = new Date();
       syncActiveModuleBuffer();
       persistLocalSnapshot(true);
 
-      const baseRaw = (linkedDiskDbMeta && linkedDiskDbMeta.baseName) || masterFileName || 'farm_accounts';
-      const names = buildSqliteFolderNames(baseRaw, now);
-      const targetFolderName = (linkedDiskDbMeta && linkedDiskDbMeta.folderName) || names.folderName;
-      const prefix = reason === 'manual' ? 'نسخة_' : 'نسخة_إغلاق_';
-      const exitDbName = prefix + names.baseNm + '_' + names.dateStr + '_' + names.timeStr + '.db';
-      const exitJsonName = prefix + names.baseNm + '_' + names.dateStr + '_' + names.timeStr + '.json';
+      const saveLocal = !targetMode || targetMode === 'local' || targetMode === 'both';
+      const saveOneDrive = targetMode === 'onedrive' || targetMode === 'both' || (!targetMode && (Boolean(linkedOneDriveFolderHandle) || Boolean(linkedOneDriveMeta && linkedOneDriveMeta.folderName) || Boolean(isOneDrivePathActive)));
+
+      const localBaseRaw = (linkedDiskDbMeta && (linkedDiskDbMeta.baseName || linkedDiskDbMeta.folderName)) || masterFileName || 'farm_accounts';
+      const localNames = buildSqliteFolderNames(localBaseRaw, now);
+      const localFolderName = (linkedDiskDbMeta && linkedDiskDbMeta.folderName) || localNames.folderName;
+
+      const odBaseRaw = (linkedOneDriveMeta && (linkedOneDriveMeta.baseName || linkedOneDriveMeta.folderName)) || localBaseRaw;
+      const odNames = buildSqliteFolderNames(odBaseRaw, now);
+      const odFolderName = (linkedOneDriveMeta && linkedOneDriveMeta.folderName) || odNames.folderName;
+
+      const activeNames = (targetMode === 'onedrive') ? odNames : localNames;
+      const activeFolderName = (targetMode === 'onedrive') ? odFolderName : localFolderName;
 
       const backupObj = buildFullBackupJsonObject(now, {
-        folderName: targetFolderName,
-        dbFileName: names.dbFileName,
-        datedDbFileName: exitDbName,
-        jsonFileName: exitJsonName,
+        folderName: activeFolderName,
+        dbFileName: activeNames.dbFileName,
+        jsonFileName: activeNames.jsonFileName,
         reason: reason || 'exit'
       });
       const jsonContent = JSON.stringify(backupObj, null, 2);
@@ -13279,98 +13404,94 @@ let activeModule = 'sales';
       } catch (e) {}
 
       let savedToDeviceFolder = false;
-      // 1. Save SQLite + JSON directly into the user's created device folder if linked
-      if (linkedDiskDbFolderHandle) {
+      const allowPrompt = (reason === 'manual' || reason === 'exit' || reason === 'close');
+
+      // 1. Save exact 2 timestamped copies (<name>_YYYY-MM-DD_HH-MM-SS.db & .json) into user's created local folder
+      if (saveLocal && linkedDiskDbFolderHandle) {
         try {
-          if (sqliteBytes) {
-            const mainH = await linkedDiskDbFolderHandle.getFileHandle(names.dbFileName, { create: true });
-            const wMain = await mainH.createWritable();
-            await wMain.write(sqliteBytes);
-            await wMain.close();
-
-            const snapH = await linkedDiskDbFolderHandle.getFileHandle(exitDbName, { create: true });
-            const wSnap = await snapH.createWritable();
-            await wSnap.write(sqliteBytes);
-            await wSnap.close();
-          }
-          const jH = await linkedDiskDbFolderHandle.getFileHandle(exitJsonName, { create: true });
-          const wJ = await jH.createWritable();
-          await wJ.write(jsonContent);
-          await wJ.close();
-          savedToDeviceFolder = true;
-        } catch (e) {}
-      }
-
-      // 2. Also save into linked OneDrive folder on device if linked
-      if (linkedOneDriveFolderHandle && linkedOneDriveFolderHandle !== linkedDiskDbFolderHandle) {
-        try {
-          if (sqliteBytes) {
-            const odMain = await linkedOneDriveFolderHandle.getFileHandle(names.dbFileName, { create: true });
-            const ow1 = await odMain.createWritable();
-            await ow1.write(sqliteBytes);
-            await ow1.close();
-            const odSnap = await linkedOneDriveFolderHandle.getFileHandle(exitDbName, { create: true });
-            const ow2 = await odSnap.createWritable();
-            await ow2.write(sqliteBytes);
-            await ow2.close();
-          }
-          const odJsonH = await linkedOneDriveFolderHandle.getFileHandle(names.baseNm + '.json', { create: true });
-          const ow3 = await odJsonH.createWritable();
-          await ow3.write(jsonContent);
-          await ow3.close();
-        } catch (e) {}
-      }
-
-      // 3. Always save SQLite + JSON into the exact created folder on server disk
-      let savedToServerFolder = false;
-      try {
-        const resp = await fetch('/api/backup-folder', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            baseName: names.baseNm,
-            folderName: targetFolderName,
-            reuseActiveFolder: true,
-            dbFileName: names.dbFileName,
-            datedDbFileName: exitDbName,
-            jsonFileName: exitJsonName,
-            sqliteBase64: sqliteBytes ? uint8BytesToBase64(sqliteBytes) : '',
-            backupJson: backupObj
-          })
-        });
-        if (resp.ok) {
-          savedToServerFolder = true;
-          persistLinkedDiskDbMeta({
-            baseName: names.baseNm,
-            folderName: targetFolderName,
-            createdDateStr: (linkedDiskDbMeta && linkedDiskDbMeta.createdDateStr) || names.dateStr,
-            autoCopiesEnabled: true
+          const wr = await writeTwoTimestampedCopiesToDir(linkedDiskDbFolderHandle, localNames.baseNm, sqliteBytes, jsonContent, {
+            now: now,
+            allowPrompt: allowPrompt,
+            replacePrevAuto: false
           });
-        }
-      } catch (e) {}
+          if (wr) savedToDeviceFolder = true;
+        } catch (e) {}
+      }
 
-      // 4. Mirror to OneDrive sync if active
-      if (isOneDrivePathActive && sqliteBytes) {
+      // 2. Save exact 2 timestamped copies into user's created OneDrive folder
+      if (saveOneDrive && linkedOneDriveFolderHandle && (targetMode === 'onedrive' || linkedOneDriveFolderHandle !== linkedDiskDbFolderHandle)) {
         try {
-          await fetch('/api/disk-db/use-onedrive', {
+          const odJson = JSON.stringify(buildFullBackupJsonObject(now, { source: 'OneDrive', folderName: odFolderName, reason: reason || 'exit' }), null, 2);
+          const wrOd = await writeTwoTimestampedCopiesToDir(linkedOneDriveFolderHandle, odNames.baseNm, sqliteBytes, odJson, {
+            now: now,
+            allowPrompt: allowPrompt,
+            replacePrevAuto: false
+          });
+          if (wrOd) savedToDeviceFolder = true;
+        } catch (e) {}
+      }
+
+      // 3. Save exact 2 timestamped copies into server local backup folder
+      let savedToServerFolder = false;
+      if (saveLocal) {
+        try {
+          const resp = await fetch('/api/backup-folder', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              baseName: names.baseNm,
-              dbFileName: names.dbFileName,
-              datedDbFileName: exitDbName,
-              sqliteBase64: uint8BytesToBase64(sqliteBytes),
+              baseName: localNames.baseNm,
+              folderName: localFolderName,
+              reuseActiveFolder: true,
+              dbFileName: localNames.dbFileName,
+              jsonFileName: localNames.jsonFileName,
+              sqliteBase64: sqliteBytes ? uint8BytesToBase64(sqliteBytes) : '',
               backupJson: backupObj
             })
           });
+          if (resp.ok) {
+            savedToServerFolder = true;
+            persistLinkedDiskDbMeta({
+              baseName: localNames.baseNm,
+              folderName: localFolderName,
+              createdDateStr: (linkedDiskDbMeta && linkedDiskDbMeta.createdDateStr) || localNames.dateStr,
+              autoCopiesEnabled: true
+            });
+          }
+        } catch (e) {}
+      }
+
+      // 4. Save exact 2 timestamped copies into server OneDrive folder if OneDrive is active
+      if (saveOneDrive) {
+        try {
+          const odResp = await fetch('/api/disk-db/use-onedrive', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              baseName: odNames.baseNm,
+              folderName: odFolderName,
+              dbFileName: odNames.dbFileName,
+              jsonFileName: odNames.jsonFileName,
+              sqliteBase64: sqliteBytes ? uint8BytesToBase64(sqliteBytes) : '',
+              backupJson: buildFullBackupJsonObject(now, { source: 'OneDrive', folderName: odFolderName, reason: reason || 'exit' })
+            })
+          });
+          if (odResp.ok) {
+            savedToServerFolder = true;
+            persistLinkedOneDriveMeta({
+              baseName: odNames.baseNm,
+              folderName: odFolderName,
+              createdDateStr: (linkedOneDriveMeta && linkedOneDriveMeta.createdDateStr) || odNames.dateStr,
+              autoCopiesEnabled: true
+            });
+          }
         } catch (e) {}
       }
 
       return {
         ok: savedToDeviceFolder || savedToServerFolder,
-        folderName: targetFolderName,
-        dbFileName: exitDbName,
-        jsonFileName: exitJsonName,
+        folderName: activeFolderName,
+        dbFileName: activeNames.dbFileName,
+        jsonFileName: activeNames.jsonFileName,
         savedToDeviceFolder: savedToDeviceFolder,
         savedToServerFolder: savedToServerFolder,
         sqliteBytes: sqliteBytes,
@@ -13380,9 +13501,9 @@ let activeModule = 'sales';
 
     async function performBackupAndCloseApp() {
       const msgEl = document.getElementById('exitMsg');
-      if (msgEl) msgEl.innerHTML = '⏳ جاري حفظ نسخة احتياطية (SQLite + JSON) في المجلد المنشأ قبل الإغلاق...';
+      if (msgEl) msgEl.innerHTML = '⏳ جاري حفظ نسختي قاعدة البيانات (SQLite + JSON) بالتاريخ والوقت داخل المجلد قبل الإغلاق...';
       try {
-        const saved = await saveBackupToCreatedLocation('exit');
+        const saved = await saveBackupToCreatedLocation('exit', 'both');
         if (!saved.savedToDeviceFolder && !saved.savedToServerFolder && saved.sqliteBytes) {
           downloadBlobFile(saved.sqliteBytes, 'application/x-sqlite3', saved.dbFileName);
           setTimeout(function() {
@@ -13393,7 +13514,7 @@ let activeModule = 'sales';
         hasUnsavedChanges = false;
         const modal = document.getElementById('exitModal');
         if (modal) modal.classList.remove('open');
-        showToast('✅ تم حفظ نسخة احتياطية (SQLite + JSON) داخل المجلد (' + saved.folderName + ') بنجاح.', false);
+        showToast('✅ تم حفظ النسختين (' + saved.dbFileName + ' و ' + saved.jsonFileName + ') داخل (' + saved.folderName + ') بنجاح.', false);
         setTimeout(function() {
           if (diskBridgeActive) {
             fetch('/api/shutdown', { method: 'POST' }).catch(function() {});
@@ -13401,7 +13522,7 @@ let activeModule = 'sales';
           window.close();
           setTimeout(function() {
             if (!window.closed) {
-              showToast('✅ تم حفظ النسخة الاحتياطية في (' + saved.folderName + ') بأمان — يمكنك الآن إغلاق نافذة المتصفح.', false);
+              showToast('✅ تم حفظ النسختين في (' + saved.folderName + ') بأمان — يمكنك الآن إغلاق نافذة المتصفح.', false);
             }
           }, 250);
         }, 450);
@@ -13412,11 +13533,10 @@ let activeModule = 'sales';
     }
 
     async function closeAppWithoutExtraBackup() {
-      // حتى عند الضغط على إغلاق سريع، لا ننسى حفظ نسخة احتياطية تلقائية في المكان الذي تم إنشاؤه
       const msgEl = document.getElementById('exitMsg');
-      if (msgEl) msgEl.innerHTML = '⏳ جاري حفظ نسخة احتياطية تلقائية في المكان الذي تم إنشاؤه قبل الإغلاق...';
+      if (msgEl) msgEl.innerHTML = '⏳ جاري حفظ نسختي قاعدة البيانات تلقائياً في المجلد المنشأ قبل الإغلاق...';
       try {
-        await saveBackupToCreatedLocation('close');
+        await saveBackupToCreatedLocation('close', 'both');
       } catch (e) {
         try {
           syncActiveModuleBuffer();
@@ -13433,8 +13553,8 @@ let activeModule = 'sales';
       window.close();
       setTimeout(function() {
         if (!window.closed) {
-          const targetName = (linkedDiskDbMeta && linkedDiskDbMeta.folderName) || sqliteDbFileName;
-          showToast('✅ تم حفظ نسخة احتياطية في (' + targetName + ') بأمان — يمكنك إغلاق التبويب الآن.', false);
+          const targetName = (linkedDiskDbMeta && linkedDiskDbMeta.folderName) || (linkedOneDriveMeta && linkedOneDriveMeta.folderName) || sqliteDbFileName;
+          showToast('✅ تم حفظ النسختين في (' + targetName + ') بأمان — يمكنك إغلاق التبويب الآن.', false);
         }
       }, 250);
     }
@@ -13447,19 +13567,17 @@ let activeModule = 'sales';
       const msgEl = document.getElementById('exitMsg');
       const actEl = document.getElementById('exitActions');
       if (titleEl) titleEl.textContent = '🚪 الخروج وإغلاق التطبيق';
-      const folderDisplay = (linkedDiskDbMeta && linkedDiskDbMeta.folderName)
-        ? linkedDiskDbMeta.folderName
-        : (diskDbFullPath || sqliteDbFileName);
+      const localDisp = (linkedDiskDbMeta && linkedDiskDbMeta.folderName) ? linkedDiskDbMeta.folderName : (diskDbFullPath || sqliteDbFileName);
+      const odDisp = (linkedOneDriveMeta && linkedOneDriveMeta.folderName) ? (' + OneDrive: ' + linkedOneDriveMeta.folderName) : (isOneDrivePathActive ? ' + OneDrive' : '');
       const targetInfo =
-        '📌 <strong>لا تنسَ:</strong> سيتم حفظ نسخة احتياطية مؤرخة (<strong>SQLite + JSON</strong>) في المكان الذي تم إنشاؤه' +
-        (isOneDrivePathActive ? ' (+ OneDrive)' : '') +
-        ':<br/><code dir="ltr" style="font-size:12.5px;color:#0f766e;font-weight:800;">📁 ' + escapeHtml(folderDisplay) + '</code>';
+        '📌 سيتم حفظ <strong>نسختين من قاعدة البيانات (SQLite + JSON)</strong> باسم الملف متبوعاً بالتاريخ والوقت داخل المجلد المحدد:<br/>' +
+        '<code dir="ltr" style="font-size:12.5px;color:#0f766e;font-weight:800;">📁 ' + escapeHtml(localDisp + odDisp) + '</code>';
       if (msgEl) {
         msgEl.innerHTML = '<strong>هل تود الخروج من التطبيق؟</strong><br/><br/>' + targetInfo;
       }
       if (actEl) {
         actEl.innerHTML =
-          '<button type="button" class="btn btn-excel" id="confirmBackupAndExitBtn" style="font-weight:800;">💾 حفظ نسخة احتياطية والخروج</button>' +
+          '<button type="button" class="btn btn-excel" id="confirmBackupAndExitBtn" style="font-weight:800;">💾 حفظ النسختين والخروج</button>' +
           '<button type="button" class="btn btn-exit" id="exitWithoutBackupBtn">إغلاق الآن (مع حفظ تلقائي)</button>' +
           '<button type="button" class="btn btn-outline" id="cancelExitAppBtn">لا، البقاء في التطبيق</button>';
         document.getElementById('confirmBackupAndExitBtn').addEventListener('click', performBackupAndCloseApp);
@@ -13480,11 +13598,10 @@ let activeModule = 'sales';
         persistLocalSnapshot(true);
         if (typeof navigator.sendBeacon !== 'function') return;
         const now = new Date();
-        const baseRaw = (linkedDiskDbMeta && linkedDiskDbMeta.baseName) || masterFileName || 'farm_accounts';
+        const baseRaw = (linkedDiskDbMeta && (linkedDiskDbMeta.baseName || linkedDiskDbMeta.folderName)) || masterFileName || 'farm_accounts';
         const names = buildSqliteFolderNames(baseRaw, now);
         const targetFolderName = (linkedDiskDbMeta && linkedDiskDbMeta.folderName) || names.folderName;
-        const exitDbName = 'نسخة_إغلاق_' + names.baseNm + '_' + names.dateStr + '_' + names.timeStr + '.db';
-        const exitJsonName = 'نسخة_إغلاق_' + names.baseNm + '_' + names.dateStr + '_' + names.timeStr + '.json';
+        const odFolderName = (linkedOneDriveMeta && linkedOneDriveMeta.folderName) || targetFolderName;
         let sqliteBase64 = '';
         if (browserSqliteReady && browserSqliteDb) {
           try {
@@ -13495,12 +13612,12 @@ let activeModule = 'sales';
         const payload = JSON.stringify({
           baseName: names.baseNm,
           folderName: targetFolderName,
+          oneDriveFolderName: odFolderName,
           dbFileName: names.dbFileName,
-          datedDbFileName: exitDbName,
-          jsonFileName: exitJsonName,
+          jsonFileName: names.jsonFileName,
           sqliteBase64: sqliteBase64,
           backupJson: buildFullBackupJsonObject(now, { folderName: targetFolderName, reason: 'browser_close' }),
-          alsoOneDrive: Boolean(isOneDrivePathActive)
+          alsoOneDrive: Boolean(isOneDrivePathActive || (linkedOneDriveMeta && linkedOneDriveMeta.folderName))
         });
         navigator.sendBeacon('/api/backup-folder/exit-beacon', new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
       } catch (err) {}
@@ -13508,7 +13625,7 @@ let activeModule = 'sales';
 
     document.addEventListener('visibilitychange', function() {
       if (document.visibilityState === 'hidden' && (hasUnsavedChanges || linkedDiskDbFolderHandle || linkedOneDriveFolderHandle)) {
-        saveBackupToCreatedLocation('auto_hide').catch(function() {});
+        saveBackupToCreatedLocation('auto_hide', 'both').catch(function() {});
       }
     });
 
@@ -13519,12 +13636,12 @@ let activeModule = 'sales';
     window.addEventListener('beforeunload', function(e) {
       if (allowWindowCloseWithoutPrompt) return;
       sendExitBackupBeacon();
-      if (linkedDiskDbFolderHandle) {
-        saveBackupToCreatedLocation('beforeunload').catch(function() {});
+      if (linkedDiskDbFolderHandle || linkedOneDriveFolderHandle) {
+        saveBackupToCreatedLocation('beforeunload', 'both').catch(function() {});
       }
       setTimeout(openExitConfirmModal, 50);
       e.preventDefault();
-      e.returnValue = 'لا تنسَ حفظ نسخة احتياطية في المكان الذي تم إنشاؤه قبل إغلاق التطبيق.';
+      e.returnValue = 'لا تنسَ حفظ نسختي قاعدة البيانات داخل المجلد قبل إغلاق التطبيق.';
       return e.returnValue;
     });
 
@@ -15683,19 +15800,25 @@ let activeModule = 'sales';
       }
     });
 
+    let appCustomMaximized = false;
+
     function isAppFullscreenActive() {
       return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+    }
+
+    function isAppMaximizedOrFullscreen() {
+      return isAppFullscreenActive() || appCustomMaximized;
     }
 
     function syncFullscreenButtonState() {
       const btn = document.getElementById('toggleFullscreenBtn');
       if (!btn) return;
-      if (isAppFullscreenActive()) {
-        btn.innerHTML = '<span>🗗</span><span>تكبير أو تصغير</span>';
-        btn.title = 'تصغير الشاشة (الخروج من ملء الشاشة)';
+      if (isAppMaximizedOrFullscreen()) {
+        btn.innerHTML = '<span>🗗</span><span>تصغير</span>';
+        btn.title = 'تصغير الشاشة (العودة للوضع العادي)';
       } else {
-        btn.innerHTML = '<span>⛶</span><span>تكبير أو تصغير</span>';
-        btn.title = 'تكبير أو تصغير شاشة التطبيق';
+        btn.innerHTML = '<span>⛶</span><span>تكبير</span>';
+        btn.title = 'تكبير الشاشة (ملء الشاشة)';
       }
     }
 
@@ -15715,14 +15838,32 @@ let activeModule = 'sales';
           const reqFn = el && (el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
           if (typeof reqFn === 'function') {
             const p = reqFn.call(el);
-            if (p && typeof p.catch === 'function') p.catch(function() {});
+            if (p && typeof p.then === 'function') {
+              p.then(function() {
+                appCustomMaximized = false;
+                syncFullscreenButtonState();
+              }).catch(function() {
+                appCustomMaximized = true;
+                syncFullscreenButtonState();
+              });
+            } else {
+              appCustomMaximized = !isAppFullscreenActive();
+            }
+          } else {
+            appCustomMaximized = true;
           }
-        } catch (e) {}
+        } catch (e) {
+          appCustomMaximized = true;
+        }
       }
       syncFullscreenButtonState();
     }
 
-    function toggleAppFullscreenMode() {
+    function exitAppMaximizedMode() {
+      appCustomMaximized = false;
+      try {
+        if (document.body) document.body.classList.remove('app-maximized');
+      } catch (e) {}
       if (isAppFullscreenActive()) {
         try {
           const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
@@ -15731,14 +15872,27 @@ let activeModule = 'sales';
             if (p && typeof p.catch === 'function') p.catch(function() {});
           }
         } catch (e) {}
+      }
+      syncFullscreenButtonState();
+    }
+
+    function toggleAppFullscreenMode() {
+      if (isAppMaximizedOrFullscreen()) {
+        exitAppMaximizedMode();
       } else {
         enterAppMaximizedMode(true);
       }
       setTimeout(syncFullscreenButtonState, 120);
     }
 
-    document.addEventListener('fullscreenchange', syncFullscreenButtonState);
-    document.addEventListener('webkitfullscreenchange', syncFullscreenButtonState);
+    document.addEventListener('fullscreenchange', function() {
+      if (!isAppFullscreenActive()) appCustomMaximized = false;
+      syncFullscreenButtonState();
+    });
+    document.addEventListener('webkitfullscreenchange', function() {
+      if (!isAppFullscreenActive()) appCustomMaximized = false;
+      syncFullscreenButtonState();
+    });
 
     const toggleFsBtn = document.getElementById('toggleFullscreenBtn');
     if (toggleFsBtn) {

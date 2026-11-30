@@ -649,22 +649,17 @@ function writeSqliteAndJsonToFolder(resolvedTarget, db, body, stamp) {
     sqliteBuf = Buffer.from(db.rawBytes);
   }
 
-  let dbFileName = sanitizeDbFileName(body.dbFileName || `${baseName}.db`);
+  // Write exactly 2 timestamped copies inside the chosen folder:
+  // 1) <baseName>_YYYY-MM-DD_HH-MM-SS.db (SQLite)
+  // 2) <baseName>_YYYY-MM-DD_HH-MM-SS.json (JSON)
+  const dbFileName = sanitizeDbFileName(body.dbFileName || `${baseName}_${stamp}.db`);
   if (sqliteBuf) {
     fs.writeFileSync(path.join(resolvedTarget, dbFileName), sqliteBuf);
     createdFiles.push(dbFileName);
-
-    if (body.datedDbFileName) {
-      const datedDbFileName = sanitizeDbFileName(body.datedDbFileName);
-      if (datedDbFileName && datedDbFileName !== dbFileName) {
-        fs.writeFileSync(path.join(resolvedTarget, datedDbFileName), sqliteBuf);
-        createdFiles.push(datedDbFileName);
-      }
-    }
   }
 
   const backupPayload = (body.backupJson && typeof body.backupJson === 'object') ? body.backupJson : db.data;
-  const rawJsonName = sanitizeFolderSegment(body.jsonFileName || `${baseName}_${stamp}.json`, `${baseName}.json`);
+  const rawJsonName = sanitizeFolderSegment(body.jsonFileName || `${baseName}_${stamp}.json`, `${baseName}_${stamp}.json`);
   const jsonFileName = /\.json$/i.test(rawJsonName) ? rawJsonName : `${rawJsonName}.json`;
   fs.writeFileSync(path.join(resolvedTarget, jsonFileName), JSON.stringify(backupPayload, null, 2), 'utf8');
   createdFiles.push(jsonFileName);
@@ -682,8 +677,8 @@ app.post('/api/backup-folder', jsonParser, (req, res) => {
     );
     const stamp = formatStamp();
     const folderName = sanitizeFolderSegment(
-      body.folderName || (activeBackupFolderMeta && body.reuseActiveFolder ? activeBackupFolderMeta.folderName : '') || `${baseName}_${stamp}`,
-      `${baseName}_${stamp}`
+      body.folderName || (activeBackupFolderMeta && body.reuseActiveFolder ? activeBackupFolderMeta.folderName : '') || baseName,
+      baseName
     );
     const targetDir = path.join(BACKUPS_ROOT_DIR, folderName);
     const resolvedRoot = path.resolve(BACKUPS_ROOT_DIR);
@@ -707,7 +702,7 @@ app.post('/api/backup-folder', jsonParser, (req, res) => {
       folderPath: `.farm_accounts_data/backups/${folderName}`,
       files: written.createdFiles,
       hasSqliteDb: written.hasSqliteDb,
-      message: `تم حفظ قاعدة البيانات (SQLite + JSON) داخل المجلد (${folderName}) بنجاح.`,
+      message: `تم حفظ نسختي قاعدة البيانات (${written.dbFileName} و ${written.jsonFileName}) داخل المجلد (${folderName}) بنجاح.`,
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err?.message || 'تعذر إنشاء مجلد النسخة الاحتياطية.' });
@@ -734,8 +729,8 @@ app.post('/api/backup-folder/exit-beacon', express.text({ type: '*/*', limit: '6
       'farm_accounts'
     );
     const folderName = sanitizeFolderSegment(
-      body.folderName || (activeBackupFolderMeta && activeBackupFolderMeta.folderName) || `${baseName}_${stamp}`,
-      `${baseName}_${stamp}`
+      body.folderName || (activeBackupFolderMeta && activeBackupFolderMeta.folderName) || baseName,
+      baseName
     );
     const targetDir = path.join(BACKUPS_ROOT_DIR, folderName);
     const resolvedRoot = path.resolve(BACKUPS_ROOT_DIR);
@@ -745,12 +740,13 @@ app.post('/api/backup-folder/exit-beacon', express.text({ type: '*/*', limit: '6
     }
 
     fs.mkdirSync(resolvedTarget, { recursive: true });
+    const dbFileName = sanitizeDbFileName(body.dbFileName || `${baseName}_${stamp}.db`);
+    const jsonFileName = body.jsonFileName || `${baseName}_${stamp}.json`;
     const written = writeSqliteAndJsonToFolder(resolvedTarget, db, {
       ...body,
       baseName,
-      dbFileName: body.dbFileName || `${baseName}.db`,
-      datedDbFileName: body.datedDbFileName || `نسخة_إغلاق_${baseName}_${stamp}.db`,
-      jsonFileName: body.jsonFileName || `نسخة_إغلاق_${baseName}_${stamp}.json`,
+      dbFileName,
+      jsonFileName,
     }, stamp);
 
     saveActiveBackupFolderMeta({
@@ -759,17 +755,18 @@ app.post('/api/backup-folder/exit-beacon', express.text({ type: '*/*', limit: '6
       dbFileName: written.dbFileName,
     });
 
-    // If OneDrive sync is active, also mirror exit backup into OneDrive directory
+    // If OneDrive sync is active, also save the same two timestamped copies inside the OneDrive chosen folder
     if (serverOneDriveActive || body.alsoOneDrive) {
       try {
         const odTarget = getOneDriveTargetDir();
-        fs.mkdirSync(odTarget.dir, { recursive: true });
-        writeSqliteAndJsonToFolder(odTarget.dir, db, {
+        const odSub = sanitizeFolderSegment(body.oneDriveFolderName || folderName, baseName);
+        const odFolderPath = path.join(odTarget.dir, odSub);
+        fs.mkdirSync(odFolderPath, { recursive: true });
+        writeSqliteAndJsonToFolder(odFolderPath, db, {
           ...body,
-          baseName,
-          dbFileName: `${baseName}.db`,
-          datedDbFileName: `نسخة_إغلاق_${baseName}_${stamp}.db`,
-          jsonFileName: `${baseName}.json`,
+          baseName: odSub,
+          dbFileName: `${odSub}_${stamp}.db`,
+          jsonFileName: `${odSub}_${stamp}.json`,
         }, stamp);
       } catch {
         // ignore OneDrive mirror error during exit beacon
@@ -834,12 +831,11 @@ app.post('/api/disk-db/backup-now', rawParser, (req, res) => {
   );
   const stamp = formatStamp();
   const folderName = sanitizeFolderSegment(
-    (req.query && req.query.folder) || (activeBackupFolderMeta && activeBackupFolderMeta.folderName) || `${baseName}_${stamp}`,
-    `${baseName}_${stamp}`
+    (req.query && req.query.folder) || (activeBackupFolderMeta && activeBackupFolderMeta.folderName) || baseName,
+    baseName
   );
-  const backupFile = `نسخة_إغلاق_${baseName}_${stamp}.db`;
-  const mainDbFile = `${baseName}.db`;
-  const jsonFile = `نسخة_إغلاق_${baseName}_${stamp}.json`;
+  const backupFile = `${baseName}_${stamp}.db`;
+  const jsonFile = `${baseName}_${stamp}.json`;
   if (db.rawBytes && db.rawBytes.length > 16) {
     db.backups.unshift({ name: backupFile, bytes: Buffer.from(db.rawBytes) });
     if (db.backups.length > 25) db.backups.length = 25;
@@ -848,11 +844,10 @@ app.post('/api/disk-db/backup-now', rawParser, (req, res) => {
     const targetDir = path.join(BACKUPS_ROOT_DIR, folderName);
     fs.mkdirSync(targetDir, { recursive: true });
     if (db.rawBytes && db.rawBytes.length > 16) {
-      fs.writeFileSync(path.join(targetDir, mainDbFile), db.rawBytes);
       fs.writeFileSync(path.join(targetDir, backupFile), db.rawBytes);
     }
     fs.writeFileSync(path.join(targetDir, jsonFile), JSON.stringify(db.data, null, 2), 'utf8');
-    saveActiveBackupFolderMeta({ folderName, baseName, dbFileName: mainDbFile });
+    saveActiveBackupFolderMeta({ folderName, baseName, dbFileName: backupFile });
   } catch {
     // ignore read-only fs errors
   }
@@ -864,7 +859,7 @@ app.post('/api/disk-db/backup-now', rawParser, (req, res) => {
     backupPath: `.farm_accounts_data/backups/${folderName}/${backupFile}`,
     backupFile,
     oneDriveMirror: '',
-    message: `تم حفظ نسخة احتياطية (SQLite + JSON) داخل المجلد (${folderName}) بنجاح.`,
+    message: `تم حفظ نسختي قاعدة البيانات (${backupFile} و ${jsonFile}) داخل المجلد (${folderName}) بنجاح.`,
   });
 });
 
@@ -892,27 +887,94 @@ app.post('/api/disk-db/open-folder', (req, res) => {
   res.json({ ok: true });
 });
 
+function collectOneDriveBackupFiles() {
+  const results = [];
+  const odTarget = getOneDriveTargetDir();
+  const roots = [odTarget.dir];
+  const osOneDrive = detectLocalOneDriveDir();
+  if (osOneDrive && !roots.includes(osOneDrive)) {
+    roots.push(osOneDrive);
+  }
+  if (!roots.includes(ONEDRIVE_MIRROR_DIR)) {
+    roots.push(ONEDRIVE_MIRROR_DIR);
+  }
+
+  const seenFull = new Set();
+  function scanDir(baseRoot, currentDir, depth) {
+    if (depth > 2 || !fs.existsSync(currentDir)) return;
+    let items = [];
+    try {
+      items = fs.readdirSync(currentDir);
+    } catch {
+      return;
+    }
+    for (const name of items) {
+      const full = path.join(currentDir, name);
+      let st = null;
+      try {
+        st = fs.statSync(full);
+      } catch {
+        continue;
+      }
+      if (st.isDirectory()) {
+        if (depth < 2) scanDir(baseRoot, full, depth + 1);
+      } else if (st.isFile() && st.size > 16) {
+        const isDb = /\.(db|sqlite|sqlite3)$/i.test(name);
+        const isJson = /\.json$/i.test(name);
+        if (!isDb && !isJson) continue;
+        const resolved = path.resolve(full);
+        if (seenFull.has(resolved)) continue;
+        seenFull.add(resolved);
+        const rel = path.relative(baseRoot, resolved).replace(/\\/g, '/');
+        const folderLabel = path.dirname(rel) === '.' ? 'OneDrive' : path.dirname(rel);
+        results.push({
+          fileName: name,
+          folderName: folderLabel,
+          relPath: rel,
+          rootKey: baseRoot === ONEDRIVE_MIRROR_DIR ? 'mirror' : 'local',
+          format: isDb ? 'sqlite' : 'json',
+          size: st.size,
+          mtimeMs: st.mtimeMs,
+          mtimeIso: new Date(st.mtimeMs).toISOString(),
+          fullPath: resolved,
+        });
+      }
+    }
+  }
+
+  for (const r of roots) {
+    scanDir(r, r, 0);
+  }
+  results.sort((a, b) => b.mtimeMs - a.mtimeMs);
+  return results;
+}
+
 app.post('/api/disk-db/use-onedrive', jsonParser, (req, res) => {
   try {
     const db = getActiveDb();
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const odTarget = getOneDriveTargetDir();
-    fs.mkdirSync(odTarget.dir, { recursive: true });
-
     const stamp = formatStamp();
     const baseName = sanitizeFolderSegment(
-      body.baseName || path.basename(db.dbFile, path.extname(db.dbFile)) || 'farm_accounts',
+      body.baseName || body.folderName || path.basename(db.dbFile, path.extname(db.dbFile)) || 'farm_accounts',
       'farm_accounts'
     );
-    const dbFileName = sanitizeDbFileName(body.dbFileName || `${baseName}.db`);
-    const datedDbFileName = sanitizeDbFileName(body.datedDbFileName || `نسخة_${baseName}_${stamp}.db`);
-    const jsonFileName = `${baseName}.json`;
+    const folderName = sanitizeFolderSegment(body.folderName || baseName, baseName);
+    const targetDir = path.join(odTarget.dir, folderName);
+    const resolvedRoot = path.resolve(odTarget.dir);
+    const resolvedTarget = path.resolve(targetDir);
+    if (!resolvedTarget.startsWith(resolvedRoot + path.sep) && resolvedTarget !== resolvedRoot) {
+      return res.status(400).json({ ok: false, error: 'اسم مجلد OneDrive غير صالح.' });
+    }
+    fs.mkdirSync(resolvedTarget, { recursive: true });
 
-    const written = writeSqliteAndJsonToFolder(odTarget.dir, db, {
+    const dbFileName = sanitizeDbFileName(body.dbFileName || `${baseName}_${stamp}.db`);
+    const jsonFileName = body.jsonFileName || `${baseName}_${stamp}.json`;
+
+    const written = writeSqliteAndJsonToFolder(resolvedTarget, db, {
       ...body,
       baseName,
       dbFileName,
-      datedDbFileName,
       jsonFileName,
     }, stamp);
 
@@ -922,16 +984,17 @@ app.post('/api/disk-db/use-onedrive', jsonParser, (req, res) => {
       ok: true,
       isOneDrive: true,
       hasLocalOsOneDrive: odTarget.isLocalOsOneDrive,
-      dbDir: odTarget.dir,
+      folderName,
+      dbDir: resolvedTarget,
       dbPath: odTarget.isLocalOsOneDrive
-        ? path.join(odTarget.dir, dbFileName)
-        : `OneDrive/${dbFileName}`,
-      dbFile: dbFileName,
+        ? path.join(resolvedTarget, written.dbFileName)
+        : `OneDrive/${folderName}/${written.dbFileName}`,
+      dbFile: written.dbFileName,
       files: written.createdFiles,
       hasSqliteDb: written.hasSqliteDb,
       message: odTarget.isLocalOsOneDrive
-        ? `تم تفعيل الحفظ التلقائي على مجلد OneDrive المحلي (${odTarget.dir}) بنجاح.`
-        : 'تم تفعيل وحفظ النسخة الاحتياطية في مزامنة OneDrive بنجاح.',
+        ? `تم حفظ نسختي قاعدة البيانات داخل مجلد OneDrive (${folderName}) بنجاح.`
+        : `تم حفظ نسختي قاعدة البيانات (SQLite + JSON) في مجلد OneDrive (${folderName}) بنجاح.`,
     });
   } catch (err) {
     return res.status(500).json({
@@ -941,69 +1004,48 @@ app.post('/api/disk-db/use-onedrive', jsonParser, (req, res) => {
   }
 });
 
+app.get('/api/disk-db/onedrive-files', (req, res) => {
+  try {
+    const files = collectOneDriveBackupFiles().map(({ fullPath, ...pub }) => pub);
+    return res.json({ ok: true, files });
+  } catch (err) {
+    return res.status(500).json({ ok: false, files: [], error: err?.message || 'تعذر قراءة ملفات OneDrive.' });
+  }
+});
+
 app.get('/api/disk-db/restore-onedrive', (req, res) => {
   try {
-    const candidateDirs = [];
-    const osOneDrive = detectLocalOneDriveDir();
-    if (osOneDrive) {
-      candidateDirs.push(path.join(osOneDrive, 'FarmAccounts_OneDrive'));
-      candidateDirs.push(osOneDrive);
-    }
-    candidateDirs.push(ONEDRIVE_MIRROR_DIR);
+    const allFiles = collectOneDriveBackupFiles();
+    const requestedRel = String(req.query.file || '').trim().replace(/\\/g, '/');
+    let chosen = null;
 
-    let bestDbFile = null;
-    let bestJsonFile = null;
-
-    for (const dir of candidateDirs) {
-      if (!fs.existsSync(dir)) continue;
-      let entries = [];
-      try {
-        entries = fs.readdirSync(dir);
-      } catch {
-        continue;
-      }
-      for (const name of entries) {
-        const full = path.join(dir, name);
-        let st = null;
-        try {
-          st = fs.statSync(full);
-        } catch {
-          continue;
-        }
-        if (!st.isFile() || st.size <= 16) continue;
-        if (/\.(db|sqlite|sqlite3)$/i.test(name)) {
-          if (!bestDbFile || st.mtimeMs > bestDbFile.mtimeMs) {
-            bestDbFile = { full, name, mtimeMs: st.mtimeMs };
-          }
-        } else if (/\.json$/i.test(name)) {
-          if (!bestJsonFile || st.mtimeMs > bestJsonFile.mtimeMs) {
-            bestJsonFile = { full, name, mtimeMs: st.mtimeMs };
-          }
-        }
-      }
+    if (requestedRel) {
+      chosen = allFiles.find((f) => f.relPath === requestedRel || f.fileName === requestedRel) || null;
+    } else {
+      chosen = allFiles.find((f) => f.format === 'sqlite') || allFiles[0] || null;
     }
 
-    if (bestDbFile) {
-      const bytes = fs.readFileSync(bestDbFile.full);
+    if (!chosen) {
+      return res.status(404).json({
+        ok: false,
+        code: 'ONEDRIVE_EMPTY',
+        error: 'لا توجد ملفات حفظ على OneDrive بعد. يمكنك اختيار ملف الحفظ (.db أو .json) من جهازك مباشرة.',
+      });
+    }
+
+    if (chosen.format === 'sqlite') {
+      const bytes = fs.readFileSync(chosen.fullPath);
       res.setHeader('Content-Type', 'application/octet-stream');
       res.setHeader('X-OneDrive-Format', 'sqlite');
-      res.setHeader('X-OneDrive-Filename', encodeURIComponent(bestDbFile.name));
+      res.setHeader('X-OneDrive-Filename', encodeURIComponent(chosen.fileName));
       return res.send(bytes);
     }
 
-    if (bestJsonFile) {
-      const jsonText = fs.readFileSync(bestJsonFile.full, 'utf8');
-      res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('X-OneDrive-Format', 'json');
-      res.setHeader('X-OneDrive-Filename', encodeURIComponent(bestJsonFile.name));
-      return res.send(jsonText);
-    }
-
-    return res.status(404).json({
-      ok: false,
-      code: 'ONEDRIVE_EMPTY',
-      error: 'لا توجد نسخة محفوظة على OneDrive بعد. يمكنك اختيار ملف (.db أو .json) من مجلد OneDrive على جهازك للاستعادة.',
-    });
+    const jsonText = fs.readFileSync(chosen.fullPath, 'utf8');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('X-OneDrive-Format', 'json');
+    res.setHeader('X-OneDrive-Filename', encodeURIComponent(chosen.fileName));
+    return res.send(jsonText);
   } catch (err) {
     return res.status(500).json({
       ok: false,
