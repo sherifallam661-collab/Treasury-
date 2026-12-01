@@ -700,7 +700,10 @@ app.post('/api/backup-folder', jsonParser, (req, res) => {
       ok: true,
       folderName,
       folderPath: `.farm_accounts_data/backups/${folderName}`,
+      fullPath: resolvedTarget,
       files: written.createdFiles,
+      dbFileName: written.dbFileName,
+      jsonFileName: written.jsonFileName,
       hasSqliteDb: written.hasSqliteDb,
       message: `تم حفظ نسختي قاعدة البيانات (${written.dbFileName} و ${written.jsonFileName}) داخل المجلد (${folderName}) بنجاح.`,
     });
@@ -968,8 +971,11 @@ app.post('/api/disk-db/use-onedrive', jsonParser, (req, res) => {
     }
     fs.mkdirSync(resolvedTarget, { recursive: true });
 
-    const dbFileName = sanitizeDbFileName(body.dbFileName || `${baseName}_${stamp}.db`);
-    const jsonFileName = body.jsonFileName || `${baseName}_${stamp}.json`;
+    // Always enforce timestamped .db and .json filenames (never allow undated baseName.db)
+    const hasStampDb = typeof body.dbFileName === 'string' && /\d{4}[-_]?\d{2}[-_]?\d{2}/.test(body.dbFileName);
+    const hasStampJson = typeof body.jsonFileName === 'string' && /\d{4}[-_]?\d{2}[-_]?\d{2}/.test(body.jsonFileName);
+    const dbFileName = sanitizeDbFileName(hasStampDb ? body.dbFileName : `${baseName}_${stamp}.db`);
+    const jsonFileName = hasStampJson ? body.jsonFileName : `${baseName}_${stamp}.json`;
 
     const written = writeSqliteAndJsonToFolder(resolvedTarget, db, {
       ...body,
@@ -985,16 +991,20 @@ app.post('/api/disk-db/use-onedrive', jsonParser, (req, res) => {
       isOneDrive: true,
       hasLocalOsOneDrive: odTarget.isLocalOsOneDrive,
       folderName,
+      folderPath: odTarget.isLocalOsOneDrive
+        ? resolvedTarget
+        : `.farm_accounts_data/onedrive/${folderName}`,
       dbDir: resolvedTarget,
       dbPath: odTarget.isLocalOsOneDrive
         ? path.join(resolvedTarget, written.dbFileName)
         : `OneDrive/${folderName}/${written.dbFileName}`,
       dbFile: written.dbFileName,
+      jsonFile: written.jsonFileName,
       files: written.createdFiles,
       hasSqliteDb: written.hasSqliteDb,
       message: odTarget.isLocalOsOneDrive
-        ? `تم حفظ نسختي قاعدة البيانات داخل مجلد OneDrive (${folderName}) بنجاح.`
-        : `تم حفظ نسختي قاعدة البيانات (SQLite + JSON) في مجلد OneDrive (${folderName}) بنجاح.`,
+        ? `تم حفظ نسختي قاعدة البيانات (${written.dbFileName} و ${written.jsonFileName}) داخل مجلد OneDrive (${resolvedTarget}) بنجاح.`
+        : `تم حفظ نسختي قاعدة البيانات (${written.dbFileName} و ${written.jsonFileName}) في مجلد OneDrive (${folderName}) بنجاح.`,
     });
   } catch (err) {
     return res.status(500).json({

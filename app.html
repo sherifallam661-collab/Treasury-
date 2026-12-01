@@ -3254,13 +3254,25 @@
       color: #ffffff;
     }
 
-    /* === شرائح الملاحم والتبويبات الفرعية مع أزرار التعديل والحذف المنسقة === */
-    .butchery-dd-head {
-      padding: 6px 8px 4px;
-      margin-bottom: 2px;
-      border-radius: 8px;
-      background: #fef2f2;
+    /* === شرائح الملاحم والتبويبات الفرعية مع قائمة منسدلة قابلة للطي وسهم للأسفل === */
+    .butchery-dd-group {
+      margin-bottom: 5px;
+      border-radius: 10px;
       border: 1px solid #fecaca;
+      background: #fff7f7;
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .butchery-dd-group.expanded {
+      border-color: #f87171;
+      box-shadow: 0 4px 12px rgba(153, 27, 27, 0.08);
+    }
+    .butchery-dd-head {
+      padding: 6px 8px;
+      margin-bottom: 0;
+      border-radius: 0;
+      background: #fef2f2;
+      border: none;
       font-size: 12.5px;
       font-weight: 900;
       color: #991b1b;
@@ -3268,12 +3280,300 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .butchery-dd-head:hover {
+      background: #fee2e2;
     }
     .butchery-dd-head-meta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       min-width: 0;
+      flex: 1;
+      text-align: right;
+    }
+    .butchery-dd-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      flex: 1;
+      text-align: right;
+      min-width: 0;
+    }
+    .butchery-dd-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(153, 27, 27, 0.1);
+      color: #991b1b;
+      font-size: 11px;
+      transition: transform 0.2s ease, background 0.15s ease;
+      flex-shrink: 0;
+    }
+    .butchery-dd-group.expanded .butchery-dd-arrow {
+      transform: rotate(180deg);
+      background: #991b1b;
+      color: #ffffff;
+    }
+    .butchery-dd-sublist {
+      display: none;
+      padding: 5px 6px 6px;
+      border-top: 1px dashed #fecaca;
+      background: #ffffff;
+    }
+    .butchery-dd-group.expanded .butchery-dd-sublist {
+      display: block;
+    }
+    body[data-theme="dark"] .butchery-dd-group,
+    body.studio-dark-mode .butchery-dd-group {
+      background: #111827;
+      border-color: #334155;
+    }
+    body[data-theme="dark"] .butchery-dd-group.expanded,
+    body.studio-dark-mode .butchery-dd-group.expanded {
+      border-color: #60a5fa;
+    }
+    body[data-theme="dark"] .butchery-dd-head,
+    body.studio-dark-mode .butchery-dd-head {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+    body[data-theme="dark"] .butchery-dd-head:hover,
+    body.studio-dark-mode .butchery-dd-head:hover {
+      background: #334155;
+    }
+    body[data-theme="dark"] .butchery-dd-arrow,
+    body.studio-dark-mode .butchery-dd-arrow {
+      background: rgba(96, 165, 250, 0.18);
+      color: #93c5fd;
+    }
+    body[data-theme="dark"] .butchery-dd-group.expanded .butchery-dd-arrow,
+    body.studio-dark-mode .butchery-dd-group.expanded .butchery-dd-arrow {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    body[data-theme="dark"] .butchery-dd-sublist,
+    body.studio-dark-mode .butchery-dd-sublist {
+      background: #0f172a;
+      border-top-color: #334155;
+    }
+
+    /* === شرائط إدراج العناصر والملخصات المحفوظة (ملخص الملحمة / الكبدة / المصروفات) === */
+    .inline-insert-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+    .inline-insert-bar .ins-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .inline-insert-bar input,
+    .inline-insert-bar select {
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .saved-snapshots-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #f0f9ff;
+      border-bottom: 1px solid #bae6fd;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+    .snap-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 11.8px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .snap-chip:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+    .snap-chip.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+    .snap-chip-del {
+      background: transparent;
+      border: none;
+      color: #dc2626;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .snap-chip.active .snap-chip-del {
+      color: #fecaca;
+    }
+    .custom-row-del-btn {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    .custom-row-del-btn:hover {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+    .bpnl-effect-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.8px;
+      font-weight: 900;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .bpnl-effect-badge.add {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .bpnl-effect-badge.subtract {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .bpnl-row-quick-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+    }
+    .bpnl-row-quick-actions .bpnl-order-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+    .balance-filter-bar {
+      background: #0b1220;
+      padding: 9px 16px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      color: #f8fafc;
+      font-size: 12.2px;
+    }
+    .sqlite-location-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      font-size: 12.2px;
+      font-weight: 800;
+      line-height: 1.65;
+    }
+    .sqlite-location-path {
+      display: block;
+      margin-top: 3px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #bbf7d0;
+      color: #065f46;
+      font-family: monospace;
+      font-size: 11.8px;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+    body[data-theme="dark"] .inline-insert-bar,
+    body.studio-dark-mode .inline-insert-bar {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    body[data-theme="dark"] .inline-insert-bar .ins-title,
+    body.studio-dark-mode .inline-insert-bar .ins-title {
+      color: #f8fafc;
+    }
+    body[data-theme="dark"] .inline-insert-bar input,
+    body[data-theme="dark"] .inline-insert-bar select,
+    body.studio-dark-mode .inline-insert-bar input,
+    body.studio-dark-mode .inline-insert-bar select {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+    body[data-theme="dark"] .saved-snapshots-bar,
+    body.studio-dark-mode .saved-snapshots-bar {
+      background: #0f172a;
+      border-bottom-color: #334155;
+      color: #93c5fd;
+    }
+    body[data-theme="dark"] .snap-chip,
+    body.studio-dark-mode .snap-chip {
+      background: #1e293b;
+      border-color: #475569;
+      color: #e2e8f0;
+    }
+    body[data-theme="dark"] .sqlite-location-box,
+    body.studio-dark-mode .sqlite-location-box {
+      background: rgba(6, 78, 59, 0.35);
+      border-color: #059669;
+      color: #d1fae5;
+    }
+    body[data-theme="dark"] .sqlite-location-path,
+    body.studio-dark-mode .sqlite-location-path {
+      background: #0f172a;
+      border-color: #047857;
+      color: #6ee7b7;
     }
     .butchery-branch-chip {
       display: inline-flex;
@@ -4402,10 +4702,17 @@
               <label for="bsumMonthFilter">الشهر:</label>
               <select id="bsumMonthFilter"><option value="">جميع الشهور</option></select>
             </div>
+            <button type="button" class="btn" id="bsumSaveSnapshotBtn" style="background:#16a34a;color:#ffffff;font-weight:800;">💾 حفظ الملخص</button>
             <button type="button" class="btn btn-excel" id="bsumExportExcelBtn">📥 تصدير Excel</button>
             <button type="button" class="btn btn-pdf" id="bsumExportPdfBtn">📄 تصدير PDF</button>
             <button type="button" class="btn btn-outline" id="bsumPrintBtn">🖨️ طباعة</button>
           </div>
+        </div>
+
+        <!-- شريط الملخصات المحفوظة للرجوع إليها في أي وقت -->
+        <div class="saved-snapshots-bar no-print" id="bsumSavedSnapshotsBar">
+          <span>🗂️ ملخصات الملحمة المحفوظة (اضغط للعرض أو الرجوع إليها في أي وقت):</span>
+          <span id="bsumSavedSnapshotsChips" style="display:inline-flex;flex-wrap:wrap;gap:6px;">لا توجد ملخصات محفوظة بعد — اضغط «💾 حفظ الملخص»</span>
         </div>
 
         <!-- شريط التنقل بين صفحات الملخصات والكشوفات المنفصلة -->
@@ -4424,6 +4731,21 @@
           <div class="bsum-keywords-bar no-print">
             <div id="bsumKeywordsDisplay">كلمات جلب مصروفات الملحمة من الخزائن: <strong>السالمية، ملحمة السالمية</strong></div>
             <button type="button" class="butchery-tool-btn" id="bsumEditKeywordsBtn">✏️ تعديل كلمات الربط</button>
+          </div>
+
+          <!-- إدراج عنصر مباشر في ملخص الملحمة -->
+          <div class="inline-insert-bar no-print" id="bsumCustomOverviewBar">
+            <span class="ins-title">➕ إدراج عنصر في ملخص الملحمة:</span>
+            <input type="date" id="bsumInsDate" title="التاريخ" />
+            <select id="bsumInsType" title="تصنيف العنصر">
+              <option value="expense">مصروف ملحمة (-)</option>
+              <option value="liver">مبيعات كبدة (+)</option>
+              <option value="revenue">إيراد إضافي للملحمة (+)</option>
+              <option value="deduction">بند خصم / تكلفة (-)</option>
+            </select>
+            <input type="text" id="bsumInsDesc" placeholder="البيان / اسم العنصر..." style="flex:1;min-width:170px;" />
+            <input type="number" id="bsumInsAmount" step="0.01" min="0" placeholder="القيمة" style="width:115px;text-align:center;" />
+            <button type="button" class="btn btn-primary" id="bsumInsAddBtn" style="padding:6px 13px;font-weight:800;">➕ إدراج</button>
           </div>
 
           <div class="bsum-kpi-grid five-cols">
@@ -4474,6 +4796,28 @@
                 </thead>
                 <tbody id="bsumMonthlyBody"></tbody>
                 <tfoot id="bsumMonthlyFoot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="bsum-section" id="bsumCustomItemsSection" style="display:none;margin-top:14px;">
+            <div class="bsum-section-head">
+              <h3 class="bsum-section-title">📝 العناصر المدرجة يدوياً في ملخص الملحمة</h3>
+              <span style="font-size:12px;color:#64748b;font-weight:700;">تُحتسب تلقائياً ضمن مؤشرات الملخص وصافي النتيجة</span>
+            </div>
+            <div class="bsum-table-wrap">
+              <table class="bsum-table">
+                <thead>
+                  <tr>
+                    <th style="width:52px;">م</th>
+                    <th style="width:115px;">التاريخ</th>
+                    <th style="width:155px;">التصنيف</th>
+                    <th>البيان</th>
+                    <th style="width:140px;">القيمة</th>
+                    <th style="width:90px;" class="no-print">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="bsumCustomItemsBody"></tbody>
               </table>
             </div>
           </div>
@@ -4597,6 +4941,14 @@
                 <span class="bsum-report-kpi-num" id="bsumExpRepTreasuries">0</span>
               </div>
             </div>
+            <div class="inline-insert-bar no-print" id="bsumCustomExpBar" style="margin:10px 14px 4px;">
+              <span class="ins-title">➕ إدراج عنصر مصروف:</span>
+              <input type="date" id="bsumExpInsDate" title="التاريخ" />
+              <input type="text" id="bsumExpInsAccount" placeholder="الحساب (مثال: مصروفات)" style="width:150px;" />
+              <input type="text" id="bsumExpInsDesc" placeholder="البيان..." style="flex:1;min-width:160px;" />
+              <input type="number" id="bsumExpInsAmount" step="0.01" min="0" placeholder="المبلغ" style="width:110px;text-align:center;" />
+              <button type="button" class="btn" id="bsumExpInsAddBtn" style="background:#dc2626;color:#ffffff;padding:6px 13px;font-weight:800;">➕ إدراج مصروف</button>
+            </div>
             <div class="bsum-table-wrap">
               <table class="bsum-table">
                 <thead>
@@ -4642,6 +4994,14 @@
                 <span class="bsum-report-kpi-lbl">الخزينة المرتبطة</span>
                 <span class="bsum-report-kpi-num" id="bsumLiverRepTreasury" style="font-size:14px;">—</span>
               </div>
+            </div>
+            <div class="inline-insert-bar no-print" id="bsumCustomLiverBar" style="margin:10px 14px 4px;">
+              <span class="ins-title">➕ إدراج عنصر مبيعات كبدة:</span>
+              <input type="date" id="bsumLiverInsDate" title="التاريخ" />
+              <input type="text" id="bsumLiverInsAccount" placeholder="الحساب (مثال: مبيعات كبدة)" style="width:155px;" />
+              <input type="text" id="bsumLiverInsDesc" placeholder="البيان..." style="flex:1;min-width:160px;" />
+              <input type="number" id="bsumLiverInsAmount" step="0.01" min="0" placeholder="القيمة" style="width:110px;text-align:center;" />
+              <button type="button" class="btn" id="bsumLiverInsAddBtn" style="background:#0d9488;color:#ffffff;padding:6px 13px;font-weight:800;">➕ إدراج مبيعات كبدة</button>
             </div>
             <div class="bsum-table-wrap">
               <table class="bsum-table">
@@ -4832,6 +5192,7 @@
           <div class="bpnl-controls no-print">
             <label for="bpnlMonthInput" style="font-size:12.5px;font-weight:800;color:#fde68a;">📅 الشهر:</label>
             <input type="month" id="bpnlMonthInput" class="cogs-month-input" />
+            <button type="button" class="btn" id="bpnlOpenAddItemBtn" style="background:#f59e0b;color:#0f172a;font-weight:900;">➕ إضافة عنصر للقائمة</button>
             <button type="button" class="btn" id="bpnlCustomizeBtn" style="background:rgba(255,255,255,0.18);color:#fde68a;border:1px solid rgba(253,230,138,0.5);font-weight:800;">⚙️ تعديل وترتيب وتنسيق القائمة</button>
             <button type="button" class="btn" id="bpnlSaveBtn" style="background:#16a34a;color:#ffffff;font-weight:800;">💾 حفظ القائمة</button>
             <button type="button" class="btn btn-excel" id="bpnlExportExcelBtn">📥 تصدير Excel</button>
@@ -4914,6 +5275,46 @@
         </div>
       </div>
     </section>
+
+    <!-- نافذة إضافة / تعديل عنصر في قائمة الربح والخسارة (تحديد الموقع + يضاف أو يطرح) -->
+    <div class="modal-backdrop" id="bpnlItemEditorModal" style="z-index:10052;">
+      <div class="modal-box" style="max-width:480px;width:94%;padding:0;overflow:hidden;border-radius:14px;">
+        <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#ffffff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <h3 id="bpnlEdTitle" style="margin:0;font-size:16px;color:#fde68a;">➕ إضافة عنصر إلى قائمة الربح والخسارة</h3>
+          <button type="button" id="bpnlEdCloseBtn" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#ffffff;width:30px;height:30px;border-radius:8px;cursor:pointer;font-weight:900;">✕</button>
+        </div>
+        <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="bpnlEdLabel" style="display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;">اسم العنصر / البيان:</label>
+            <input type="text" id="bpnlEdLabel" placeholder="مثال: صيانة، تغليف، إيراد إضافي، خصم..." style="width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;box-sizing:border-box;" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label for="bpnlEdAmount" style="display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;">القيمة (ريال):</label>
+              <input type="number" id="bpnlEdAmount" step="0.01" placeholder="0.00" style="width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;font-weight:800;box-sizing:border-box;text-align:center;" />
+            </div>
+            <div>
+              <label for="bpnlEdEffect" style="display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;">التأثير على صافي الربح:</label>
+              <select id="bpnlEdEffect" style="width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;font-weight:800;box-sizing:border-box;">
+                <option value="subtract">➖ يطرح من الربح (-)</option>
+                <option value="add">➕ يضاف إلى الربح (+)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="bpnlEdPosition" style="display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;">الموقع في القائمة:</label>
+            <select id="bpnlEdPosition" style="width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:12.8px;font-weight:700;box-sizing:border-box;"></select>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid #e2e8f0;">
+            <button type="button" class="btn" id="bpnlEdDeleteBtn" style="display:none;background:#dc2626;color:#ffffff;font-weight:800;">🗑️ حذف العنصر</button>
+            <div style="display:inline-flex;gap:8px;margin-right:auto;">
+              <button type="button" class="btn btn-outline" id="bpnlEdCancelBtn">إلغاء</button>
+              <button type="button" class="btn btn-primary" id="bpnlEdSaveBtn" style="font-weight:900;">💾 حفظ العنصر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- مركز إدخال الحركات (نموذج المبيعات والمشتريات السريع + القيد المحاسبي المباشر) -->
     <section class="entry-hub-card no-print" id="entryHubCard">
@@ -5287,6 +5688,26 @@
         </div>
       </div>
 
+      <!-- شريط تصفية الأرصدة الموجبة والسالبة التي تزيد عن مبلغ محدد (للعملاء والموردين) -->
+      <div class="balance-filter-bar" id="summaryBalanceFilterBar">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <label for="summaryBalanceFilterMode" style="color:#38bdf8;font-weight:800;">🎯 تصفية الأرصدة:</label>
+          <select id="summaryBalanceFilterMode" style="padding:5px 9px;border-radius:7px;background:#1e293b;color:#f8fafc;border:1px solid #475569;font-family:inherit;font-size:12.2px;font-weight:800;">
+            <option value="pos_all">الأرصدة الموجبة فقط (أكبر من 0)</option>
+            <option value="pos_gt">رصيد موجب يزيد عن مبلغ محدد (&gt;)</option>
+            <option value="neg_all">الأرصدة السالبة فقط (أقل من 0)</option>
+            <option value="neg_gt">رصيد سالب يزيد عن مبلغ محدد (&lt; -مبلغ)</option>
+            <option value="both_gt">موجب أو سالب يزيد عن مبلغ محدد</option>
+            <option value="all">جميع الأرصدة (الموجبة والسالبة)</option>
+          </select>
+          <div id="summaryThresholdWrap" style="display:none;align-items:center;gap:6px;">
+            <label for="summaryBalanceThresholdInput" style="color:#fde047;font-weight:800;">المبلغ المحدد:</label>
+            <input type="number" id="summaryBalanceThresholdInput" value="0" min="0" step="100" placeholder="مثال: 5000" style="width:110px;padding:5px 8px;border-radius:7px;background:#1e293b;color:#ffffff;border:1px solid #f59e0b;text-align:center;font-weight:800;" />
+          </div>
+        </div>
+        <div id="summaryFilterStatusChip" style="font-size:11.8px;font-weight:800;color:#cbd5e1;">يعرض الأرصدة الموجبة فقط</div>
+      </div>
+
       <!-- معاينة الكارت الفعلي القابل للتصدير -->
       <div style="overflow:auto;flex:1;padding:16px;background:#090d16;display:flex;justify-content:center;align-items:flex-start;">
         <div id="debtorsCardExportRoot" style="position:relative;overflow:hidden;width:740px;min-width:740px;max-width:740px;border-radius:16px;border:2.5px solid #d4a843;padding:22px 20px 16px;box-sizing:border-box;color:#ffffff;box-shadow:0 14px 36px rgba(0,0,0,0.45);">          <div style="position:relative;z-index:1;">
@@ -5389,9 +5810,11 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <div style="display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,0.1);padding:4px 6px;border-radius:9px;border:1px solid rgba(255,255,255,0.2);">
+            <button type="button" class="btn" id="tsToggleInsertBtn" style="background:#f59e0b;color:#0f172a;font-weight:900;">➕ إدراج عنصر</button>
+            <button type="button" class="btn" id="tsSaveSnapshotBtn" style="background:#059669;color:#ffffff;font-weight:800;">💾 حفظ الملخص</button>
             <button type="button" class="btn" id="aiCategorizeBtn" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#ffffff;border:1px solid #ddd6fe;">🤖 تقسيم AI</button>
             <button type="button" class="btn" id="openAiCustomRuleModalBtn" style="background:linear-gradient(135deg,#0284c7,#0369a1);color:#ffffff;border:1px solid #bae6fd;font-weight:800;">🎯 تخصيص AI</button>
-            <button type="button" class="btn" id="saveExpensesToSheetBtn" style="background:#16a34a;color:#ffffff;font-weight:800;">💾 حفظ في الورقة</button>
+            <button type="button" class="btn" id="saveExpensesToSheetBtn" style="background:#16a34a;color:#ffffff;font-weight:800;">☁️ حفظ في الورقة</button>
           </div>
           <div style="display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,0.1);padding:4px 6px;border-radius:9px;border:1px solid rgba(255,255,255,0.2);">
             <button type="button" class="btn btn-excel" id="exportTreasurySummaryExcelBtn">📊 تصدير Excel</button>
@@ -5402,6 +5825,23 @@
             <button type="button" class="btn btn-outline" id="closeTreasurySummaryBtn" style="background:#ffffff;color:#0f172a;">إغلاق</button>
           </div>
         </div>
+      </div>
+
+      <!-- شريط ملخصات المصروفات المحفوظة للرجوع إليها في أي وقت -->
+      <div class="saved-snapshots-bar" id="tsSavedSnapshotsBar">
+        <span>🗂️ ملخصات المصروفات المحفوظة:</span>
+        <span id="tsSavedSnapshotsChips" style="display:inline-flex;flex-wrap:wrap;gap:6px;">لا توجد ملخصات محفوظة بعد — اضغط «💾 حفظ الملخص»</span>
+      </div>
+
+      <!-- شريط إدراج عنصر مصروف مباشر داخل ملخص المصروفات -->
+      <div class="inline-insert-bar" id="tsInsertItemBar" style="display:none;margin:0;border-radius:0;border-left:none;border-right:none;border-top:none;background:#fffbeb;border-bottom:1px solid #fde68a;">
+        <span class="ins-title" style="color:#92400e;">➕ إدراج عنصر في ملخص المصروفات:</span>
+        <input type="date" id="tsInsDate" title="التاريخ" />
+        <select id="tsInsTreasury" title="الصندوق / الخزينة"></select>
+        <input type="text" id="tsInsAccount" placeholder="الحساب..." style="width:145px;" />
+        <input type="text" id="tsInsDesc" placeholder="البيان..." style="flex:1;min-width:170px;" />
+        <input type="number" id="tsInsAmount" step="0.01" min="0" placeholder="القيمة" style="width:110px;text-align:center;" />
+        <button type="button" class="btn" id="tsAddCustomItemBtn" style="background:#d97706;color:#ffffff;padding:6px 13px;font-weight:900;">✅ إضافة للملخص</button>
       </div>
 
       <!-- شريط الفلترة والتجميع المنسق -->
@@ -6461,12 +6901,17 @@
           <a id="sqliteOpenStandaloneLink" href="/" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;padding:5px 11px;border-radius:8px;background:#d97706;color:#ffffff;text-decoration:none;font-weight:900;font-size:12px;">🔗 فتح التطبيق في نافذة مستقلة لاختيار المجلد</a>
         </div>
 
+        <div class="sqlite-location-box" id="sqliteActualLocationBox">
+          <div>📍 مسار ومكان الحفظ الفعلي للنسختين:</div>
+          <code class="sqlite-location-path" id="sqliteActualLocationPath">سيظهر هنا المسار الكامل فور اختيار المجلد أو الحفظ اليدوي</code>
+        </div>
+
         <div class="mex-folder-bar" id="sqliteLinkedFolderBanner" style="display:none;">
           <div style="font-size:12.5px;font-weight:800;">
             <span id="sqliteLinkedFolderLabel">🟢 المجلد المرتبط حالياً: </span>
             <strong id="sqliteLinkedFolderName">—</strong>
           </div>
-          <button type="button" class="btn" id="sqliteSnapshotInLinkedBtn" style="background:#047857;color:#ffffff;font-weight:900;padding:7px 12px;font-size:12px;">💾 حفظ يدوي الآن داخله</button>
+          <button type="button" class="btn" id="sqliteSnapshotInLinkedBtn" style="background:#047857;color:#ffffff;font-weight:900;padding:7px 12px;font-size:12px;">💾 حفظ فوري داخله</button>
         </div>
 
         <div class="mex-actions-stack">
@@ -6475,6 +6920,13 @@
             <span class="mex-txt">
               <span class="mex-title" id="sqliteSaveActionTitle">تحديد موقع المجلد على الجهاز وحفظ النسختين</span>
               <span class="mex-sub" id="sqliteSaveActionSub">تختار المكان بنفسك ويُنشئ مجلداً بالاسم المختار وبداخله نسختين (SQLite و JSON) بالتاريخ والوقت</span>
+            </span>
+          </button>
+          <button type="button" class="mex-action-btn" id="sqliteManualSaveNowBtn" style="background:linear-gradient(135deg,#047857,#059669);border-color:#047857;color:#ffffff;">
+            <span class="mex-ico">💾</span>
+            <span class="mex-txt">
+              <span class="mex-title" style="color:#ffffff;">حفظ يدوي الآن (النسختين بالتاريخ والوقت)</span>
+              <span class="mex-sub" style="color:#d1fae5;">يحفظ فوراً نسختي SQLite (.db) و JSON (.json) بالاسم والتاريخ والوقت في المجلد المحدد أو ينزّلهما مباشرة بدون تأخير</span>
             </span>
           </button>
         </div>
@@ -6560,6 +7012,10 @@
     var butcheryCogsStore = {};
     var butcheryPnlStore = {};
     var butcheryPosStore = {};
+    var butcheryCustomItemsStore = {};
+    var butcherySummarySnapshotsStore = {};
+    var expensesCustomItemsStore = [];
+    var expensesSummarySnapshotsStore = [];
     var DEFAULT_POS_MADA_RATE = 0.009227;
     var DEFAULT_POS_VISA_RATE = 0.028781;
     var activeButcheryId = 'salmiya';
@@ -6718,6 +7174,18 @@
     function saveButcheryPosStoreLocal() {
       try { localStorage.setItem('gs_butchery_pos_v1', JSON.stringify(butcheryPosStore)); } catch (e) {}
     }
+    function saveButcheryCustomItemsLocal() {
+      try { localStorage.setItem('gs_butchery_custom_items_v1', JSON.stringify(butcheryCustomItemsStore)); } catch (e) {}
+    }
+    function saveButcherySummarySnapshotsLocal() {
+      try { localStorage.setItem('gs_butchery_summary_snaps_v1', JSON.stringify(butcherySummarySnapshotsStore)); } catch (e) {}
+    }
+    function saveExpensesCustomItemsLocal() {
+      try { localStorage.setItem('gs_expenses_custom_items_v1', JSON.stringify(expensesCustomItemsStore)); } catch (e) {}
+    }
+    function saveExpensesSummarySnapshotsLocal() {
+      try { localStorage.setItem('gs_expenses_summary_snaps_v1', JSON.stringify(expensesSummarySnapshotsStore)); } catch (e) {}
+    }
     try {
       const savedCogs = JSON.parse(localStorage.getItem('gs_butchery_cogs_v1') || 'null');
       if (savedCogs && typeof savedCogs === 'object') butcheryCogsStore = savedCogs;
@@ -6729,6 +7197,22 @@
     try {
       const savedPos = JSON.parse(localStorage.getItem('gs_butchery_pos_v1') || 'null');
       if (savedPos && typeof savedPos === 'object') butcheryPosStore = savedPos;
+    } catch (e) {}
+    try {
+      const savedBci = JSON.parse(localStorage.getItem('gs_butchery_custom_items_v1') || 'null');
+      if (savedBci && typeof savedBci === 'object') butcheryCustomItemsStore = savedBci;
+    } catch (e) {}
+    try {
+      const savedBss = JSON.parse(localStorage.getItem('gs_butchery_summary_snaps_v1') || 'null');
+      if (savedBss && typeof savedBss === 'object') butcherySummarySnapshotsStore = savedBss;
+    } catch (e) {}
+    try {
+      const savedEci = JSON.parse(localStorage.getItem('gs_expenses_custom_items_v1') || 'null');
+      if (Array.isArray(savedEci)) expensesCustomItemsStore = savedEci;
+    } catch (e) {}
+    try {
+      const savedEss = JSON.parse(localStorage.getItem('gs_expenses_summary_snaps_v1') || 'null');
+      if (Array.isArray(savedEss)) expensesSummarySnapshotsStore = savedEss;
     } catch (e) {}
 
     function deriveDefaultButcheryKeywords(name) {
@@ -7906,8 +8390,46 @@ let activeModule = 'sales';
 
       return Object.keys(byCustomer)
         .map(function(k) { return byCustomer[k]; })
-        .filter(function(rec) { return rec.balance > 0.005; })
-        .sort(function(a, b) { return b.balance - a.balance; });
+        .filter(function(rec) { return applySummaryBalanceFilter(rec.balance); })
+        .sort(function(a, b) {
+          const cfg = getSummaryBalanceFilterConfig();
+          if (cfg.mode === 'neg_all' || cfg.mode === 'neg_gt') {
+            return a.balance - b.balance; // الأكبر سالبية أولاً
+          }
+          return Math.abs(b.balance) - Math.abs(a.balance);
+        });
+    }
+
+    function getSummaryBalanceFilterConfig() {
+      const modeEl = document.getElementById('summaryBalanceFilterMode');
+      const thEl = document.getElementById('summaryBalanceThresholdInput');
+      const mode = modeEl ? String(modeEl.value || 'pos_all') : 'pos_all';
+      const threshold = Math.max(0, parseFloat(thEl ? thEl.value : '0') || 0);
+      return { mode: mode, threshold: threshold };
+    }
+
+    function applySummaryBalanceFilter(balance) {
+      const cfg = getSummaryBalanceFilterConfig();
+      const b = Number(balance) || 0;
+      const th = cfg.threshold;
+      if (cfg.mode === 'pos_gt') return b > Math.max(0.005, th);
+      if (cfg.mode === 'neg_all') return b < -0.005;
+      if (cfg.mode === 'neg_gt') return b < -Math.max(0.005, th);
+      if (cfg.mode === 'both_gt') return Math.abs(b) > Math.max(0.005, th);
+      if (cfg.mode === 'all') return Math.abs(b) > 0.005;
+      return b > 0.005; // pos_all
+    }
+
+    function getSummaryFilterLabelText(isSupp) {
+      const cfg = getSummaryBalanceFilterConfig();
+      const who = isSupp ? 'الموردين' : 'العملاء';
+      const thFmt = fmtWholeOrDec(cfg.threshold);
+      if (cfg.mode === 'pos_gt') return who + ' ذوو الرصيد الموجب الأكبر من ' + thFmt + ' ريال';
+      if (cfg.mode === 'neg_all') return who + ' ذوو الأرصدة السالبة فقط';
+      if (cfg.mode === 'neg_gt') return who + ' ذوو الرصيد السالب الأكبر من ' + thFmt + ' ريال';
+      if (cfg.mode === 'both_gt') return who + ' ذوو الرصيد الموجب أو السالب الأكبر من ' + thFmt + ' ريال';
+      if (cfg.mode === 'all') return 'جميع ' + who + ' ذوي الأرصدة (الموجبة والسالبة)';
+      return who + ' ذوو الأرصدة الموجبة فقط';
     }
 
     const CARD_THEMES = [
@@ -7987,6 +8509,14 @@ let activeModule = 'sales';
 
       const creditLimit = Math.max(0, parseFloat(document.getElementById('creditLimitInput').value) || 0);
       const q = (document.getElementById('summarySearchInput').value || '').trim().toLowerCase();
+      const filterCfg = getSummaryBalanceFilterConfig();
+      const thWrap = document.getElementById('summaryThresholdWrap');
+      if (thWrap) {
+        thWrap.style.display = (filterCfg.mode === 'pos_gt' || filterCfg.mode === 'neg_gt' || filterCfg.mode === 'both_gt') ? 'inline-flex' : 'none';
+      }
+      const filterStatusChip = document.getElementById('summaryFilterStatusChip');
+      if (filterStatusChip) filterStatusChip.textContent = getSummaryFilterLabelText(isSupp);
+
       const allActive = getCustomerSummaryRows();
       const filtered = q
         ? allActive.filter(function(r) { return r.customer.toLowerCase().indexOf(q) !== -1; })
@@ -7996,23 +8526,31 @@ let activeModule = 'sales';
       let exceededCount = 0;
       let exceededSum = 0;
       let withinSum = 0;
+      let negCount = 0;
+      let negSum = 0;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="padding:24px;text-align:center;color:#e2e8f0;font-weight:700;">لا يوجد عملاء عليهم مديونية حالياً.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:24px;text-align:center;color:#e2e8f0;font-weight:700;">لا توجد حسابات مطابقة لفلتر الأرصدة المحدد حالياً.</td></tr>';
       } else {
         tbody.innerHTML = filtered.map(function(rec, i) {
           totalBal += rec.balance;
-          const isExceeded = rec.balance > creditLimit;
-          if (isExceeded) {
+          const isNeg = rec.balance < -0.005;
+          const isExceeded = !isNeg && rec.balance > creditLimit;
+          if (isNeg) {
+            negCount++;
+            negSum += rec.balance;
+          } else if (isExceeded) {
             exceededCount++;
             exceededSum += rec.balance;
           } else {
             withinSum += rec.balance;
           }
           const rowBg = (i % 2 === 0) ? theme.rowA : theme.rowB;
-          const badgeHtml = isExceeded
-            ? '<span style="display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(153,27,27,0.45);border:1px solid #ef4444;color:#fca5a5;font-size:12.5px;font-weight:800;white-space:nowrap;padding:3px 8px;">😠 متجاوز</span>'
-            : '<span style="display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(21,128,61,0.45);border:1px solid #22c55e;color:#86efac;font-size:12.5px;font-weight:800;white-space:nowrap;padding:3px 8px;">😊 ضمن الحد</span>';
+          const badgeHtml = isNeg
+            ? '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:rgba(14,116,144,0.45);border:1px solid #38bdf8;color:#bae6fd;font-size:12px;font-weight:800;white-space:nowrap;">↩️ رصيد سالب</span>'
+            : (isExceeded
+              ? '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:rgba(153,27,27,0.45);border:1px solid #ef4444;color:#fca5a5;font-size:12.5px;font-weight:800;white-space:nowrap;">😠 متجاوز</span>'
+              : '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:rgba(21,128,61,0.45);border:1px solid #22c55e;color:#86efac;font-size:12.5px;font-weight:800;white-space:nowrap;">😊 ضمن الحد</span>');
 
           const tdBase = 'background:' + rowBg + ' !important;background-color:' + rowBg + ' !important;color:#ffffff !important;padding:10px 4px !important;font-size:15px !important;line-height:1.4 !important;white-space:nowrap !important;border-top:1px solid ' + theme.border + ';';
           const saleCell = rec.lastSaleDate
@@ -8021,12 +8559,13 @@ let activeModule = 'sales';
           const payCell = rec.lastPayDate
             ? ('<span style="white-space:nowrap;">' + escapeHtml(rec.lastPayDate) + ' <span dir="ltr" style="unicode-bidi:isolate;color:#86efac;font-weight:800;">(' + fmtWholeOrDec(rec.lastPayAmount) + ')</span></span>')
             : '-';
+          const balColor = isNeg ? '#7dd3fc' : '#ffffff';
           return '<tr style="background:' + rowBg + ' !important;">' +
             '<td style="' + tdBase + 'border-left:1px solid ' + theme.border + ';">' + (i + 1) + '</td>' +
             '<td style="' + tdBase + 'border-left:1px solid ' + theme.border + ';font-weight:800;">' + escapeHtml(rec.customer) + '</td>' +
             '<td style="' + tdBase + 'border-left:1px solid ' + theme.border + ';">' + saleCell + '</td>' +
             '<td style="' + tdBase + 'border-left:1px solid ' + theme.border + ';">' + payCell + '</td>' +
-            '<td style="' + tdBase + 'border-left:1px solid ' + theme.border + ';font-weight:900;font-size:15px;">' + Math.round(rec.balance).toLocaleString('en-US') + '</td>' +
+            '<td dir="ltr" style="' + tdBase + 'border-left:1px solid ' + theme.border + ';font-weight:900;font-size:15px;color:' + balColor + ' !important;">' + Math.round(rec.balance).toLocaleString('en-US') + '</td>' +
             '<td style="' + tdBase + '">' + badgeHtml + '</td>' +
             '</tr>';
         }).join('');
@@ -8045,7 +8584,7 @@ let activeModule = 'sales';
       }
 
       totalEl.textContent = Math.round(totalBal).toLocaleString('en-US');
-      metaEl.textContent = (isSupp ? 'عدد الموردين: ' : 'عدد العملاء المدينين: ') + filtered.length + ' | إجمالي المديونية: ' + fmtWholeOrDec(totalBal) + ' ريال - تحديث تلقائي';
+      metaEl.textContent = (isSupp ? 'عدد الموردين: ' : 'عدد العملاء: ') + filtered.length + ' | صافي الأرصدة: ' + fmtWholeOrDec(totalBal) + ' ريال · ' + getSummaryFilterLabelText(isSupp);
 
       const origBody = document.getElementById('originalSummaryBody');
       const origTot = document.getElementById('origSummaryTotal');
@@ -8055,25 +8594,26 @@ let activeModule = 'sales';
         if (origLh) {
           origLh.innerHTML = buildLetterheadHeaderHtml(
             isSupp ? 'كشف أرصدة الموردين' : 'كشف أرصدة العملاء',
-            'تاريخ التقرير: ' + todayISO(),
+            'تاريخ التقرير: ' + todayISO() + ' · ' + getSummaryFilterLabelText(isSupp),
             (isSupp ? 'عدد الموردين: ' : 'عدد العملاء: ') + filtered.length,
             isSupp ? '#7c3aed' : '#0ea5e9',
             1
           );
         }
         if (filtered.length === 0) {
-          origBody.innerHTML = '<tr><td colspan="5" style="padding:20px;color:#64748b;font-weight:700;">لا يوجد عملاء عليهم مديونية حالياً.</td></tr>';
+          origBody.innerHTML = '<tr><td colspan="5" style="padding:20px;color:#64748b;font-weight:700;">لا توجد حسابات مطابقة لفلتر الأرصدة المحدد حالياً.</td></tr>';
         } else {
           origBody.innerHTML = filtered.map(function(rec, idx) {
             const bg = (idx % 2 === 0) ? '#ffffff' : '#f8fafc';
             const saleTxt = rec.lastSaleDate ? (escapeHtml(rec.lastSaleDate) + ' - ' + fmtWholeOrDec(rec.lastSaleAmount)) : '-';
             const payTxt = rec.lastPayDate ? (escapeHtml(rec.lastPayDate) + ' - ' + fmtWholeOrDec(rec.lastPayAmount)) : '-';
+            const balStyle = rec.balance < -0.005 ? 'color:#0369a1;background:rgba(224,242,254,0.45);' : 'color:#1e3a8a;background:rgba(239,246,255,0.25);';
             return '<tr style="background:' + bg + ';">' +
               '<td style="border:1px solid #cbd5e1;padding:7px;font-weight:700;">' + (idx + 1) + '</td>' +
               '<td style="border:1px solid #cbd5e1;padding:7px;font-weight:800;text-align:right;">' + escapeHtml(rec.customer) + '</td>' +
               '<td style="border:1px solid #cbd5e1;padding:7px;">' + saleTxt + '</td>' +
               '<td style="border:1px solid #cbd5e1;padding:7px;">' + payTxt + '</td>' +
-              '<td style="border:1px solid #cbd5e1;padding:7px;color:#1e3a8a;background:rgba(239,246,255,0.25);font-weight:800;">' + fmtNum(rec.balance) + '</td></tr>';
+              '<td dir="ltr" style="border:1px solid #cbd5e1;padding:7px;' + balStyle + 'font-weight:800;">' + fmtNum(rec.balance) + '</td></tr>';
           }).join('');
         }
         origTot.textContent = fmtNum(totalBal);
@@ -8081,25 +8621,23 @@ let activeModule = 'sales';
 
       if (insightsEl) {
         if (filtered.length === 0) {
-          insightsEl.innerHTML = '<li>لا توجد مديونيات قائمة حالياً.</li>';
+          insightsEl.innerHTML = '<li>لا توجد حسابات مطابقة لفلتر الأرصدة المحدد حالياً.</li>';
         } else {
           const topCust = filtered[0];
-          const pct = totalBal > 0 ? ((exceededSum / totalBal) * 100).toFixed(1) : '0.0';
           const pPlural = isSupp ? 'الموردين' : 'العملاء';
           const pSingle = isSupp ? 'المورد' : 'العميل';
           const pUnit = isSupp ? 'موردين' : 'عملاء';
-          const bullets = [
-            'عدد ' + pPlural + ' الذين تجاوزوا حد الائتمان ' + fmtWholeOrDec(creditLimit) + ' ريال هو <strong style="color:#f3d27a;">' + exceededCount + '</strong> ' + pUnit + '.',
-            'إجمالي أرصدة ' + pPlural + ' المتجاوزين: <strong style="color:#f3d27a;">' + fmtWholeOrDec(exceededSum) + '</strong> ريال، مقابل <strong style="color:#86efac;">' + fmtWholeOrDec(withinSum) + '</strong> ريال إجمالي أرصدة ' + pPlural + ' ضمن الحد.',
-            'تمثل الأرصدة المتجاوزة نسبة <strong style="color:#f3d27a;">' + pct + '%</strong> من إجمالي المديونية، مع وجود أكبر رصيد لدى ' + pSingle + ' <strong style="color:#f3d27a;">«' + escapeHtml(topCust.customer) + '»</strong> بقيمة <strong style="color:#f3d27a;">' + fmtWholeOrDec(topCust.balance) + '</strong> ريال.'
-          ];
-          if (exceededCount > 0) {
-            bullets.push(isSupp
-              ? '<strong style="color:#f3d27a;">التوصية:</strong> جدولة ومراجعة السداد للموردين المتجاوزين الـ <strong style="color:#f3d27a;">' + exceededCount + '</strong> أصحاب أكبر رصيد، مع إعطاء أولوية لسداد المورد <strong style="color:#f3d27a;">«' + escapeHtml(topCust.customer) + '»</strong>.'
-              : '<strong style="color:#f3d27a;">التوصية:</strong> إيقاف أو تقليل البيع الآجل للعملاء المتجاوزين الـ <strong style="color:#f3d27a;">' + exceededCount + '</strong> أصحاب أكبر رصيد مؤقتاً، مع إعطاء أولوية قصوى للتحصيل للعميل <strong style="color:#f3d27a;">«' + escapeHtml(topCust.customer) + '»</strong> صاحب أكبر رصيد.');
-          } else {
-            bullets.push('<strong style="color:#86efac;">التوصية:</strong> جميع ' + pPlural + ' ضمن الحد المسموح به حالياً، مع متابعة ' + (isSupp ? 'السداد الدوري للمورد' : 'التحصيل الدوري للعميل') + ' <strong style="color:#f3d27a;">«' + escapeHtml(topCust.customer) + '»</strong>.');
+          const bullets = [];
+          bullets.push('الفلتر النشط: <strong style="color:#38bdf8;">' + escapeHtml(getSummaryFilterLabelText(isSupp)) + '</strong> (' + filtered.length + ' ' + pUnit + ').');
+          if (negCount > 0) {
+            bullets.push('عدد ' + pPlural + ' ذوي الأرصدة السالبة: <strong style="color:#7dd3fc;">' + negCount + '</strong> بإجمالي <strong style="color:#7dd3fc;">' + fmtWholeOrDec(negSum) + '</strong> ريال.');
           }
+          if (exceededCount > 0 || (filterCfg.mode !== 'neg_all' && filterCfg.mode !== 'neg_gt')) {
+            const pct = totalBal > 0 ? ((exceededSum / totalBal) * 100).toFixed(1) : '0.0';
+            bullets.push('عدد ' + pPlural + ' الذين تجاوزوا حد الائتمان ' + fmtWholeOrDec(creditLimit) + ' ريال هو <strong style="color:#f3d27a;">' + exceededCount + '</strong> ' + pUnit + ' بنسبة <strong style="color:#f3d27a;">' + pct + '%</strong>.');
+            bullets.push('إجمالي الأرصدة المتجاوزة: <strong style="color:#f3d27a;">' + fmtWholeOrDec(exceededSum) + '</strong> ريال، مقابل <strong style="color:#86efac;">' + fmtWholeOrDec(withinSum) + '</strong> ريال ضمن الحد.');
+          }
+          bullets.push('أكبر رصيد في القائمة الحالية لدى ' + pSingle + ' <strong style="color:#f3d27a;">«' + escapeHtml(topCust.customer) + '»</strong> بقيمة <strong style="color:#f3d27a;">' + fmtWholeOrDec(topCust.balance) + '</strong> ريال.');
           insightsEl.innerHTML = bullets.map(function(b) { return '<li style="margin-bottom:5px;display:flex;align-items:flex-start;gap:8px;text-align:right;"><span style="color:#f3d27a;font-size:11px;line-height:1.9;">▪</span><span>' + b + '</span></li>'; }).join('');
         }
       }
@@ -8126,6 +8664,18 @@ let activeModule = 'sales';
       try { localStorage.setItem('card_limit_v1', e.target.value); } catch (err) {}
       renderCustomerSummary();
     });
+    const summaryBalFilterModeEl = document.getElementById('summaryBalanceFilterMode');
+    if (summaryBalFilterModeEl) {
+      summaryBalFilterModeEl.addEventListener('change', function() {
+        renderCustomerSummary();
+      });
+    }
+    const summaryBalThreshEl = document.getElementById('summaryBalanceThresholdInput');
+    if (summaryBalThreshEl) {
+      summaryBalThreshEl.addEventListener('input', function() {
+        renderCustomerSummary();
+      });
+    }
 
     function setSummaryViewMode(mode) {
       const isCard = (mode === 'card');
@@ -8357,6 +8907,10 @@ let activeModule = 'sales';
         butcheryCogsStore: (butcheryCogsStore && typeof butcheryCogsStore === 'object') ? butcheryCogsStore : {},
         butcheryPnlStore: (butcheryPnlStore && typeof butcheryPnlStore === 'object') ? butcheryPnlStore : {},
         butcheryPosStore: (butcheryPosStore && typeof butcheryPosStore === 'object') ? butcheryPosStore : {},
+        butcheryCustomItemsStore: (butcheryCustomItemsStore && typeof butcheryCustomItemsStore === 'object') ? butcheryCustomItemsStore : {},
+        butcherySummarySnapshotsStore: (butcherySummarySnapshotsStore && typeof butcherySummarySnapshotsStore === 'object') ? butcherySummarySnapshotsStore : {},
+        expensesCustomItemsStore: Array.isArray(expensesCustomItemsStore) ? expensesCustomItemsStore : [],
+        expensesSummarySnapshotsStore: Array.isArray(expensesSummarySnapshotsStore) ? expensesSummarySnapshotsStore : [],
         treasuryDisplayOverrides: (treasuryDisplayOverrides && typeof treasuryDisplayOverrides === 'object') ? treasuryDisplayOverrides : {},
         hiddenBuiltInTreasuries: Array.isArray(hiddenBuiltInTreasuries) ? hiddenBuiltInTreasuries : [],
         customPartiesByMod: customPartiesByMod || {},
@@ -8389,6 +8943,22 @@ let activeModule = 'sales';
       if (settings.butcheryPosStore && typeof settings.butcheryPosStore === 'object') {
         butcheryPosStore = Object.assign({}, butcheryPosStore, settings.butcheryPosStore);
         saveButcheryPosStoreLocal();
+      }
+      if (settings.butcheryCustomItemsStore && typeof settings.butcheryCustomItemsStore === 'object') {
+        butcheryCustomItemsStore = Object.assign({}, butcheryCustomItemsStore, settings.butcheryCustomItemsStore);
+        saveButcheryCustomItemsLocal();
+      }
+      if (settings.butcherySummarySnapshotsStore && typeof settings.butcherySummarySnapshotsStore === 'object') {
+        butcherySummarySnapshotsStore = Object.assign({}, butcherySummarySnapshotsStore, settings.butcherySummarySnapshotsStore);
+        saveButcherySummarySnapshotsLocal();
+      }
+      if (Array.isArray(settings.expensesCustomItemsStore)) {
+        expensesCustomItemsStore = settings.expensesCustomItemsStore.slice();
+        saveExpensesCustomItemsLocal();
+      }
+      if (Array.isArray(settings.expensesSummarySnapshotsStore)) {
+        expensesSummarySnapshotsStore = settings.expensesSummarySnapshotsStore.slice();
+        saveExpensesSummarySnapshotsLocal();
       }
       if (settings.treasuryDisplayOverrides && typeof settings.treasuryDisplayOverrides === 'object') {
         treasuryDisplayOverrides = Object.assign({}, settings.treasuryDisplayOverrides);
@@ -8451,6 +9021,7 @@ let activeModule = 'sales';
     let linkedDiskDbFolderHandle = null;
     let linkedOneDriveFolderHandle = null;
     const ACTIVE_BACKUP_FOLDER_LS_KEY = 'farm_accounts_active_backup_folder_v1';
+    const ACTIVE_ONEDRIVE_FOLDER_LS_KEY = 'farm_accounts_active_onedrive_folder_v1';
     let linkedDiskDbMeta = (function loadSavedBackupFolderMeta() {
       try {
         const raw = localStorage.getItem(ACTIVE_BACKUP_FOLDER_LS_KEY);
@@ -8460,19 +9031,39 @@ let activeModule = 'sales';
             return {
               baseName: parsed.baseName || 'farm_accounts',
               folderName: parsed.folderName || '',
+              fullPath: parsed.fullPath || '',
               createdDateStr: parsed.createdDateStr || '',
               autoCopiesEnabled: parsed.autoCopiesEnabled !== false
             };
           }
         }
       } catch (e) {}
-      return { baseName: '', folderName: '', createdDateStr: '', autoCopiesEnabled: true };
+      return { baseName: '', folderName: '', fullPath: '', createdDateStr: '', autoCopiesEnabled: true };
+    })();
+    let linkedOneDriveMeta = (function loadSavedOneDriveMeta() {
+      try {
+        const raw = localStorage.getItem(ACTIVE_ONEDRIVE_FOLDER_LS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.folderName) {
+            return {
+              baseName: parsed.baseName || 'farm_accounts',
+              folderName: parsed.folderName || '',
+              fullPath: parsed.fullPath || '',
+              createdDateStr: parsed.createdDateStr || '',
+              autoCopiesEnabled: parsed.autoCopiesEnabled !== false
+            };
+          }
+        }
+      } catch (e) {}
+      return { baseName: '', folderName: '', fullPath: '', createdDateStr: '', autoCopiesEnabled: true };
     })();
     function persistLinkedDiskDbMeta(meta) {
       if (!meta || !meta.folderName) return;
       linkedDiskDbMeta = {
         baseName: meta.baseName || 'farm_accounts',
         folderName: meta.folderName,
+        fullPath: meta.fullPath || (linkedDiskDbMeta && linkedDiskDbMeta.fullPath) || '',
         createdDateStr: meta.createdDateStr || todayISO(),
         autoCopiesEnabled: meta.autoCopiesEnabled !== false
       };
@@ -8480,6 +9071,84 @@ let activeModule = 'sales';
         localStorage.setItem(ACTIVE_BACKUP_FOLDER_LS_KEY, JSON.stringify(linkedDiskDbMeta));
       } catch (e) {}
     }
+    function persistLinkedOneDriveMeta(meta) {
+      if (!meta || !meta.folderName) return;
+      linkedOneDriveMeta = {
+        baseName: meta.baseName || 'farm_accounts',
+        folderName: meta.folderName,
+        fullPath: meta.fullPath || (linkedOneDriveMeta && linkedOneDriveMeta.fullPath) || '',
+        createdDateStr: meta.createdDateStr || todayISO(),
+        autoCopiesEnabled: meta.autoCopiesEnabled !== false
+      };
+      try {
+        localStorage.setItem(ACTIVE_ONEDRIVE_FOLDER_LS_KEY, JSON.stringify(linkedOneDriveMeta));
+      } catch (e) {}
+    }
+    async function idbPutDirHandle(key, handle) {
+      try {
+        const idb = await openSqliteIdb();
+        return await new Promise(function(resolve) {
+          const tx = idb.transaction(BROWSER_SQLITE_IDB_STORE, 'readwrite');
+          tx.objectStore(BROWSER_SQLITE_IDB_STORE).put(handle, 'dir_handle_' + key);
+          tx.oncomplete = function() { resolve(true); };
+          tx.onerror = function() { resolve(false); };
+        });
+      } catch (e) { return false; }
+    }
+    async function idbGetDirHandle(key) {
+      try {
+        const idb = await openSqliteIdb();
+        return await new Promise(function(resolve) {
+          const tx = idb.transaction(BROWSER_SQLITE_IDB_STORE, 'readonly');
+          const req = tx.objectStore(BROWSER_SQLITE_IDB_STORE).get('dir_handle_' + key);
+          req.onsuccess = function() { resolve(req.result || null); };
+          req.onerror = function() { resolve(null); };
+        });
+      } catch (e) { return null; }
+    }
+    async function ensureDirHandlePermission(dirHandle, allowPrompt) {
+      if (!dirHandle) return false;
+      try {
+        if (typeof dirHandle.queryPermission === 'function') {
+          const q = await dirHandle.queryPermission({ mode: 'readwrite' });
+          if (q === 'granted') return true;
+        }
+        if (allowPrompt && typeof dirHandle.requestPermission === 'function') {
+          const r = await dirHandle.requestPermission({ mode: 'readwrite' });
+          return r === 'granted';
+        }
+      } catch (e) {}
+      return false;
+    }
+    async function writeTwoTimestampedCopiesToDir(dirHandle, baseName, sqliteBytes, jsonContent, opts) {
+      if (!dirHandle) return null;
+      const cfg = opts || {};
+      const ok = await ensureDirHandlePermission(dirHandle, Boolean(cfg.allowPrompt));
+      if (!ok) return null;
+      const names = buildSqliteFolderNames(baseName || 'farm_accounts', cfg.now || new Date());
+      if (sqliteBytes && sqliteBytes.length > 16) {
+        const dbHandle = await dirHandle.getFileHandle(names.dbFileName, { create: true });
+        const dbW = await dbHandle.createWritable();
+        await dbW.write(sqliteBytes);
+        await dbW.close();
+      }
+      if (jsonContent) {
+        const jHandle = await dirHandle.getFileHandle(names.jsonFileName, { create: true });
+        const jW = await jHandle.createWritable();
+        await jW.write(jsonContent);
+        await jW.close();
+      }
+      return names;
+    }
+    setTimeout(function restoreSavedFolderHandles() {
+      idbGetDirHandle('local_folder').then(function(h) { if (h) linkedDiskDbFolderHandle = h; }).catch(function() {});
+      idbGetDirHandle('onedrive_folder').then(function(h) {
+        if (h) {
+          linkedOneDriveFolderHandle = h;
+          isOneDrivePathActive = true;
+        }
+      }).catch(function() {});
+    }, 300);
     let diskBridgeActive = false;
     let diskDbFullPath = '';
     const BROWSER_SQLITE_IDB_NAME = 'farm_accounts_sqlite_idb_v1';
@@ -8575,12 +9244,17 @@ let activeModule = 'sales';
         butcheryLedgers: butcheryLedgers || {},
         butcheryCogsStore: butcheryCogsStore || {},
         butcheryPnlStore: butcheryPnlStore || {},
-        butcheryPosStore: butcheryPosStore || {}
+        butcheryPosStore: butcheryPosStore || {},
+        butcheryCustomItemsStore: butcheryCustomItemsStore || {},
+        butcherySummarySnapshotsStore: butcherySummarySnapshotsStore || {},
+        expensesCustomItemsStore: expensesCustomItemsStore || [],
+        expensesSummarySnapshotsStore: expensesSummarySnapshotsStore || []
       }, extraMeta || {});
     }
 
     async function writeBytesToLinkedDiskDb(bytes) {
       let syncedAny = false;
+      const now = new Date();
       if (diskBridgeActive) {
         try {
           const resp = await fetch('/api/disk-db/save', {
@@ -8606,56 +9280,44 @@ let activeModule = 'sales';
         } catch (e) {}
       }
 
-      // الحفظ التلقائي للنسخ المؤرخة (SQLite + JSON فقط) داخل نفس المجلد المنشأ على الجهاز
+      // الحفظ التلقائي للنسختين المؤرختين (SQLite + JSON بالتاريخ والوقت) داخل المجلد المحلي المرتبط
       if (linkedDiskDbFolderHandle && linkedDiskDbMeta && linkedDiskDbMeta.autoCopiesEnabled) {
         try {
           const baseNm = linkedDiskDbMeta.baseName || 'farm_accounts';
-          const dStr = todayISO();
-          const dailyCopyName = 'نسخة_' + baseNm + '_' + dStr + '.db';
-          const copyHandle = await linkedDiskDbFolderHandle.getFileHandle(dailyCopyName, { create: true });
-          const copyWritable = await copyHandle.createWritable();
-          await copyWritable.write(bytes);
-          await copyWritable.close();
-
-          const jsonBackup = buildFullBackupJsonObject(new Date(), { folderName: linkedDiskDbMeta.folderName || '', dbFileName: baseNm + '.db' });
-          const jsonHandle = await linkedDiskDbFolderHandle.getFileHandle(baseNm + '_' + dStr + '.json', { create: true });
-          const jsonWritable = await jsonHandle.createWritable();
-          await jsonWritable.write(JSON.stringify(jsonBackup, null, 2));
-          await jsonWritable.close();
-          syncedAny = true;
+          const names = buildSqliteFolderNames(baseNm, now);
+          const jsonBackup = buildFullBackupJsonObject(now, { folderName: linkedDiskDbMeta.folderName || '', dbFileName: names.dbFileName, jsonFileName: names.jsonFileName });
+          const wr = await writeTwoTimestampedCopiesToDir(linkedDiskDbFolderHandle, baseNm, bytes, JSON.stringify(jsonBackup, null, 2), { now: now, allowPrompt: false });
+          if (wr) syncedAny = true;
         } catch (e) {}
       }
 
-      // المزامنة التلقائية مع مجلد OneDrive المحلي إذا كان مرتبطاً
+      // المزامنة التلقائية مع مجلد OneDrive المحلي بنسختين مؤرختين (SQLite + JSON بالتاريخ والوقت)
       if (linkedOneDriveFolderHandle && linkedOneDriveFolderHandle !== linkedDiskDbFolderHandle) {
         try {
-          const baseNm = (linkedDiskDbMeta && linkedDiskDbMeta.baseName) || sanitizeSqliteFolderBaseName(masterFileName || 'farm_accounts');
-          const odDbHandle = await linkedOneDriveFolderHandle.getFileHandle(baseNm + '.db', { create: true });
-          const odW = await odDbHandle.createWritable();
-          await odW.write(bytes);
-          await odW.close();
-          const odJson = buildFullBackupJsonObject(new Date(), { source: 'OneDrive', dbFileName: baseNm + '.db' });
-          const odJHandle = await linkedOneDriveFolderHandle.getFileHandle(baseNm + '.json', { create: true });
-          const odJW = await odJHandle.createWritable();
-          await odJW.write(JSON.stringify(odJson, null, 2));
-          await odJW.close();
-          syncedAny = true;
+          const baseNm = (linkedOneDriveMeta && linkedOneDriveMeta.baseName) || (linkedDiskDbMeta && linkedDiskDbMeta.baseName) || sanitizeSqliteFolderBaseName(masterFileName || 'farm_accounts');
+          const odNames = buildSqliteFolderNames(baseNm, now);
+          const odJson = buildFullBackupJsonObject(now, { source: 'OneDrive', folderName: (linkedOneDriveMeta && linkedOneDriveMeta.folderName) || odNames.folderName, dbFileName: odNames.dbFileName, jsonFileName: odNames.jsonFileName });
+          const wrOd = await writeTwoTimestampedCopiesToDir(linkedOneDriveFolderHandle, baseNm, bytes, JSON.stringify(odJson, null, 2), { now: now, allowPrompt: false });
+          if (wrOd) syncedAny = true;
         } catch (e) {}
       }
 
-      // تحديث النسخة في مجلد OneDrive على الخادم عند تفعيل مزامنة OneDrive
+      // تحديث النسختين المؤرختين في مجلد OneDrive على الخادم عند تفعيل مزامنة OneDrive
       if (typeof isOneDrivePathActive !== 'undefined' && isOneDrivePathActive && bytes && bytes.length > 16) {
         try {
-          const baseNm = (linkedDiskDbMeta && linkedDiskDbMeta.baseName) || sanitizeSqliteFolderBaseName(masterFileName || 'farm_accounts');
+          const baseNm = (linkedOneDriveMeta && linkedOneDriveMeta.baseName) || (linkedDiskDbMeta && linkedDiskDbMeta.baseName) || sanitizeSqliteFolderBaseName(masterFileName || 'farm_accounts');
+          const odNames = buildSqliteFolderNames(baseNm, now);
+          const odFolder = (linkedOneDriveMeta && linkedOneDriveMeta.folderName) || odNames.folderName;
           fetch('/api/disk-db/use-onedrive', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              baseName: baseNm,
-              dbFileName: baseNm + '.db',
-              datedDbFileName: 'نسخة_' + baseNm + '_' + todayISO() + '.db',
+              baseName: odNames.baseNm,
+              folderName: odFolder,
+              dbFileName: odNames.dbFileName,
+              jsonFileName: odNames.jsonFileName,
               sqliteBase64: uint8BytesToBase64(bytes),
-              backupJson: buildFullBackupJsonObject(new Date(), { source: 'OneDrive' })
+              backupJson: buildFullBackupJsonObject(now, { source: 'OneDrive', folderName: odFolder, dbFileName: odNames.dbFileName, jsonFileName: odNames.jsonFileName })
             })
           }).catch(function() {});
         } catch (e) {}
@@ -8842,6 +9504,57 @@ let activeModule = 'sales';
       return { ok: true, total: total, bytes: bytes, diskSynced: diskSynced };
     }
 
+    // تصدير سريع جداً لبايتات SQLite من الذاكرة مباشرة (أقل من 40ms) بدون انتظار الشبكة أو IndexedDB
+    function exportSqliteBytesQuick() {
+      if (!browserSqliteReady || !browserSqliteDb) return null;
+      syncActiveModuleBuffer();
+      const settingsObj = collectSqliteSettings();
+      browserSqliteDb.run('BEGIN TRANSACTION');
+      try {
+        browserSqliteDb.run('DELETE FROM ledgers');
+        browserSqliteDb.run('DELETE FROM custom_treasuries');
+        const insLedger = browserSqliteDb.prepare('INSERT INTO ledgers (module_key, date, day, customer, description, debit, credit, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+        function insertQuick(modKey, arr) {
+          if (!Array.isArray(arr)) return;
+          for (let i = 0; i < arr.length; i++) {
+            const r = arr[i];
+            if (!r || typeof r !== 'object') continue;
+            insLedger.run([modKey, String(r.date || ''), String(r.day || ''), String(r.customer || ''), String(r.description || ''), Number(r.debit) || 0, Number(r.credit) || 0, i]);
+          }
+        }
+        insertQuick('sales', salesEntries);
+        insertQuick('purchases', purchasesEntries);
+        insertQuick('treasury_general', treasuryGeneralEntries);
+        insertQuick('treasury_bank', treasuryBankEntries);
+        insertQuick('treasury_d360', treasuryD360Entries);
+        const insCt = browserSqliteDb.prepare('INSERT OR REPLACE INTO custom_treasuries (key, name) VALUES (?, ?)');
+        customTreasuries.forEach(function(ct) {
+          if (!ct || !ct.key || !ct.name) return;
+          insCt.run([String(ct.key), String(ct.name)]);
+          insertQuick(String(ct.key), customTreasuryEntries[ct.key] || []);
+        });
+        insCt.free();
+        Object.keys(butcheryLedgers || {}).forEach(function(bKey) {
+          if (bKey.indexOf('butchery_') === 0 && Array.isArray(butcheryLedgers[bKey])) {
+            insertQuick(bKey, butcheryLedgers[bKey]);
+          }
+        });
+        insLedger.free();
+        const insSet = browserSqliteDb.prepare("INSERT OR REPLACE INTO app_settings (key, value_json, updated_at) VALUES (?, ?, datetime('now', 'localtime'))");
+        Object.keys(settingsObj).forEach(function(sk) {
+          insSet.run([sk, JSON.stringify(settingsObj[sk])]);
+        });
+        insSet.free();
+        browserSqliteDb.run('COMMIT');
+      } catch (e) {
+        try { browserSqliteDb.run('ROLLBACK'); } catch (e2) {}
+        return null;
+      }
+      const bytes = browserSqliteDb.export();
+      idbPutSqliteBytes(bytes).catch(function() {});
+      return bytes;
+    }
+
     async function clearBrowserSqliteDb() {
       if (!browserSqliteReady || !browserSqliteDb) return false;
       browserSqliteDb.run('BEGIN TRANSACTION');
@@ -8912,6 +9625,10 @@ let activeModule = 'sales';
         butcheryCogsStore: butcheryCogsStore || {},
         butcheryPnlStore: butcheryPnlStore || {},
         butcheryPosStore: butcheryPosStore || {},
+        butcheryCustomItemsStore: butcheryCustomItemsStore || {},
+        butcherySummarySnapshotsStore: butcherySummarySnapshotsStore || {},
+        expensesCustomItemsStore: expensesCustomItemsStore || [],
+        expensesSummarySnapshotsStore: expensesSummarySnapshotsStore || [],
         treasuryDisplayOverrides: treasuryDisplayOverrides || {},
         hiddenBuiltInTreasuries: hiddenBuiltInTreasuries || [],
         entries: salesEntries,
@@ -11224,6 +11941,30 @@ let activeModule = 'sales';
       const jsonFileName = names.jsonFileName;
       const enableAutoSave = cfg.enableAutoSave !== false;
 
+      // 1. نفتح نافذة اختيار المجلد فوراً قبل أي await حتى لا تنتهي صلاحية نقرة المستخدم (User Activation)
+      let pickedParentHandle = null;
+      let pickerBlockedReason = '';
+      if (!cfg.skipPicker) {
+        if (typeof window.showDirectoryPicker === 'function') {
+          try {
+            pickedParentHandle = await window.showDirectoryPicker({
+              id: isOneDriveMode ? 'farm_accounts_onedrive_dir' : 'farm_accounts_local_dir',
+              mode: 'readwrite',
+              startIn: 'documents'
+            });
+          } catch (fsErr) {
+            if (fsErr && fsErr.name === 'AbortError') {
+              showToast('تم إلغاء اختيار موقع المجلد.', false);
+              return { ok: false, folderName: folderName, cancelledLocal: true };
+            }
+            pickerBlockedReason = (fsErr && fsErr.name === 'SecurityError') ? 'iframe' : 'unsupported';
+          }
+        } else {
+          pickerBlockedReason = 'unsupported';
+        }
+      }
+
+      // 2. تجهيز النسختين بسرعة فائقة من الذاكرة (< 40ms) بدون انتظار الشبكة
       const backupObj = buildFullBackupJsonObject(now, {
         source: isOneDriveMode ? 'OneDrive' : 'LocalDevice',
         folderName: folderName,
@@ -11232,161 +11973,138 @@ let activeModule = 'sales';
       });
       const jsonContent = JSON.stringify(backupObj, null, 2);
 
-      // Prepare binary SQLite .db bytes if engine is available
-      let sqliteBytes = null;
-      try {
-        if (!browserSqliteReady && typeof initBrowserSqlite === 'function') {
-          await initBrowserSqlite();
-        }
-        if (browserSqliteReady && browserSqliteDb && typeof saveAllToBrowserSqlite === 'function') {
-          const sv = await saveAllToBrowserSqlite();
-          if (sv && sv.bytes && sv.bytes.length > 16) {
-            sqliteBytes = sv.bytes;
-          }
-        }
-      } catch (e) {}
-
-      // 1. Always save the exact chosen folder + 2 timestamped copies (SQLite + JSON) on server disk
-      const endpoint = isOneDriveMode ? '/api/disk-db/use-onedrive' : '/api/backup-folder';
-      let serverRes = null;
-      try {
-        const resp = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            baseName: baseNm,
-            folderName: folderName,
-            dbFileName: dbFileName,
-            jsonFileName: jsonFileName,
-            sqliteBase64: sqliteBytes ? uint8BytesToBase64(sqliteBytes) : '',
-            backupJson: backupObj
-          })
-        });
-        if (resp.ok) {
-          serverRes = await resp.json().catch(function() { return null; });
-        }
-      } catch (e) {}
-
-      // 2. Ask user to pick the exact location on their device / OneDrive and create <folderName>/ with ONLY the 2 timestamped copies (.db & .json)
-      let savedDirectFolder = false;
-      let pickerBlockedReason = '';
-      if (typeof window.showDirectoryPicker === 'function') {
+      let sqliteBytes = exportSqliteBytesQuick();
+      if (!sqliteBytes && !browserSqliteReady && typeof initBrowserSqlite === 'function') {
         try {
-          const parentHandle = await window.showDirectoryPicker({
-            id: isOneDriveMode ? 'farm_accounts_onedrive_dir' : 'farm_accounts_local_dir',
-            mode: 'readwrite',
-            startIn: 'documents'
-          });
-          const subFolderHandle = await parentHandle.getDirectoryHandle(folderName, { create: true });
+          await initBrowserSqlite();
+          sqliteBytes = exportSqliteBytesQuick();
+        } catch (e) {}
+      }
 
-          if (sqliteBytes) {
+      // 3. الكتابة المباشرة في المجلد الذي اختاره المستخدم أو التنزيل الفوري السريع
+      let savedDirectFolder = false;
+      let chosenDisplayPath = '';
+      if (pickedParentHandle) {
+        try {
+          const subFolderHandle = await pickedParentHandle.getDirectoryHandle(folderName, { create: true });
+          if (sqliteBytes && sqliteBytes.length > 16) {
             const dbHandle = await subFolderHandle.getFileHandle(dbFileName, { create: true });
             const dbWritable = await dbHandle.createWritable();
             await dbWritable.write(sqliteBytes);
             await dbWritable.close();
           }
-
           const jsonHandle = await subFolderHandle.getFileHandle(jsonFileName, { create: true });
           const jsonWritable = await jsonHandle.createWritable();
           await jsonWritable.write(jsonContent);
           await jsonWritable.close();
 
+          chosenDisplayPath = (pickedParentHandle.name ? (pickedParentHandle.name + ' / ') : '') + folderName;
           if (isOneDriveMode) {
             linkedOneDriveFolderHandle = subFolderHandle;
-            await idbPutDirHandle('onedrive_folder', subFolderHandle);
+            idbPutDirHandle('onedrive_folder', subFolderHandle).catch(function() {});
             isOneDrivePathActive = true;
             persistLinkedOneDriveMeta({
               baseName: baseNm,
               folderName: folderName,
+              fullPath: chosenDisplayPath,
               createdDateStr: dateStr,
-              autoCopiesEnabled: enableAutoSave,
-              lastAutoDbFile: '',
-              lastAutoJsonFile: ''
+              autoCopiesEnabled: enableAutoSave
             });
           } else {
             linkedDiskDbFolderHandle = subFolderHandle;
-            await idbPutDirHandle('local_folder', subFolderHandle);
+            idbPutDirHandle('local_folder', subFolderHandle).catch(function() {});
             persistLinkedDiskDbMeta({
               baseName: baseNm,
               folderName: folderName,
+              fullPath: chosenDisplayPath,
               createdDateStr: dateStr,
-              autoCopiesEnabled: enableAutoSave,
-              lastAutoDbFile: '',
-              lastAutoJsonFile: ''
+              autoCopiesEnabled: enableAutoSave
             });
           }
-
-          sqliteDbFileName = dbFileName;
-          const badge = document.getElementById('saveStatusBadge');
-          if (badge) {
-            badge.textContent = (isOneDriveMode ? '☁️ حفظ تلقائي OneDrive (' : '🟢 حفظ تلقائي في مجلد (') + folderName + ') • ' + formatShortTimeNow();
-            badge.className = 'save-badge saved';
-          }
           savedDirectFolder = true;
-        } catch (fsErr) {
-          if (fsErr && fsErr.name === 'AbortError') {
-            showToast('تم إلغاء اختيار موقع المجلد.', false);
-            return { ok: false, folderName: folderName, cancelledLocal: true };
-          }
-          pickerBlockedReason = (fsErr && fsErr.name === 'SecurityError') ? 'iframe' : 'unsupported';
+        } catch (wrErr) {
+          pickerBlockedReason = 'write_failed';
         }
-      } else {
-        pickerBlockedReason = 'unsupported';
       }
 
-      // Persist chosen folder metadata even when picker is blocked in iframe
+      // حفظ في المجلد المرتبط مسبقاً عند اختيار الحفظ اليدوي المباشر
+      if (!savedDirectFolder && cfg.skipPicker) {
+        const existingHandle = isOneDriveMode ? linkedOneDriveFolderHandle : linkedDiskDbFolderHandle;
+        if (existingHandle) {
+          try {
+            const wr = await writeTwoTimestampedCopiesToDir(existingHandle, baseNm, sqliteBytes, jsonContent, { now: now, allowPrompt: true });
+            if (wr) {
+              savedDirectFolder = true;
+              chosenDisplayPath = ((isOneDriveMode ? linkedOneDriveMeta.fullPath : linkedDiskDbMeta.fullPath) || existingHandle.name || folderName);
+            }
+          } catch (e) {}
+        }
+      }
+
+      // إذا لم يتوفر مقبض مجلد مباشر: نزّل النسختين فوراً بدون تأخير
       if (!savedDirectFolder) {
         if (isOneDriveMode) {
           isOneDrivePathActive = true;
-          persistLinkedOneDriveMeta({
-            baseName: baseNm,
-            folderName: folderName,
-            createdDateStr: dateStr,
-            autoCopiesEnabled: enableAutoSave
-          });
+          persistLinkedOneDriveMeta({ baseName: baseNm, folderName: folderName, createdDateStr: dateStr, autoCopiesEnabled: enableAutoSave });
         } else {
-          persistLinkedDiskDbMeta({
-            baseName: baseNm,
-            folderName: folderName,
-            createdDateStr: dateStr,
-            autoCopiesEnabled: enableAutoSave
-          });
+          persistLinkedDiskDbMeta({ baseName: baseNm, folderName: folderName, createdDateStr: dateStr, autoCopiesEnabled: enableAutoSave });
         }
-        sqliteDbFileName = dbFileName;
-        const badge = document.getElementById('saveStatusBadge');
-        if (badge) {
-          badge.textContent = (isOneDriveMode ? '☁️ مجلد OneDrive (' : '🟢 مجلد الحفظ (') + folderName + ') • ' + formatShortTimeNow();
-          badge.className = 'save-badge saved';
-        }
-
-        // Download the 2 uncompressed copies directly (NO ZIP) so user always has both timestamped files immediately
-        if (sqliteBytes) {
+        if (sqliteBytes && sqliteBytes.length > 16) {
           downloadBlobFile(sqliteBytes, 'application/x-sqlite3', dbFileName);
         }
         setTimeout(function() {
           downloadBlobFile(jsonContent, 'application/json;charset=utf-8;', jsonFileName);
-        }, 220);
-
+        }, 120);
         if (pickerBlockedReason === 'iframe') {
           const notice = document.getElementById('sqliteIframeNotice');
           if (notice) notice.style.display = 'block';
         }
       }
 
+      sqliteDbFileName = dbFileName;
+      const badge = document.getElementById('saveStatusBadge');
+      if (badge) {
+        badge.textContent = (isOneDriveMode ? '☁️ OneDrive (' : '🟢 حفظ (' ) + folderName + ') • ' + formatShortTimeNow();
+        badge.className = 'save-badge saved';
+      }
+
+      // 4. مزامنة الخادم بالخلفية (بدون تعطيل سرعة التنزيل) وتحديث المسار الفعلي المعروض
+      const endpoint = isOneDriveMode ? '/api/disk-db/use-onedrive' : '/api/backup-folder';
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          baseName: baseNm,
+          folderName: folderName,
+          dbFileName: dbFileName,
+          jsonFileName: jsonFileName,
+          sqliteBase64: sqliteBytes ? uint8BytesToBase64(sqliteBytes) : '',
+          backupJson: backupObj
+        })
+      }).then(function(r) { return r.ok ? r.json() : null; }).then(function(serverRes) {
+        if (serverRes && (serverRes.folderPath || serverRes.fullPath || serverRes.dbDir)) {
+          const srvPath = serverRes.folderPath || serverRes.fullPath || serverRes.dbDir;
+          if (!savedDirectFolder) {
+            if (isOneDriveMode) persistLinkedOneDriveMeta({ baseName: baseNm, folderName: folderName, fullPath: srvPath, createdDateStr: dateStr, autoCopiesEnabled: enableAutoSave });
+            else persistLinkedDiskDbMeta({ baseName: baseNm, folderName: folderName, fullPath: srvPath, createdDateStr: dateStr, autoCopiesEnabled: enableAutoSave });
+          }
+          if (typeof updateSqliteDeviceSavePreview === 'function') updateSqliteDeviceSavePreview();
+        }
+      }).catch(function() {});
+
       if (savedDirectFolder) {
         showToast(
-          '✅ تم إنشاء المجلد (' + folderName + ') في الموقع المحدد وبداخله النسختين (' + dbFileName + ' و ' + jsonFileName + ')' +
-          (enableAutoSave ? ' مع تفعيل الحفظ التلقائي وعند الخروج.' : '.'),
+          '✅ تم حفظ النسختين (' + dbFileName + ' و ' + jsonFileName + ') داخل (' + (chosenDisplayPath || folderName) + ') فوراً بنجاح.',
           false
         );
       } else if (pickerBlockedReason === 'iframe') {
         showToast(
-          '✅ تم حفظ النسختين (' + dbFileName + ' و ' + jsonFileName + ') داخل مجلد (' + folderName + '). لاختيار مسار مباشر على جهازك افتح التطبيق في نافذة مستقلة.',
+          '✅ تم تنزيل وحفظ النسختين المؤرختين (' + dbFileName + ' و ' + jsonFileName + ') فوراً. لاختيار مجلد مباشر على جهازك افتح التطبيق في نافذة مستقلة.',
           false
         );
       } else {
         showToast(
-          '✅ تم حفظ النسختين غير المضغوطتين (' + dbFileName + ' و ' + jsonFileName + ') لمجلد (' + folderName + ') بنجاح.',
+          '✅ تم حفظ وتنزيل النسختين المؤرختين (' + dbFileName + ' و ' + jsonFileName + ') فوراً بنجاح.',
           false
         );
       }
@@ -11394,6 +12112,7 @@ let activeModule = 'sales';
       return {
         ok: true,
         folderName: folderName,
+        fullPath: chosenDisplayPath,
         dbFileName: dbFileName,
         jsonFileName: jsonFileName,
         savedDirectFolder: savedDirectFolder,
@@ -11605,6 +12324,22 @@ let activeModule = 'sales';
       if (parsed.butcheryPosStore && typeof parsed.butcheryPosStore === 'object') {
         butcheryPosStore = Object.assign({}, parsed.butcheryPosStore);
         saveButcheryPosStoreLocal();
+      }
+      if (parsed.butcheryCustomItemsStore && typeof parsed.butcheryCustomItemsStore === 'object') {
+        butcheryCustomItemsStore = Object.assign({}, parsed.butcheryCustomItemsStore);
+        saveButcheryCustomItemsLocal();
+      }
+      if (parsed.butcherySummarySnapshotsStore && typeof parsed.butcherySummarySnapshotsStore === 'object') {
+        butcherySummarySnapshotsStore = Object.assign({}, parsed.butcherySummarySnapshotsStore);
+        saveButcherySummarySnapshotsLocal();
+      }
+      if (Array.isArray(parsed.expensesCustomItemsStore)) {
+        expensesCustomItemsStore = parsed.expensesCustomItemsStore.slice();
+        saveExpensesCustomItemsLocal();
+      }
+      if (Array.isArray(parsed.expensesSummarySnapshotsStore)) {
+        expensesSummarySnapshotsStore = parsed.expensesSummarySnapshotsStore.slice();
+        saveExpensesSummarySnapshotsLocal();
       }
       if (parsed.butcheryLedgers && typeof parsed.butcheryLedgers === 'object') {
         Object.keys(parsed.butcheryLedgers).forEach(function(bk) {
@@ -12653,13 +13388,23 @@ let activeModule = 'sales';
 
       const isOd = sqliteSaveModalMode === 'onedrive';
       const activeMeta = isOd ? linkedOneDriveMeta : linkedDiskDbMeta;
+      const locPathEl = document.getElementById('sqliteActualLocationPath');
+      if (locPathEl) {
+        if (activeMeta && activeMeta.fullPath) {
+          locPathEl.textContent = activeMeta.fullPath + '  ->  ' + names.dbFileName + ' + ' + names.jsonFileName;
+        } else if (activeMeta && activeMeta.folderName) {
+          locPathEl.textContent = (isOd ? 'OneDrive / ' : 'مجلد الجهاز / ') + activeMeta.folderName + ' / ' + names.dbFileName + ' + ' + names.jsonFileName;
+        } else {
+          locPathEl.textContent = (isOd ? 'OneDrive / ' : 'المكان الذي تختاره / ') + names.folderName + ' / ' + names.dbFileName + ' + ' + names.jsonFileName;
+        }
+      }
       const banner = document.getElementById('sqliteLinkedFolderBanner');
       const bannerLabel = document.getElementById('sqliteLinkedFolderLabel');
       const bannerName = document.getElementById('sqliteLinkedFolderName');
       if (banner && bannerName) {
         if (activeMeta && activeMeta.folderName) {
           if (bannerLabel) bannerLabel.textContent = isOd ? '☁️ مجلد OneDrive المرتبط حالياً: ' : '🟢 المجلد المحلي المرتبط حالياً: ';
-          bannerName.textContent = activeMeta.folderName;
+          bannerName.textContent = activeMeta.fullPath || activeMeta.folderName;
           banner.style.display = 'flex';
         } else {
           banner.style.display = 'none';
@@ -12770,15 +13515,39 @@ let activeModule = 'sales';
       if (snapBtn) {
         snapBtn.addEventListener('click', async function() {
           try {
-            const saved = await saveBackupToCreatedLocation('manual', sqliteSaveModalMode);
+            const customBase = inp ? inp.value : '';
+            const saved = await createBackupFolderWithDatabase({
+              mode: sqliteSaveModalMode,
+              customBaseName: customBase,
+              enableAutoSave: autoCheck ? Boolean(autoCheck.checked) : true,
+              skipPicker: true
+            });
             if (saved && saved.ok) {
               closeSqliteDeviceSaveModal();
-              showToast('✅ تم حفظ النسختين (' + saved.dbFileName + ' و ' + saved.jsonFileName + ') داخل المجلد (' + saved.folderName + ') بنجاح.', false);
-            } else {
-              showToast('لا يوجد مجلد مرتبط حالياً؛ حدّد موقع المجلد أولاً.', true);
             }
           } catch (err) {
             showToast('تعذر الحفظ داخل المجلد المرتبط؛ يرجى إعادة تحديد المجلد.', true);
+          }
+        });
+      }
+
+      const manualNowBtn = document.getElementById('sqliteManualSaveNowBtn');
+      if (manualNowBtn) {
+        manualNowBtn.addEventListener('click', async function() {
+          try {
+            const customBase = inp ? inp.value : '';
+            const enableAuto = autoCheck ? Boolean(autoCheck.checked) : true;
+            const res = await createBackupFolderWithDatabase({
+              mode: sqliteSaveModalMode,
+              customBaseName: customBase,
+              enableAutoSave: enableAuto,
+              skipPicker: true
+            });
+            if (res && res.ok) {
+              closeSqliteDeviceSaveModal();
+            }
+          } catch (err) {
+            showToast('تعذر تنفيذ الحفظ اليدوي: ' + err.message, true);
           }
         });
       }
@@ -13392,16 +14161,13 @@ let activeModule = 'sales';
       });
       const jsonContent = JSON.stringify(backupObj, null, 2);
 
-      let sqliteBytes = null;
-      try {
-        if (!browserSqliteReady && typeof initBrowserSqlite === 'function') {
+      let sqliteBytes = exportSqliteBytesQuick();
+      if (!sqliteBytes && !browserSqliteReady && typeof initBrowserSqlite === 'function') {
+        try {
           await initBrowserSqlite();
-        }
-        if (browserSqliteReady && browserSqliteDb && typeof saveAllToBrowserSqlite === 'function') {
-          const sv = await saveAllToBrowserSqlite();
-          if (sv && sv.bytes && sv.bytes.length > 16) sqliteBytes = sv.bytes;
-        }
-      } catch (e) {}
+          sqliteBytes = exportSqliteBytesQuick();
+        } catch (e) {}
+      }
 
       let savedToDeviceFolder = false;
       const allowPrompt = (reason === 'manual' || reason === 'exit' || reason === 'close');
@@ -13421,7 +14187,7 @@ let activeModule = 'sales';
       // 2. Save exact 2 timestamped copies into user's created OneDrive folder
       if (saveOneDrive && linkedOneDriveFolderHandle && (targetMode === 'onedrive' || linkedOneDriveFolderHandle !== linkedDiskDbFolderHandle)) {
         try {
-          const odJson = JSON.stringify(buildFullBackupJsonObject(now, { source: 'OneDrive', folderName: odFolderName, reason: reason || 'exit' }), null, 2);
+          const odJson = JSON.stringify(buildFullBackupJsonObject(now, { source: 'OneDrive', folderName: odFolderName, dbFileName: odNames.dbFileName, jsonFileName: odNames.jsonFileName, reason: reason || 'exit' }), null, 2);
           const wrOd = await writeTwoTimestampedCopiesToDir(linkedOneDriveFolderHandle, odNames.baseNm, sqliteBytes, odJson, {
             now: now,
             allowPrompt: allowPrompt,
@@ -13433,6 +14199,7 @@ let activeModule = 'sales';
 
       // 3. Save exact 2 timestamped copies into server local backup folder
       let savedToServerFolder = false;
+      let serverFullPath = '';
       if (saveLocal) {
         try {
           const resp = await fetch('/api/backup-folder', {
@@ -13449,10 +14216,13 @@ let activeModule = 'sales';
             })
           });
           if (resp.ok) {
+            const j = await resp.json().catch(function() { return null; });
             savedToServerFolder = true;
+            serverFullPath = (j && (j.fullPath || j.folderPath)) || '';
             persistLinkedDiskDbMeta({
               baseName: localNames.baseNm,
               folderName: localFolderName,
+              fullPath: serverFullPath,
               createdDateStr: (linkedDiskDbMeta && linkedDiskDbMeta.createdDateStr) || localNames.dateStr,
               autoCopiesEnabled: true
             });
@@ -13472,14 +14242,17 @@ let activeModule = 'sales';
               dbFileName: odNames.dbFileName,
               jsonFileName: odNames.jsonFileName,
               sqliteBase64: sqliteBytes ? uint8BytesToBase64(sqliteBytes) : '',
-              backupJson: buildFullBackupJsonObject(now, { source: 'OneDrive', folderName: odFolderName, reason: reason || 'exit' })
+              backupJson: buildFullBackupJsonObject(now, { source: 'OneDrive', folderName: odFolderName, dbFileName: odNames.dbFileName, jsonFileName: odNames.jsonFileName, reason: reason || 'exit' })
             })
           });
           if (odResp.ok) {
+            const oj = await odResp.json().catch(function() { return null; });
             savedToServerFolder = true;
+            const odSrvPath = (oj && (oj.folderPath || oj.dbDir)) || '';
             persistLinkedOneDriveMeta({
               baseName: odNames.baseNm,
               folderName: odFolderName,
+              fullPath: odSrvPath,
               createdDateStr: (linkedOneDriveMeta && linkedOneDriveMeta.createdDateStr) || odNames.dateStr,
               autoCopiesEnabled: true
             });
@@ -13488,8 +14261,9 @@ let activeModule = 'sales';
       }
 
       return {
-        ok: savedToDeviceFolder || savedToServerFolder,
+        ok: savedToDeviceFolder || savedToServerFolder || Boolean(sqliteBytes),
         folderName: activeFolderName,
+        fullPath: serverFullPath,
         dbFileName: activeNames.dbFileName,
         jsonFileName: activeNames.jsonFileName,
         savedToDeviceFolder: savedToDeviceFolder,
@@ -13501,14 +14275,16 @@ let activeModule = 'sales';
 
     async function performBackupAndCloseApp() {
       const msgEl = document.getElementById('exitMsg');
-      if (msgEl) msgEl.innerHTML = '⏳ جاري حفظ نسختي قاعدة البيانات (SQLite + JSON) بالتاريخ والوقت داخل المجلد قبل الإغلاق...';
+      if (msgEl) msgEl.innerHTML = '⏳ جاري حفظ نسختي قاعدة البيانات (SQLite + JSON) بالتاريخ والوقت قبل الإغلاق...';
       try {
         const saved = await saveBackupToCreatedLocation('exit', 'both');
-        if (!saved.savedToDeviceFolder && !saved.savedToServerFolder && saved.sqliteBytes) {
-          downloadBlobFile(saved.sqliteBytes, 'application/x-sqlite3', saved.dbFileName);
+        if (!saved.savedToDeviceFolder) {
+          if (saved.sqliteBytes && saved.sqliteBytes.length > 16) {
+            downloadBlobFile(saved.sqliteBytes, 'application/x-sqlite3', saved.dbFileName);
+          }
           setTimeout(function() {
             downloadBlobFile(saved.jsonContent, 'application/json;charset=utf-8;', saved.jsonFileName);
-          }, 180);
+          }, 120);
         }
         allowWindowCloseWithoutPrompt = true;
         hasUnsavedChanges = false;
@@ -13525,7 +14301,7 @@ let activeModule = 'sales';
               showToast('✅ تم حفظ النسختين في (' + saved.folderName + ') بأمان — يمكنك الآن إغلاق نافذة المتصفح.', false);
             }
           }, 250);
-        }, 450);
+        }, 420);
       } catch (err) {
         if (msgEl) msgEl.textContent = 'تعذر حفظ النسخة الاحتياطية: ' + err.message;
         showToast('تعذر حفظ النسخة الاحتياطية: ' + err.message, true);
@@ -13533,18 +14309,12 @@ let activeModule = 'sales';
     }
 
     async function closeAppWithoutExtraBackup() {
-      const msgEl = document.getElementById('exitMsg');
-      if (msgEl) msgEl.innerHTML = '⏳ جاري حفظ نسختي قاعدة البيانات تلقائياً في المجلد المنشأ قبل الإغلاق...';
-      try {
-        await saveBackupToCreatedLocation('close', 'both');
-      } catch (e) {
-        try {
-          syncActiveModuleBuffer();
-          persistLocalSnapshot(true);
-        } catch (e2) {}
-      }
       allowWindowCloseWithoutPrompt = true;
       hasUnsavedChanges = false;
+      try {
+        syncActiveModuleBuffer();
+        persistLocalSnapshot(true);
+      } catch (e2) {}
       const modal = document.getElementById('exitModal');
       if (modal) modal.classList.remove('open');
       if (diskBridgeActive) {
@@ -13553,10 +14323,9 @@ let activeModule = 'sales';
       window.close();
       setTimeout(function() {
         if (!window.closed) {
-          const targetName = (linkedDiskDbMeta && linkedDiskDbMeta.folderName) || (linkedOneDriveMeta && linkedOneDriveMeta.folderName) || sqliteDbFileName;
-          showToast('✅ تم حفظ النسختين في (' + targetName + ') بأمان — يمكنك إغلاق التبويب الآن.', false);
+          showToast('تم تجهيز الإغلاق بأمان — يمكنك الآن إغلاق نافذة المتصفح.', false);
         }
-      }, 250);
+      }, 200);
     }
 
     function openExitConfirmModal() {
@@ -13566,20 +14335,20 @@ let activeModule = 'sales';
       const titleEl = document.getElementById('exitTitle');
       const msgEl = document.getElementById('exitMsg');
       const actEl = document.getElementById('exitActions');
-      if (titleEl) titleEl.textContent = '🚪 الخروج وإغلاق التطبيق';
-      const localDisp = (linkedDiskDbMeta && linkedDiskDbMeta.folderName) ? linkedDiskDbMeta.folderName : (diskDbFullPath || sqliteDbFileName);
-      const odDisp = (linkedOneDriveMeta && linkedOneDriveMeta.folderName) ? (' + OneDrive: ' + linkedOneDriveMeta.folderName) : (isOneDrivePathActive ? ' + OneDrive' : '');
+      if (titleEl) titleEl.textContent = '🚪 هل تريد حفظ نسخة احتياطية قبل الخروج؟';
+      const localDisp = (linkedDiskDbMeta && (linkedDiskDbMeta.fullPath || linkedDiskDbMeta.folderName)) || diskDbFullPath || sqliteDbFileName || 'مجلد الحفظ المحلي';
+      const odDisp = (linkedOneDriveMeta && (linkedOneDriveMeta.fullPath || linkedOneDriveMeta.folderName)) ? (' + OneDrive: ' + (linkedOneDriveMeta.fullPath || linkedOneDriveMeta.folderName)) : (isOneDrivePathActive ? ' + OneDrive' : '');
       const targetInfo =
-        '📌 سيتم حفظ <strong>نسختين من قاعدة البيانات (SQLite + JSON)</strong> باسم الملف متبوعاً بالتاريخ والوقت داخل المجلد المحدد:<br/>' +
-        '<code dir="ltr" style="font-size:12.5px;color:#0f766e;font-weight:800;">📁 ' + escapeHtml(localDisp + odDisp) + '</code>';
+        '📌 سيتم حفظ <strong>نسختين مؤرختين من قاعدة البيانات (SQLite + JSON)</strong> بالتاريخ والوقت داخل:<br/>' +
+        '<code dir="ltr" style="display:inline-block;margin-top:6px;padding:4px 8px;border-radius:6px;background:rgba(15,118,110,0.1);font-size:12px;color:#0f766e;font-weight:800;">📁 ' + escapeHtml(localDisp + odDisp) + '</code>';
       if (msgEl) {
-        msgEl.innerHTML = '<strong>هل تود الخروج من التطبيق؟</strong><br/><br/>' + targetInfo;
+        msgEl.innerHTML = '<strong>قبل إغلاق البرنامج، هل ترغب في حفظ نسخة احتياطية الآن؟</strong><br/><br/>' + targetInfo;
       }
       if (actEl) {
         actEl.innerHTML =
-          '<button type="button" class="btn btn-excel" id="confirmBackupAndExitBtn" style="font-weight:800;">💾 حفظ النسختين والخروج</button>' +
-          '<button type="button" class="btn btn-exit" id="exitWithoutBackupBtn">إغلاق الآن (مع حفظ تلقائي)</button>' +
-          '<button type="button" class="btn btn-outline" id="cancelExitAppBtn">لا، البقاء في التطبيق</button>';
+          '<button type="button" class="btn btn-excel" id="confirmBackupAndExitBtn" style="font-weight:900;">💾 نعم، حفظ نسخة احتياطية والخروج</button>' +
+          '<button type="button" class="btn btn-exit" id="exitWithoutBackupBtn">خروج بدون نسخة إضافية</button>' +
+          '<button type="button" class="btn btn-outline" id="cancelExitAppBtn">إلغاء (البقاء في التطبيق)</button>';
         document.getElementById('confirmBackupAndExitBtn').addEventListener('click', performBackupAndCloseApp);
         document.getElementById('cancelExitAppBtn').addEventListener('click', function() { modal.classList.remove('open'); });
         document.getElementById('exitWithoutBackupBtn').addEventListener('click', closeAppWithoutExtraBackup);
@@ -13913,6 +14682,25 @@ let activeModule = 'sales';
           });
         });
       });
+      if (Array.isArray(expensesCustomItemsStore) && expensesCustomItemsStore.length) {
+        expensesCustomItemsStore.forEach(function(item) {
+          if (!item || typeof item !== 'object') return;
+          const dt = normalizeImportedDate(item.date) || String(item.date || '').trim();
+          all.push({
+            treasuryKey: item.treasuryKey || 'manual_expense',
+            treasuryName: item.treasuryName || 'إدراج يدوي (ملخص المصروفات)',
+            date: dt,
+            month: dt.slice(0, 7),
+            day: String(item.day || '').trim() || getArabicDayName(dt),
+            customer: cleanDisplayArabicText(item.customer || 'مصروفات'),
+            description: cleanDisplayArabicText(item.description || ''),
+            debit: 0,
+            credit: Number(item.amount) || 0,
+            isCustomExpenseItem: true,
+            customId: item.id || ''
+          });
+        });
+      }
       return all.sort(function(a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
     }
 
@@ -14117,28 +14905,187 @@ let activeModule = 'sales';
           } else if (showAiTags) {
             badge = '<span style="display:inline-block;padding:2px 8px;border-radius:6px;background:' + r.aiBg + ';color:' + r.aiColor + ';font-weight:800;font-size:11px;">' + escapeHtml(r.aiLabel) + '</span>';
           }
-          return '<tr class="ts-clickable-row" data-tskey="' + escapeHtml(r._tsKey || '') + '" title="اضغط على الصف لحذفه من كشف المصروفات">' +
+          const delManualBtn = r.isCustomExpenseItem
+            ? '<button type="button" class="custom-row-del-btn ts-del-custom-item-btn" data-cid="' + escapeHtml(r.customId || '') + '" title="حذف العنصر المدرج">🗑️</button>'
+            : '';
+          return '<tr class="ts-clickable-row" data-tskey="' + escapeHtml(r._tsKey || '') + '" title="اضغط على الصف لتعديله أو حذفه من كشف المصروفات">' +
             '<td style="border:1px solid #cbd5e1;padding:6px;">' + (idx + 1) + '</td>' +
-            '<td style="border:1px solid #cbd5e1;padding:6px;font-weight:800;color:#0f766e;">' + escapeHtml(r.treasuryName) + '</td>' +
+            '<td style="border:1px solid #cbd5e1;padding:6px;font-weight:800;color:#0f766e;">' + escapeHtml(r.treasuryName) + (r.isCustomExpenseItem ? ' <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:4px;">مدرج</span>' : '') + '</td>' +
             '<td style="border:1px solid #cbd5e1;padding:6px;">' + escapeHtml(r.date) + '</td>' +
             '<td style="border:1px solid #cbd5e1;padding:6px;">' + escapeHtml(r.day) + '</td>' +
             '<td style="border:1px solid #cbd5e1;padding:6px;font-weight:700;">' + escapeHtml(r.customer) + '</td>' +
-            '<td style="border:1px solid #cbd5e1;padding:6px;text-align:right;">' + escapeHtml(r.description) + '</td>' +
+            '<td style="border:1px solid #cbd5e1;padding:6px;text-align:right;">' + escapeHtml(r.description) + delManualBtn + '</td>' +
             '<td style="border:1px solid #cbd5e1;padding:6px;color:#b91c1c;font-weight:800;">' + fmtNum(r.credit !== 0 ? r.credit : r.debit) + '</td>' +
             '<td style="border:1px solid #cbd5e1;padding:6px;">' + badge + '</td></tr>';
         }).join('');
+        tbody.querySelectorAll('.ts-del-custom-item-btn').forEach(function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const cid = btn.getAttribute('data-cid');
+            expensesCustomItemsStore = expensesCustomItemsStore.filter(function(x) { return x.id !== cid; });
+            saveExpensesCustomItemsLocal();
+            hasUnsavedChanges = true;
+            persistLocalSnapshot(false);
+            renderTreasurySummaries(showAiTags);
+            showToast('🗑️ تم حذف العنصر المدرج من ملخص المصروفات.', false);
+          });
+        });
       }
 
       document.getElementById('tsKpiOut').textContent = fmtNum(sumOut);
       document.getElementById('tsKpiCount').textContent = rows.length;
       if (showAiTags) updateAiBreakdownTable();
+      renderExpensesSummarySnapshotsBar();
     }
+
+    function populateTsInsertTreasurySelect() {
+      const sel = document.getElementById('tsInsTreasury');
+      if (!sel) return;
+      const defs = (typeof getAllTreasuryDefinitions === 'function') ? getAllTreasuryDefinitions(false) : [];
+      sel.innerHTML = '<option value="إدراج يدوي">إدراج يدوي</option>' +
+        defs.map(function(t) { return '<option value="' + escapeHtml(t.name) + '">' + escapeHtml(t.name) + '</option>'; }).join('');
+    }
+
+    function renderExpensesSummarySnapshotsBar() {
+      const wrap = document.getElementById('tsSavedSnapshotsChips');
+      if (!wrap) return;
+      if (!Array.isArray(expensesSummarySnapshotsStore) || !expensesSummarySnapshotsStore.length) {
+        wrap.innerHTML = '<span style="opacity:0.75;">لا توجد ملخصات محفوظة بعد — اضغط «💾 حفظ الملخص» للرجوع إليه في أي وقت</span>';
+        return;
+      }
+      wrap.innerHTML = expensesSummarySnapshotsStore.map(function(snap) {
+        return '<span class="snap-chip" data-ts-snap-id="' + escapeHtml(snap.id) + '" title="اضغط لاستعادة وعرض الملخص المحفوظ">' +
+          '<span>📁 ' + escapeHtml(snap.title) + ' (' + fmtNum(snap.totalOut) + ')</span>' +
+          '<button type="button" class="snap-chip-del" data-ts-snap-del="' + escapeHtml(snap.id) + '" title="حذف الملخص المحفوظ">✕</button>' +
+        '</span>';
+      }).join('');
+      wrap.querySelectorAll('[data-ts-snap-id]').forEach(function(chip) {
+        chip.addEventListener('click', function(e) {
+          if (e.target && e.target.closest('.snap-chip-del')) return;
+          const sid = chip.getAttribute('data-ts-snap-id');
+          const snap = expensesSummarySnapshotsStore.find(function(x) { return x.id === sid; });
+          if (!snap) return;
+          const trSel = document.getElementById('tsTreasurySelect');
+          const mSel = document.getElementById('tsMonthSelect');
+          const sInp = document.getElementById('tsSearchInput');
+          if (trSel) trSel.value = snap.treasury || '';
+          if (mSel) mSel.value = snap.month || '';
+          if (sInp) sInp.value = snap.search || '';
+          selectedTreasuryAccounts = Array.isArray(snap.accounts) ? snap.accounts.slice() : null;
+          selectedTreasuryDescs = Array.isArray(snap.descs) ? snap.descs.slice() : null;
+          renderTreasurySummaries(true);
+          document.getElementById('aiBreakdownPanel').style.display = 'block';
+          showToast('📂 تم استعادة ملخص المصروفات المحفوظ: ' + snap.title, false);
+        });
+      });
+      wrap.querySelectorAll('[data-ts-snap-del]').forEach(function(delBtn) {
+        delBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const sid = delBtn.getAttribute('data-ts-snap-del');
+          expensesSummarySnapshotsStore = expensesSummarySnapshotsStore.filter(function(x) { return x.id !== sid; });
+          saveExpensesSummarySnapshotsLocal();
+          hasUnsavedChanges = true;
+          persistLocalSnapshot(false);
+          renderExpensesSummarySnapshotsBar();
+          showToast('🗑️ تم حذف الملخص المحفوظ.', false);
+        });
+      });
+    }
+
+    (function wireExpensesCustomInsertAndSnapshots() {
+      const toggleBtn = document.getElementById('tsToggleInsertBtn');
+      const bar = document.getElementById('tsInsertItemBar');
+      const addBtn = document.getElementById('tsAddCustomItemBtn');
+      const saveSnapBtn = document.getElementById('tsSaveSnapshotBtn');
+
+      if (toggleBtn && bar) {
+        toggleBtn.addEventListener('click', function() {
+          const isOpen = bar.style.display !== 'none';
+          bar.style.display = isOpen ? 'none' : 'flex';
+          if (!isOpen) {
+            populateTsInsertTreasurySelect();
+            const dInp = document.getElementById('tsInsDate');
+            if (dInp && !dInp.value) dInp.value = todayISO();
+            const descInp = document.getElementById('tsInsDesc');
+            if (descInp) setTimeout(function() { descInp.focus(); }, 40);
+          }
+        });
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener('click', function() {
+          const dt = (document.getElementById('tsInsDate') && document.getElementById('tsInsDate').value) || todayISO();
+          const trName = (document.getElementById('tsInsTreasury') && document.getElementById('tsInsTreasury').value) || 'إدراج يدوي';
+          const acc = (document.getElementById('tsInsAccount') && document.getElementById('tsInsAccount').value.trim()) || 'مصروفات';
+          const desc = (document.getElementById('tsInsDesc') && document.getElementById('tsInsDesc').value.trim()) || '';
+          const amt = parseFloat(document.getElementById('tsInsAmount') ? document.getElementById('tsInsAmount').value : '0') || 0;
+          if (!desc || amt <= 0) {
+            showToast('يرجى إدخال البيان وقيمة أكبر من صفر لإدراج العنصر.', true);
+            return;
+          }
+          expensesCustomItemsStore.push({
+            id: 'exp_c_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            date: dt,
+            day: getArabicDayName(dt),
+            treasuryName: trName,
+            customer: acc,
+            description: desc,
+            amount: amt
+          });
+          saveExpensesCustomItemsLocal();
+          selectedTreasuryAccounts = null;
+          selectedTreasuryDescs = null;
+          if (document.getElementById('tsInsDesc')) document.getElementById('tsInsDesc').value = '';
+          if (document.getElementById('tsInsAmount')) document.getElementById('tsInsAmount').value = '';
+          hasUnsavedChanges = true;
+          persistLocalSnapshot(true);
+          renderTreasurySummaries(document.getElementById('aiBreakdownPanel').style.display !== 'none');
+          showToast('✅ تم إدراج عنصر المصروف «' + desc + '» بقيمة ' + fmtNum(amt) + ' في ملخص المصروفات.', false);
+        });
+      }
+
+      if (saveSnapBtn) {
+        saveSnapBtn.addEventListener('click', function() {
+          const rows = getFilteredTreasurySummaryRows();
+          const totalOut = rows.reduce(function(s, r) { return s + (Number(r.credit) || 0); }, 0);
+          const trVal = (document.getElementById('tsTreasurySelect') && document.getElementById('tsTreasurySelect').value) || '';
+          const mVal = (document.getElementById('tsMonthSelect') && document.getElementById('tsMonthSelect').value) || '';
+          const sVal = (document.getElementById('tsSearchInput') && document.getElementById('tsSearchInput').value.trim()) || '';
+          const defaultLabel = (mVal ? ('ملخص ' + mVal) : ('ملخص ' + todayISO())) + (trVal ? (' - ' + trVal) : '');
+          openQuickRenameModal({
+            title: '💾 حفظ ملخص المصروفات للرجوع إليه لاحقاً',
+            label: 'اسم الملخص المحفوظ:',
+            value: defaultLabel,
+            placeholder: 'مثال: مصروفات شهر مارس 2026'
+          }, function(title) {
+            expensesSummarySnapshotsStore.unshift({
+              id: 'tssnap_' + Date.now(),
+              title: title,
+              savedAt: new Date().toISOString(),
+              treasury: trVal,
+              month: mVal,
+              search: sVal,
+              accounts: Array.isArray(selectedTreasuryAccounts) ? selectedTreasuryAccounts.slice() : null,
+              descs: Array.isArray(selectedTreasuryDescs) ? selectedTreasuryDescs.slice() : null,
+              count: rows.length,
+              totalOut: totalOut
+            });
+            saveExpensesSummarySnapshotsLocal();
+            hasUnsavedChanges = true;
+            persistLocalSnapshot(true);
+            renderExpensesSummarySnapshotsBar();
+            showToast('💾 تم حفظ ملخص المصروفات «' + title + '» بنجاح — يمكنك الرجوع إليه في أي وقت.', false);
+          });
+        });
+      }
+    })();
 
     document.getElementById('openTreasuryExpensesMenuBtn').addEventListener('click', function() {
       closeAllDropdowns();
       aiEditMode = false;
       document.getElementById('toggleAiEditModeBtn').textContent = '✏️ تعديل تقسيم AI';
       document.getElementById('aiBreakdownPanel').style.display = 'none';
+      populateTsInsertTreasurySelect();
       renderTreasurySummaries(false);
       document.getElementById('treasurySummariesModal').classList.add('open');
     });
@@ -18359,10 +19306,10 @@ let activeModule = 'sales';
       const curBranch = getButcheryById(activeButcheryId);
       if (curBranch) activeButcheryId = curBranch.id;
 
-      // 1) تحديث القائمة المنسدلة الرئيسية (🥩 نظام الملاحم ▾) مع أزرار تعديل وحذف للملحمة الرئيسية وكل تبويب فرعي
+      // 1) تحديث القائمة المنسدلة الرئيسية (🥩 نظام الملاحم ▾) مع قائمة فرعية منسدلة قابلة للطي وسهم للأسفل لكل ملحمة
       const ddList = document.getElementById('butcheriesDropdownList');
       if (ddList) {
-        ddList.innerHTML = butcheriesConfig.map(function(b, idx) {
+        ddList.innerHTML = butcheriesConfig.map(function(b) {
           const hidden = Array.isArray(b.hiddenSubtabs) ? b.hiddenSubtabs : [];
           const pCnt = (butcheryLedgers['butchery_' + b.id + '_purchases'] || []).length;
           const sCnt = (butcheryLedgers['butchery_' + b.id + '_sales'] || []).length;
@@ -18397,19 +19344,41 @@ let activeModule = 'sales';
               itemsHtml += buildSubDdRow('c_' + st.id, '📑', st.name + ' (' + cCnt + ')');
             });
           }
-          return (idx > 0 ? '<div class="menu-divider"></div>' : '') +
+          return '<div class="butchery-dd-group" data-dd-branch-group="' + escapeHtml(b.id) + '">' +
             '<div class="butchery-dd-head">' +
-              '<div class="butchery-dd-head-meta">' +
-                '<span>🥩 ' + escapeHtml(b.name) + '</span>' +
-                '<span style="font-size:11px;color:#64748b;font-weight:700;">(' + totalCnt + ')</span>' +
-              '</div>' +
+              '<button type="button" class="butchery-dd-toggle-btn" data-dd-branch-toggle="' + escapeHtml(b.id) + '" aria-expanded="false">' +
+                '<span class="butchery-dd-arrow">▾</span>' +
+                '<span class="butchery-dd-head-meta">' +
+                  '<span>🥩 ' + escapeHtml(b.name) + '</span>' +
+                  '<span style="font-size:11px;opacity:0.75;font-weight:700;">(' + totalCnt + ')</span>' +
+                '</span>' +
+              '</button>' +
               '<span class="butchery-inline-actions">' +
                 '<button type="button" class="butchery-mini-act edit-b" data-dd-branch-edit="' + escapeHtml(b.id) + '" title="تعديل الملحمة الرئيسية">✏️</button>' +
                 '<button type="button" class="butchery-mini-act del-b" data-dd-branch-del="' + escapeHtml(b.id) + '" title="إلغاء / حذف الملحمة الرئيسية">🗑️</button>' +
               '</span>' +
-            '</div>' + itemsHtml;
+            '</div>' +
+            '<div class="butchery-dd-sublist">' + itemsHtml + '</div>' +
+          '</div>';
         }).join('');
 
+        ddList.querySelectorAll('[data-dd-branch-toggle]').forEach(function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const grp = btn.closest('.butchery-dd-group');
+            if (!grp) return;
+            const willOpen = !grp.classList.contains('expanded');
+            ddList.querySelectorAll('.butchery-dd-group.expanded').forEach(function(other) {
+              if (other !== grp) {
+                other.classList.remove('expanded');
+                const ob = other.querySelector('[data-dd-branch-toggle]');
+                if (ob) ob.setAttribute('aria-expanded', 'false');
+              }
+            });
+            grp.classList.toggle('expanded', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          });
+        });
         ddList.querySelectorAll('.butchery-dd-nav').forEach(function(btn) {
           btn.addEventListener('click', function() {
             closeAllDropdowns();
@@ -18621,7 +19590,25 @@ let activeModule = 'sales';
           description: r.description || '',
           amount: Number(r.credit) || 0
         };
-      });
+      }).concat(
+        ((butcheryCustomItemsStore && Array.isArray(butcheryCustomItemsStore[branch.id])) ? butcheryCustomItemsStore[branch.id] : [])
+          .filter(function(ci) { return ci && (ci.type === 'expense' || ci.type === 'deduction'); })
+          .map(function(ci) {
+            const dt = normalizeImportedDate(ci.date) || String(ci.date || '').trim();
+            return {
+              date: dt,
+              day: getArabicDayName(dt),
+              month: extractRowYearMonth(dt),
+              treasuryKey: 'manual_butchery',
+              treasuryName: ci.type === 'deduction' ? 'بند خصم / تكلفة مدرج' : 'إدراج يدوي (مصروف)',
+              customer: ci.account || 'مصروفات الملحمة',
+              description: ci.description || '',
+              amount: Number(ci.amount) || 0,
+              isCustomItem: true,
+              customId: ci.id || ''
+            };
+          })
+      );
     }
 
     function getDefaultButcheryMonth(branch) {
@@ -19032,35 +20019,54 @@ let activeModule = 'sales';
       return { found: false, keys: [], names: [], label: '', mode: 'none' };
     }
 
-    // جلب كافة حركات مبيعات الكبدة حصرياً من الخزينة الخاصة بالملحمة فقط (دون السحب من باقي الخزائن)
+    // جلب كافة حركات مبيعات الكبدة حصرياً من الخزينة الخاصة بالملحمة + العناصر المدرجة يدوياً لمبيعات الكبدة
     function getAllButcheryLiverSalesRows(branch) {
       syncActiveModuleBuffer();
       if (!branch) return [];
       const dedicated = resolveButcheryDedicatedTreasury(branch);
-      if (!dedicated.found || !dedicated.keys.length) return [];
-
-      const allTreasuryRows = (typeof getCombinedTreasuryRows === 'function') ? getCombinedTreasuryRows() : [];
-      const liverRegex = /(ايراد\s*بيع\s*كبد|مبيعات\s*كبد|بيع\s*كبد|كبد[ةه]|كبدة|كبده|ايراد\s*كبد)/i;
       const matched = [];
 
-      allTreasuryRows.forEach(function(r) {
-        if (dedicated.keys.indexOf(r.treasuryKey) === -1) return;
+      if (dedicated.found && dedicated.keys.length) {
+        const allTreasuryRows = (typeof getCombinedTreasuryRows === 'function') ? getCombinedTreasuryRows() : [];
+        const liverRegex = /(ايراد\s*بيع\s*كبد|مبيعات\s*كبد|بيع\s*كبد|كبد[ةه]|كبدة|كبده|ايراد\s*كبد)/i;
 
-        const combinedText = normalizeArText((r.customer || '') + ' ' + (r.description || '')).toLowerCase();
-        if (!liverRegex.test(combinedText)) return;
+        allTreasuryRows.forEach(function(r) {
+          if (dedicated.keys.indexOf(r.treasuryKey) === -1) return;
 
-        const inflow = Number(r.debit) || 0;
-        if (inflow <= 0) return;
+          const combinedText = normalizeArText((r.customer || '') + ' ' + (r.description || '')).toLowerCase();
+          if (!liverRegex.test(combinedText)) return;
 
+          const inflow = Number(r.debit) || 0;
+          if (inflow <= 0) return;
+
+          matched.push({
+            id: r.id || '',
+            date: r.date || '',
+            month: r.month || extractRowYearMonth(r.date),
+            treasuryKey: r.treasuryKey || '',
+            treasuryName: r.treasuryName || '',
+            customer: r.customer || '',
+            description: r.description || '',
+            amount: inflow
+          });
+        });
+      }
+
+      const customLiver = ((butcheryCustomItemsStore && Array.isArray(butcheryCustomItemsStore[branch.id])) ? butcheryCustomItemsStore[branch.id] : [])
+        .filter(function(ci) { return ci && ci.type === 'liver'; });
+      customLiver.forEach(function(ci) {
+        const dt = normalizeImportedDate(ci.date) || String(ci.date || '').trim();
         matched.push({
-          id: r.id || '',
-          date: r.date || '',
-          month: r.month || extractRowYearMonth(r.date),
-          treasuryKey: r.treasuryKey || '',
-          treasuryName: r.treasuryName || '',
-          customer: r.customer || '',
-          description: r.description || '',
-          amount: inflow
+          id: ci.id || '',
+          date: dt,
+          month: extractRowYearMonth(dt),
+          treasuryKey: 'manual_liver',
+          treasuryName: 'إدراج يدوي (مبيعات كبدة)',
+          customer: ci.account || 'مبيعات كبدة',
+          description: ci.description || '',
+          amount: Number(ci.amount) || 0,
+          isCustomItem: true,
+          customId: ci.id || ''
         });
       });
 

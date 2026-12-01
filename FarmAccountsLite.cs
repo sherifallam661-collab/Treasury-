@@ -402,12 +402,17 @@ namespace FarmAccountsLite
                 }
                 if (method == "POST" && path == "/api/disk-db/use-onedrive")
                 {
-                    HandleUseOneDrive(res);
+                    HandleUseOneDrive(req, res);
+                    return;
+                }
+                if (method == "GET" && path == "/api/disk-db/onedrive-files")
+                {
+                    HandleListOneDriveFiles(res);
                     return;
                 }
                 if (method == "GET" && path == "/api/disk-db/restore-onedrive")
                 {
-                    HandleRestoreOneDrive(res);
+                    HandleRestoreOneDrive(req, res);
                     return;
                 }
 
@@ -715,7 +720,15 @@ namespace FarmAccountsLite
             catch { }
         }
 
-        private static void HandleUseOneDrive(HttpListenerResponse res)
+        private static string SanitizeSegment(string raw, string fallback)
+        {
+            string s = (raw ?? "").Trim();
+            foreach (char c in Path.GetInvalidFileNameChars()) s = s.Replace(c, '_');
+            s = s.Replace(" ", "_").Trim('_');
+            return string.IsNullOrEmpty(s) ? fallback : s;
+        }
+
+        private static void HandleUseOneDrive(HttpListenerRequest req, HttpListenerResponse res)
         {
             string odDir = DetectOneDriveDir();
             if (string.IsNullOrEmpty(odDir))
@@ -723,24 +736,118 @@ namespace FarmAccountsLite
                 WriteJson(res, 404, new Dictionary<string, object> { { "ok", false }, { "error", "لم يتم العثور على مجلد OneDrive على هذا الجهاز." } });
                 return;
             }
-            string targetDir = Path.Combine(odDir, "FarmAccounts");
+            string raw = "";
+            try { raw = ReadAllText(req.InputStream); } catch { }
+            Dictionary<string, object> body = TryParseDict(raw) ?? new Dictionary<string, object>();
+            string stamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+            string baseName = SanitizeSegment(body.ContainsKey("baseName") ? Convert.ToString(body["baseName"]) : Path.GetFileNameWithoutExtension(_dbPath), "farm_accounts");
+            string folderName = SanitizeSegment(body.ContainsKey("folderName") ? Convert.ToString(body["folderName"]) : baseName, baseName);
+
+            string rootOd = Path.Combine(odDir, "FarmAccounts_OneDrive");
+            string targetDir = Path.Combine(rootOd, folderName);
             if (!Directory.Exists(targetDir)) Directory.CreateDirectory(targetDir);
-            string targetDb = Path.Combine(targetDir, "farm_accounts.db");
+
+            string reqDbName = body.ContainsKey("dbFileName") ? Convert.ToString(body["dbFileName"] ?? "") : "";
+            string reqJsonName = body.ContainsKey("jsonFileName") ? Convert.ToString(body["jsonFileName"] ?? "") : "";
+            string dbFileName = (!string.IsNullOrEmpty(reqDbName) && System.Text.RegularExpressions.Regex.IsMatch(reqDbName, @"\d{4}[-_]?\d{2}[-_]?\d{2}"))
+                ? SanitizeSegment(reqDbName, baseName + "_" + stamp + ".db")
+                : (baseName + "_" + stamp + ".db");
+            if (!dbFileName.EndsWith(".db", StringComparison.OrdinalIgnoreCase)) dbFileName += ".db";
+            string jsonFileName = (!string.IsNullOrEmpty(reqJsonName) && System.Text.RegularExpressions.Regex.IsMatch(reqJsonName, @"\d{4}[-_]?\d{2}[-_]?\d{2}"))
+                ? SanitizeSegment(reqJsonName, baseName + "_" + stamp + ".json")
+                : (baseName + "_" + stamp + ".json");
+            if (!jsonFileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) jsonFileName += ".json";
+
+            string targetDb = Path.Combine(targetDir, dbFileName);
+            string targetJson = Path.Combine(targetDir, jsonFileName);
+
             lock (StateLock)
             {
+                if (body.ContainsKey("sqliteBase64") && body["sqliteBase64"] != null)
+                {
+                    string b64 = Convert.ToString(body["sqliteBase64"]);
+                    if (!string.IsNullOrEmpty(b64) && b64.Length > 16)
+                    {
+                        byte[] dbBytes = Convert.FromBase64String(b64);
+                        File.WriteAllBytes(targetDb, dbBytes);
+                    }
+                }
+                else if (File.Exists(_dbPath))
+                {
+                    File.Copy(_dbPath, targetDb, true);
+                }
+
+                if (body.ContainsKey("backupJson") && body["backupJson"] != null)
+                {
+                    File.WriteAllText(targetJson, Json.Serialize(body["backupJson"]), Encoding.UTF8);
+                }
+
                 _dbPath = targetDb;
                 SaveConfig();
             }
+
             WriteJson(res, 200, new Dictionary<string, object>
             {
                 { "ok", true },
-                { "dbPath", _dbPath },
-                { "dbFile", Path.GetFileName(_dbPath) },
-                { "isOneDrive", true }
+                { "isOneDrive", true },
+                { "hasLocalOsOneDrive", true },
+                { "folderName", folderName },
+                { "folderPath", targetDir },
+                { "dbDir", targetDir },
+                { "dbPath", targetDb },
+                { "dbFile", dbFileName },
+                { "jsonFile", jsonFileName },
+                { "files", new string[] { dbFileName, jsonFileName } },
+                { "message", "تم حفظ نسختي قاعدة البيانات (" + dbFileName + " و " + jsonFileName + ") داخل مجلد OneDrive (" + targetDir + ") بنجاح." }
             });
         }
 
-        private static void HandleRestoreOneDrive(HttpListenerResponse res)
+        private static void HandleListOneDriveFiles(HttpListenerResponse res)
+        {
+            string odDir = DetectOneDriveDir();
+            List<object> list = new List<object>();
+            if (!string.IsNullOrEmpty(odDir))
+            {
+                string[] roots = new string[] { Path.Combine(odDir, "FarmAccounts_OneDrive"), Path.Combine(odDir, "FarmAccounts") };
+                List<FileInfo> found = new List<FileInfo>();
+                for (int r = 0; r < roots.Length; r++)
+                {
+                    if (!Directory.Exists(roots[r])) continue;
+                    try
+                    {
+                        string[] files = Directory.GetFiles(roots[r], "*.*", SearchOption.AllDirectories);
+                        for (int i = 0; i < files.Length; i++)
+                        {
+                            string ext = Path.GetExtension(files[i]).ToLowerInvariant();
+                            if (ext == ".db" || ext == ".sqlite" || ext == ".sqlite3" || ext == ".json")
+                            {
+                                found.Add(new FileInfo(files[i]));
+                            }
+                        }
+                    }
+                    catch { }
+                }
+                found.Sort(delegate(FileInfo a, FileInfo b) { return b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc); });
+                for (int i = 0; i < found.Count; i++)
+                {
+                    FileInfo fi = found[i];
+                    bool isJson = fi.Extension.Equals(".json", StringComparison.OrdinalIgnoreCase);
+                    long mtimeMs = (long)(fi.LastWriteTimeUtc - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds;
+                    list.Add(new Dictionary<string, object>
+                    {
+                        { "fileName", fi.Name },
+                        { "folderName", fi.Directory != null ? fi.Directory.Name : "OneDrive" },
+                        { "relPath", fi.Name },
+                        { "format", isJson ? "json" : "sqlite" },
+                        { "size", fi.Length },
+                        { "mtimeMs", mtimeMs }
+                    });
+                }
+            }
+            WriteJson(res, 200, new Dictionary<string, object> { { "ok", true }, { "files", list } });
+        }
+
+        private static void HandleRestoreOneDrive(HttpListenerRequest req, HttpListenerResponse res)
         {
             string odDir = DetectOneDriveDir();
             if (string.IsNullOrEmpty(odDir))
@@ -748,14 +855,61 @@ namespace FarmAccountsLite
                 WriteJson(res, 404, new Dictionary<string, object> { { "ok", false }, { "error", "لم يتم العثور على مجلد OneDrive على هذا الجهاز." } });
                 return;
             }
-            string targetDb = Path.Combine(Path.Combine(odDir, "FarmAccounts"), "farm_accounts.db");
-            if (!File.Exists(targetDb))
+            string rootOd = Path.Combine(odDir, "FarmAccounts_OneDrive");
+            string legacyOd = Path.Combine(odDir, "FarmAccounts");
+            string chosenPath = null;
+            string reqFile = req.QueryString["file"];
+
+            List<string> searchRoots = new List<string>();
+            if (Directory.Exists(rootOd)) searchRoots.Add(rootOd);
+            if (Directory.Exists(legacyOd)) searchRoots.Add(legacyOd);
+
+            List<FileInfo> allFiles = new List<FileInfo>();
+            for (int r = 0; r < searchRoots.Count; r++)
+            {
+                try
+                {
+                    string[] found = Directory.GetFiles(searchRoots[r], "*.*", SearchOption.AllDirectories);
+                    for (int i = 0; i < found.Length; i++)
+                    {
+                        string ext = Path.GetExtension(found[i]).ToLowerInvariant();
+                        if (ext == ".db" || ext == ".sqlite" || ext == ".sqlite3" || ext == ".json")
+                        {
+                            allFiles.Add(new FileInfo(found[i]));
+                        }
+                    }
+                }
+                catch { }
+            }
+            allFiles.Sort(delegate(FileInfo a, FileInfo b) { return b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc); });
+
+            if (!string.IsNullOrEmpty(reqFile))
+            {
+                string normReq = reqFile.Replace('\\', '/');
+                for (int i = 0; i < allFiles.Count; i++)
+                {
+                    if (string.Equals(allFiles[i].Name, Path.GetFileName(normReq), StringComparison.OrdinalIgnoreCase))
+                    {
+                        chosenPath = allFiles[i].FullName;
+                        break;
+                    }
+                }
+            }
+            else if (allFiles.Count > 0)
+            {
+                chosenPath = allFiles[0].FullName;
+            }
+
+            if (string.IsNullOrEmpty(chosenPath) || !File.Exists(chosenPath))
             {
                 WriteJson(res, 404, new Dictionary<string, object> { { "ok", false }, { "error", "لم يتم العثور على ملف قاعدة بيانات محفوظ على OneDrive." } });
                 return;
             }
-            byte[] bytes = File.ReadAllBytes(targetDb);
-            WriteBytes(res, 200, "application/octet-stream", bytes);
+            bool isJson = chosenPath.EndsWith(".json", StringComparison.OrdinalIgnoreCase);
+            res.AddHeader("X-OneDrive-Format", isJson ? "json" : "sqlite");
+            res.AddHeader("X-OneDrive-Filename", Uri.EscapeDataString(Path.GetFileName(chosenPath)));
+            byte[] bytes = File.ReadAllBytes(chosenPath);
+            WriteBytes(res, 200, isJson ? "application/json; charset=utf-8" : "application/octet-stream", bytes);
         }
 
         private static string ResolveGeminiApiKey()
